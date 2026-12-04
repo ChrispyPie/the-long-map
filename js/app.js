@@ -133,8 +133,9 @@ function fit(){
   const [W, S, E, N] = WORLD.bounds, a = projection([W, N]), b = projection([E, N]), c = projection([W, S]), d = projection([E, S]), m = projection([(W + E) / 2, S]);
   const x0 = Math.max(a[0], c[0]), y0 = Math.min(a[1], b[1]), x1 = Math.min(b[0], d[0]), y1 = m[1];
   if (RELIEF){ RELIEF_KEY = ''; updateRelief(); }
+  VPS = null;
   zoom.extent([[0,0],[w,h]]).translateExtent([[x0, y0], [x1, y1]]).scaleExtent([Math.max(.2, Math.min(1, Math.max(w / (x1 - x0), h / (y1 - y0)))), WORLD.maxZoom || 160]);
-  redraw();
+  redraw(); scaleBarSoon();
 }
 // ---------- shaded relief: a tile pyramid in the map's own projection, under every vector layer ----------
 // data/terrain.json (build/terrain/render_tiles.py) describes a grid at projection scale 1 / translate 0: level n has
@@ -273,7 +274,7 @@ function cullNow(){
   // the map's edge and the buttons that float over it (explore chip, map key, the hint): a place label that would be
   // cut by the edge or sit under a button hides until there is room (the dot stays)
   const vr = $('vp').getBoundingClientRect(), ui = [];
-  if (!PLAY) for (const el of [$('xp'), $('legend'), document.querySelector('#vp .hint')]){
+  if (!PLAY) for (const el of [$('xp'), $('legend'), document.querySelector('#vp .hint'), $('scalebar')]){
     if (!el || el.hidden || el.offsetParent === null || +(getComputedStyle(el).opacity) < .2) continue;
     const r = el.getBoundingClientRect(); if (r.width) ui.push(r);
   }
@@ -292,7 +293,22 @@ function cullNow(){
   W.forEach(([el, cls, on]) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); });
 }
 let TR = {k:1, x:0, y:0};
-const zoom = d3.zoom().scaleExtent([1, 160]).on('zoom', e => { TR = e.transform; K = e.transform.k; root.attr('transform', e.transform); scaleMarks(); reliefSoon(); });
+const zoom = d3.zoom().scaleExtent([1, 160]).on('zoom', e => { TR = e.transform; K = e.transform.k; root.attr('transform', e.transform); scaleMarks(); reliefSoon(); scaleBarSoon(); });
+// ---------- scale bar: a round distance (1, 2 or 5 x 10^n km) that fits in about 90 px at the middle of the view ----------
+let sbRaf = 0;
+const scaleBarSoon = () => { if (!sbRaf) sbRaf = requestAnimationFrame(() => { sbRaf = 0; scaleBar(); }); };
+function scaleBar(){
+  const bar = $('sbbar'), txt = $('sbtxt'); if (!bar || !projection.invert) return;
+  const [w, h] = VPS || (VPS = size()); if (!w) return;
+  const inv = (x, y) => projection.invert([(x - TR.x) / TR.k, (y - TR.y) / TR.k]);
+  const a = inv(w / 2 - 50, h / 2), b = inv(w / 2 + 50, h / 2); if (!a || !b) return;
+  const R = Math.PI / 180, hav = Math.sin((b[1] - a[1]) * R / 2) ** 2 + Math.cos(a[1] * R) * Math.cos(b[1] * R) * Math.sin((b[0] - a[0]) * R / 2) ** 2;
+  const kmPx = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(hav))) / 100; if (!(kmPx > 0)) return;
+  const max = 90 * kmPx, p = Math.pow(10, Math.floor(Math.log10(max))), km = [5, 2, 1].map(m => m * p).find(v => v <= max) || p;
+  bar.style.width = Math.round(km / kmPx) + 'px';
+  const mi = km * 0.621371, mis = mi >= 10 ? Math.round(mi) : mi >= 1 ? +mi.toFixed(1) : +mi.toFixed(2);
+  txt.textContent = (km >= 1 ? km.toLocaleString('en') + ' km' : Math.round(km * 1000) + ' m') + ' · ' + mis + ' mi';
+}
 svg.call(zoom).on('dblclick.zoom', null);
 svg.append('defs').html('<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6"/></filter>');
 
