@@ -2,7 +2,7 @@
 // the map in between; at the end of the chapter (Full and Quick) the choice 'Stay with the story' / 'Explore the map'.
 // Explore = the map as the chapter left it (end-of-Play zones), the Explore checklist, and Continue to the next
 // chapter (which opens the next chapter's Quick/Full card). Stay with the story opens that card directly; after
-// Chapter 9 it goes to the 63 BC 'coming soon' page. The opening films have no choice and no 'explore' line.
+// Chapter 10 it goes to the 37 BC 'coming soon' page. The opening films have no choice and no 'explore' line.
 // Usage: node build/test-chapterend.js [url] [noshots]; SHOTS=dir for screenshots (default /workspace).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, '..');
   const ok = (n, c) => notes.push((c ? 'PASS ' : 'FAIL ') + n);
   const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
   const cap = b => b.steps.find(x => x.type === 'caption');
-  const YS = ['1207', '1150', '1000', '930', '722', '701', '586', '538', '167'];
+  const YS = ['1207', '1150', '1000', '930', '722', '701', '586', '538', '167', '63'];
   for (const [n, y] of YS.map((y, i) => [i + 1, y])){
     const d = J(`data/stories/jews/${y}bc.json`), I = d.transitionIn.beats;
     ok(`Ch${n} opening film: no choice, no 'explore' or 'press Play' line`, I.every(b => !b.choice && !/explore|press play|stay with the story/i.test(cap(b).text)));
@@ -32,7 +32,7 @@ const ROOT = path.join(__dirname, '..');
   const toEnd = async () => { await p.evaluate(() => { __app.speed = 8; __app.seek(__app.play.n - 1); }); for (let i = 0; i < 80 && !(await p.evaluate(() => __app.ended)); i++) await p.waitForTimeout(400); await p.waitForTimeout(600); };
   try {
     await p.goto(url, {waitUntil: 'networkidle'}); await p.waitForTimeout(1200);
-    const LIVE = [0, 1, 2, 3, 4, 5, 6, 7, 9]; // stop indexes; 516 BC is title-only between 538 and 167
+    const LIVE = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10]; // stop indexes; 516 BC is title-only between 538 and 167
     for (let pi = 0; pi < LIVE.length; pi++){
       const k = LIVE[pi], n = pi + 1, quick = pi === 1 || pi === 3 || pi === 5;
       await p.evaluate(k => __app.go(k), k); await p.waitForTimeout(1500);
@@ -66,7 +66,7 @@ const ROOT = path.join(__dirname, '..');
         await p.tap('#choicego'); await p.waitForTimeout(700);
       }
       s = await st();
-      if (n < 9){
+      if (n < 10){
         ok(`Ch${n} → Chapter ${n + 1}'s Quick/Full card`, s.lp && await p.evaluate(m => document.getElementById('lenpick').textContent.includes('Chapter ' + m) && !!document.getElementById('lprecap'), n + 1));
         if (n === 1){ await p.tap('#lpx'); await p.waitForTimeout(300); ok('✕ on the card keeps the page', !(await st()).lp); continue; }
         await p.tap('#lpfull'); await p.waitForTimeout(2200); s = await st();
@@ -74,7 +74,7 @@ const ROOT = path.join(__dirname, '..');
         await p.evaluate(() => __app.playStop(false)); await p.waitForTimeout(1000);
       } else {
         await p.waitForTimeout(1500); s = await st();
-        ok(`Ch9 → 63 BC coming soon ${JSON.stringify([s.mode, s.cur])}`, s.mode === 'soon' && !s.reel);
+        ok(`Ch10 → 37 BC coming soon ${JSON.stringify([s.mode, s.cur])}`, s.mode === 'soon' && !s.reel);
       }
     }
     // ✕ at the end choice explores too; deep link ?ch=3 opens the chapter page

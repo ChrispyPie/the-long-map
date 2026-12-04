@@ -1,4 +1,4 @@
-"""'The story so far': a short recap before Chapters 2-9 (reel jews-<year>-recap, recorded with build/narrate.py).
+"""'The story so far': a short recap before Chapters 2-10 (reel jews-<year>-recap, recorded with build/narrate.py).
 
 Very high level, no details: one or two lines per earlier chapter, so the recap grows with the book
 (about 20 s before Chapter 2, about a minute and a half before Chapter 6, a little longer before Chapter 7, and longer still before Chapter 8, and longer again before Chapter 9). Newly written lines (not the chapters' own),
@@ -81,14 +81,27 @@ CH8 = [B("Then a Persian king takes Babylon, without a battle in the Babylonian 
          A, ["stern2001", "alstola2020"], vis=[fo([40.0, 33.0], 1.8)],
          claims=[["Jewish life continues both in Yehud and among families who stay in the east.", A, ["stern2001", "alstola2020"]]])]
 
+CH9 = [B("Then Alexander's empire takes the land, and Greek-speaking kings rule it. In a crisis remembered in the books of the Maccabees, a revolt begins in the hills.",
+         A, ["arrian", "maccabees", "schwartz2008"], vis=[fo([35.2, 31.8], 5.0)],
+         claims=[["Alexander's empire and the Greek-speaking kingdoms after him rule the land.", A, ["arrian", "grabbe2008"]],
+                 ["The books of the Maccabees remember a crisis and a revolt in the hills.", T, ["maccabees", "schwartz2008"]]]),
+       B("The Temple is dedicated again, a memory kept in the festival of Hanukkah, and a priestly family, the Hasmoneans, becomes a ruling house.",
+         A, ["maccabees", "josephusant", "tcherikover1959"], vis=[fo([35.235, 31.777], 8)],
+         claims=[["The rededication of the Temple is remembered in Hanukkah.", T, ["maccabees", "schwartz2008"]],
+                 ["The Hasmonean family becomes a ruling house.", A, ["josephusant", "tcherikover1959"]]])]
+
+# from Chapter 10 on the recap must stay under about 200 s, so a few early detail lines are left out (chapter, line)
+TRIM = {9: {(3, 0), (4, 0), (5, 2), (6, 2)}}
 def recap(n_done):
     """the recap before chapter n_done + 1"""
-    beats = [OPEN()] + [b for blk in [CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8][:n_done] for b in blk]
+    drop = TRIM.get(n_done, set())
+    blocks = [CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9][:n_done]
+    beats = [OPEN()] + [b for c, blk in enumerate(blocks) for i, b in enumerate(blk) if (c, i) not in drop]
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:

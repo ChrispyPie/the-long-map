@@ -7,6 +7,7 @@ import narration_jews_701 as NAR701
 import narration_jews_586 as NAR586
 import narration_jews_538 as NAR538
 import narration_jews_167 as NAR167
+import narration_jews_63 as NAR63
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -36,9 +37,11 @@ STORY = {
   {"year":-516,"label":"516 BC","title":"The Second Temple"},
   {"year":-167,"label":"167 BC","title":"The Maccabees","era":"data/eras/167bc.json","file":"data/stories/jews/167bc.json",
    "years":"c. 332–140s BC","summary":"Alexander takes the Persian empire. Judaea passes from the Ptolemies to the Seleucids. A crisis in 167 BC, told in the books of the Maccabees, leads to a revolt in the hills, the rededication of the Second Temple, and the rise of a Hasmonean house. In time, Rome will come."},
-  {"year":-63,"label":"63 BC","title":"Rome arrives",
-   "summary":"Coming soon. A Roman general will stand in Jerusalem, and this Hasmonean house will lose its independence.",
-   "soon":{"title":"Rome arrives","text":"Next chapter coming soon. In time a Roman general will stand in Jerusalem, and the Hasmonean house will lose its independence. That is where the next chapter begins.",
+  {"year":-63,"label":"63 BC","title":"Rome arrives","era":"data/eras/63bc.json","file":"data/stories/jews/63bc.json",
+   "years":"c. 67–37 BC","summary":"Two Hasmonean brothers fight for the throne, and both look to Rome. In 63 BC Pompey takes the Temple mount after a three-month siege. Judaea becomes a smaller land paying tribute, Rome's civil wars sweep over it, and in 37 BC Herod, named king by the Roman Senate, takes Jerusalem."},
+  {"year":-37,"label":"37 BC","title":"Herod the King",
+   "summary":"Coming soon. Herod rules as Rome's king of Judaea, and rebuilds the Temple.",
+   "soon":{"title":"Herod the King","text":"Next chapter coming soon. Herod, named king by Rome, now holds Jerusalem. What he makes of the land, and of the Temple, is where the next chapter begins.",
      "hl":["jerusalem"],"focus":{"c":[35.2,31.7],"k":6}}},
   {"year":70,"label":"AD 70","title":"The Second Temple destroyed"},
   {"year":135,"label":"AD 135","title":"Bar Kokhba revolt ends"},
@@ -602,3 +605,85 @@ STOP167 = {
 }
 STOP167["quick"] = {"title":"Chapter 9 in brief", "ambient":"desert", "beats":NAR167.clean(NAR167.QUICK)}
 STOP167["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[167]}
+
+STOP63 = {
+ "story":"jews","year":-63,"label":"63 BC","title":"Rome arrives",
+ "keyObjects":["jerusalem","jericho","damascus","petra","alexandrium","tyre","gaza","samaria","bethshean","sepphoris","masada","alexandria"],
+ "transitionIn":{"text":"63 BC. A Roman general stands at the wall of the Temple. One party has opened Jerusalem to him; the other holds the mount. To see how a free Jewish kingdom came to this, the chapter goes back to the death of a queen.",
+   "title":"63 BC: Rome arrives","ambient":"desert","beats":NAR63.clean(NAR63.INTRO_BEATS)},
+ "transitionOut":{"to":-37,"text":"Next: Herod, king of Judaea by the grace of Rome."},
+ "events":[
+  {"id":"twobrothers","kicker":"A house divided","title":"The two brothers","date":"67–65 BC","cert":A,
+   "text":"After Queen Salome Alexandra dies, usually dated 67 BC, her elder son Hyrcanus is high priest and briefly king. His brother Aristobulus defeats him near Jericho and takes the throne. Then Antipater, an Idumean notable, brings Hyrcanus to Aretas, king of the Nabataeans, who besieges Aristobulus on the Temple mount. Josephus tells of a pious man, Onias, stoned in that siege for refusing to curse either side.",
+   "why":"The outline is in both of Josephus's histories. Army sizes, speeches and motives are his, partly from a writer at Herod's court, and are read with care.",
+   "claims":[["Aristobulus defeated Hyrcanus near Jericho and took the kingship.",A,["josephusant14","josephuswar"]],
+             ["Antipater and Aretas of the Nabataeans backed Hyrcanus and besieged Aristobulus in the Temple.",A,["josephusant14","josephuswar"]],
+             ["Josephus tells of Onias, stoned for refusing to curse the besieged; whether he is Honi the Circle-Drawer of the Mishnah is disputed.",D,["josephusant14","mishnahtaanit","atkinson2016"]],
+             ["Josephus's chronology for these months has a small inconsistency; 67 BC is the usual date.",D,["josephusant14","schurer1973"]]],
+   "src":["josephusant14","josephuswar","atkinson2012","mishnahtaanit","schurer1973"],"objects":["jerusalem","jericho","petra"],"focus":{"c":[35.4,31.3],"k":5},"hl":["jericho","petra","jerusalem"]},
+  {"id":"thirdembassy","kicker":"Two voices","title":"The third embassy","date":"63 BC, Damascus","cert":A,
+   "text":"At Damascus, Pompey hears envoys of both brothers. A third group comes too: leading men of the nation who ask to be ruled by no king, but by their priests, as in the days of their fathers. Josephus tells it, and so does the Greek historian Diodorus, writing in the same century. Josephus, quoting Strabo, adds that a golden vine sent from Judaea was later shown on the Capitol in Rome.",
+   "why":"Two independent writers report the third embassy. It matters: the brothers' civil war was not the will of the whole people.",
+   "claims":[["Pompey heard the brothers' envoys at Damascus in 63 BC.",A,["josephusant14","diodorus40"]],
+             ["A third delegation asked for rule by priests rather than kings.",A,["josephusant14","diodorus40"]],
+             ["A golden vine from Judaea was displayed on the Capitol, Josephus says, quoting Strabo.",A,["josephusant14","strabo16"]]],
+   "src":["josephusant14","diodorus40","strabo16","grabbe2020"],"objects":["damascus"],"focus":{"c":[36.3,33.5],"k":6},"hl":["damascus"]},
+  {"id":"pompey63","kicker":"The city and the mount","title":"Pompey takes the Temple, 63 BC","date":"63 BC","cert":A,
+   "text":"Hyrcanus's party opens the city to Rome; Aristobulus's party cuts the bridge and holds the Temple mount. Pompey attacks from the north, with engines brought from Tyre. The defenders fight when attacked, but will not go out on the Sabbath to stop the siege works, and the Romans use those days. After about three months the wall falls and many are killed. Josephus says the priests kept up the offerings to the end.",
+   "why":"Josephus, Strabo and Cassius Dio all describe the siege and the Sabbath. Josephus's figure of twelve thousand dead, and the exact day, are not independently fixed.",
+   "claims":[["Hyrcanus's party admitted the Romans; Aristobulus's party held the Temple mount.",A,["josephusant14","josephuswar","cassiusdio"]],
+             ["The Romans used the Sabbath to advance their works.",A,["josephusant14","cassiusdio","strabo16"]],
+             ["The mount fell after about three months with heavy loss of life.",A,["josephusant14","josephuswar","cassiusdio"]],
+             ["Josephus's figure of twelve thousand dead and the exact day of the capture are disputed.",D,["josephusant14","sharon2017"]]],
+   "src":["josephusant14","josephuswar","cassiusdio","strabo16","sharon2017"],"objects":["jerusalem","tyre"],"focus":{"c":[35.236,31.78],"k":11},"hl":["jerusalem"]},
+  {"id":"holyplace","kicker":"What was seen, what was taken","title":"The holy place","date":"63 BC","cert":D,
+   "text":"Josephus says Pompey entered the Holy of Holies, where only the high priest might go, but touched nothing: not the golden table, the lampstand, or the sacred money. Cicero, speaking in Rome in 59 BC, says the same. Cassius Dio, two and a half centuries later, says all the wealth was plundered. A Jewish poem of the time, in the Psalms of Solomon, remembers foreigners treading the altar, and reads the blow as judgement.",
+   "why":"Same event, several voices. The entry into the sanctuary is Josephus's account; whether the treasure was taken is disputed between Josephus and Cicero on one side and Dio on the other.",
+   "claims":[["Josephus says Pompey entered the Holy of Holies.",A,["josephusant14","josephuswar"]],
+             ["Josephus and Cicero say Pompey took nothing; Dio says the wealth was plundered.",D,["josephusant14","cicero","cassiusdio"]],
+             ["The Psalms of Solomon lament foreigners on the altar and read the disaster as judgement.",T,["psalmssolomon"]]],
+   "src":["josephusant14","josephuswar","cicero","cassiusdio","psalmssolomon","sharon2017"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":12},"hl":["jerusalem"]},
+  {"id":"smallerjudaea","kicker":"The settlement","title":"A smaller Judaea","date":"63 BC","cert":A,
+   "text":"Pompey leaves Hyrcanus as high priest, not king, and the land pays tribute to Rome. The coastal cities from Gaza to Dor, Samaria, Beth-Shean and the Greek towns east of the Jordan are taken from Jewish rule and put under the new province of Syria; several later count their years from this 'liberation' on their coins. Judaea keeps Idumea, Galilee and the Jewish lands across the Jordan. Aristobulus and his children are taken to Rome for Pompey's triumph.",
+   "why":"The list of detached cities is in Josephus and confirmed by the cities' own later coin eras. Whether Hyrcanus already held the title ethnarch in 63 BC is disputed.",
+   "claims":[["Hyrcanus remained high priest, not king, and Judaea paid tribute.",A,["josephusant14","smallwood1976"]],
+             ["Pompey detached the coastal and Hellenistic cities and placed them under Syria.",A,["josephusant14","schurer1973"]],
+             ["Several of these cities later dated their coins from the Pompeian era.",A,["meshorer2001","schurer1973"]],
+             ["Whether the title ethnarch belongs to 63 BC or only to Caesar's grant of 47 BC is disputed.",D,["sharon2017","smallwood1976"]]],
+   "src":["josephusant14","josephuswar","schurer1973","smallwood1976","meshorer2001","sharon2017"],"objects":["gaza","dor","samaria","bethshean","gadara","joppa"],"focus":{"c":[35.1,32.2],"k":4.5},"hl":["gaza","dor","samaria","bethshean","gadara"]},
+  {"id":"crassus54","kicker":"A second blow","title":"Crassus and the treasure","date":"57–53 BC","cert":A,
+   "text":"Revolts by Aristobulus's son Alexander, and then by Aristobulus himself, are put down by Gabinius, governor of Syria, who divides the land among five councils and rebuilds Greek cities. In 54 BC Crassus, on his way to war with Parthia, takes the Temple's gold, Josephus says. The next year Crassus dies with much of his army at Carrhae.",
+   "why":"The Temple robbery is told by Josephus; the Parthian campaign and Carrhae are told by Plutarch and Dio. Josephus's story of a priest and a golden beam is his alone.",
+   "claims":[["Gabinius put down revolts and set up five councils, Josephus says.",A,["josephusant14","josephuswar"]],
+             ["Crassus took the Temple treasure in 54 BC, Josephus says.",A,["josephusant14","josephuswar"]],
+             ["Crassus was defeated and killed at Carrhae in 53 BC.",A,["plutarch","cassiusdio"]]],
+   "src":["josephusant14","josephuswar","plutarch","cassiusdio","sharon2017"],"objects":["jerusalem","sepphoris","gadara","amathus","jericho"],"focus":{"c":[35.45,32.2],"k":5},"hl":["jerusalem","sepphoris","gadara","amathus","jericho"]},
+  {"id":"caesarantipater","kicker":"Rome's civil war","title":"Caesar and Antipater","date":"48–43 BC","cert":A,
+   "text":"Pompey, beaten by Caesar, is killed as he lands in Egypt in 48 BC. In 47 BC Antipater brings troops to help Caesar in his war at Alexandria. Caesar confirms Hyrcanus as high priest and ethnarch, and Antipater holds the real power; Antipater sets his sons Phasael over Jerusalem and Herod over Galilee. After Caesar's murder in 44 BC, Antipater is poisoned in 43 BC.",
+   "why":"Pompey's death is in Plutarch and Dio. The grants to Hyrcanus are in decrees Josephus quotes; how far their wording is original is discussed.",
+   "claims":[["Pompey was killed in Egypt in 48 BC.",A,["plutarch","cassiusdio"]],
+             ["Antipater helped Caesar at Alexandria; Caesar confirmed Hyrcanus as high priest and ethnarch.",A,["josephusant14","josephuswar"]],
+             ["The wording of the Roman decrees Josephus quotes is discussed.",D,["pucci1998"]],
+             ["Antipater was poisoned in 43 BC.",A,["josephusant14","josephuswar"]]],
+   "src":["plutarch","cassiusdio","josephusant14","josephuswar","pucci1998"],"objects":["pelusium","alexandria","jerusalem","sepphoris"],"focus":{"c":[33.5,31.5],"k":3.2},"hl":["pelusium","alexandria","jerusalem"]},
+  {"id":"kinginrome","kicker":"The end of the house","title":"A king named in Rome","date":"40–37 BC","cert":A,
+   "text":"In 40 BC the Parthians and Antigonus, son of Aristobulus, take Jerusalem. Hyrcanus is mutilated so he can no longer be high priest; Phasael dies. Antigonus rules as king and high priest, and his coins name him so, some with the Temple lampstand and table. Herod flees to Rome, where the Senate names him king. In 37 BC, with the Roman general Sosius, he takes Jerusalem; Antigonus is executed, and the Hasmonean kings are finished.",
+   "why":"Josephus, Dio and Plutarch tell the events; the coins of Antigonus are real objects. This box is the hinge to the next chapter, Herod's reign.",
+   "claims":[["In 40 BC the Parthians and Antigonus took Jerusalem.",A,["josephusant14","cassiusdio"]],
+             ["Antigonus's coins name him high priest (Hebrew) and king (Greek); some show the menorah and table.",A,["meshorer2001"]],
+             ["The Roman Senate named Herod king in 40 BC.",A,["josephusant14","appian"]],
+             ["Herod and Sosius took Jerusalem in 37 BC, and Antigonus was executed.",A,["josephusant14","cassiusdio","plutarch"]]],
+   "src":["josephusant14","josephuswar","cassiusdio","plutarch","appian","meshorer2001"],"objects":["jerusalem","masada","petra"],"focus":{"c":[35.235,31.777],"k":8},"hl":["jerusalem","masada"]},
+ ],
+ "explore":{
+  "key":["jerusalem","jericho","damascus","petra","alexandrium","tyre","gaza","samaria","bethshean","sepphoris","masada","alexandria"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":-37, "title":"From c. 67 BC to 37 BC",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"philistia":"philistines","ammon":"ammon","moab":"moab","edom":"edom","judah":"judah","assyria":"assyria","prov":"assyria","samerina":"assyria","babylon":"babylon_s","egypt":"egypt"},
+  "ambient":"desert",
+  "beats":NAR63.clean(NAR63.PLAY)}
+}
+STOP63["quick"] = {"title":"Chapter 10 in brief", "ambient":"desert", "beats":NAR63.clean(NAR63.QUICK)}
+STOP63["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[63]}
