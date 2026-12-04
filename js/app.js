@@ -133,8 +133,9 @@ function fit(){
   const [W, S, E, N] = WORLD.bounds, a = projection([W, N]), b = projection([E, N]), c = projection([W, S]), d = projection([E, S]), m = projection([(W + E) / 2, S]);
   const x0 = Math.max(a[0], c[0]), y0 = Math.min(a[1], b[1]), x1 = Math.min(b[0], d[0]), y1 = m[1];
   if (RELIEF){ RELIEF_KEY = ''; updateRelief(); }
+  VPS = null;
   zoom.extent([[0,0],[w,h]]).translateExtent([[x0, y0], [x1, y1]]).scaleExtent([Math.max(.2, Math.min(1, Math.max(w / (x1 - x0), h / (y1 - y0)))), WORLD.maxZoom || 160]);
-  redraw();
+  redraw(); scaleBarSoon();
 }
 // ---------- shaded relief: a tile pyramid in the map's own projection, under every vector layer ----------
 // data/terrain.json (build/terrain/render_tiles.py) describes a grid at projection scale 1 / translate 0: level n has
@@ -273,7 +274,7 @@ function cullNow(){
   // the map's edge and the buttons that float over it (explore chip, map key, the hint): a place label that would be
   // cut by the edge or sit under a button hides until there is room (the dot stays)
   const vr = $('vp').getBoundingClientRect(), ui = [];
-  if (!PLAY) for (const el of [$('xp'), $('legend'), document.querySelector('#vp .hint')]){
+  if (!PLAY) for (const el of [$('xp'), $('legend'), document.querySelector('#vp .hint'), $('scalebar')]){
     if (!el || el.hidden || el.offsetParent === null || +(getComputedStyle(el).opacity) < .2) continue;
     const r = el.getBoundingClientRect(); if (r.width) ui.push(r);
   }
@@ -292,7 +293,22 @@ function cullNow(){
   W.forEach(([el, cls, on]) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); });
 }
 let TR = {k:1, x:0, y:0};
-const zoom = d3.zoom().scaleExtent([1, 160]).on('zoom', e => { TR = e.transform; K = e.transform.k; root.attr('transform', e.transform); scaleMarks(); reliefSoon(); });
+const zoom = d3.zoom().scaleExtent([1, 160]).on('zoom', e => { TR = e.transform; K = e.transform.k; root.attr('transform', e.transform); scaleMarks(); reliefSoon(); scaleBarSoon(); });
+// ---------- scale bar: a round distance (1, 2 or 5 x 10^n km) that fits in about 90 px at the middle of the view ----------
+let sbRaf = 0;
+const scaleBarSoon = () => { if (!sbRaf) sbRaf = requestAnimationFrame(() => { sbRaf = 0; scaleBar(); }); };
+function scaleBar(){
+  const bar = $('sbbar'), txt = $('sbtxt'); if (!bar || !projection.invert) return;
+  const [w, h] = VPS || (VPS = size()); if (!w) return;
+  const inv = (x, y) => projection.invert([(x - TR.x) / TR.k, (y - TR.y) / TR.k]);
+  const a = inv(w / 2 - 50, h / 2), b = inv(w / 2 + 50, h / 2); if (!a || !b) return;
+  const R = Math.PI / 180, hav = Math.sin((b[1] - a[1]) * R / 2) ** 2 + Math.cos(a[1] * R) * Math.cos(b[1] * R) * Math.sin((b[0] - a[0]) * R / 2) ** 2;
+  const kmPx = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(hav))) / 100; if (!(kmPx > 0)) return;
+  const max = 90 * kmPx, p = Math.pow(10, Math.floor(Math.log10(max))), km = [5, 2, 1].map(m => m * p).find(v => v <= max) || p;
+  bar.style.width = Math.round(km / kmPx) + 'px';
+  const mi = km * 0.621371, mis = mi >= 10 ? Math.round(mi) : mi >= 1 ? +mi.toFixed(1) : +mi.toFixed(2);
+  txt.textContent = (km >= 1 ? km.toLocaleString('en') + ' km' : Math.round(km * 1000) + ' m') + ' · ' + mis + ' mi';
+}
 svg.call(zoom).on('dblclick.zoom', null);
 svg.append('defs').html('<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6"/></filter>');
 
@@ -1746,6 +1762,23 @@ function timelineState(s){
   d3.selectAll('#track .mk').classed('cur', (d, j) => j === cur);
   $('pill').textContent = s.label; YEAR = null;
 }
+// changing chapter on the map: the old borders fade out while the new ones and the places fade in (no hard cut)
+function mapGhost(){
+  if (REDUCED() || !gZones.node().firstChild) return null;
+  const g = gZones.node().cloneNode(true); g.removeAttribute('id'); g.classList.add('ghost'); g.setAttribute('aria-hidden', 'true');
+  // the ghost keeps the look (computed paint, frozen inline) but none of the classes, so nothing selects it as a zone
+  const src = [...gZones.node().querySelectorAll('*')], dst = [...g.querySelectorAll('*')];
+  const P = ['fill', 'fill-opacity', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'opacity', 'mix-blend-mode', 'vector-effect', 'font', 'letter-spacing', 'text-transform', 'text-anchor', 'paint-order', 'visibility', 'display'];
+  src.forEach((e, i) => { const c = getComputedStyle(e), d = dst[i]; if (!d) return; d.setAttribute('style', P.map(k => k + ':' + c.getPropertyValue(k)).join(';')); d.removeAttribute('class'); d.removeAttribute('id'); });
+  g.removeAttribute('class'); g.setAttribute('class', 'ghost');
+  gZones.node().parentNode.insertBefore(g, gZones.node());
+  return g;
+}
+function mapFadeIn(ghost){
+  if (ghost) setTimeout(() => ghost.remove(), 650);
+  if (REDUCED() || !ghost) return;
+  [gZones.node(), gPts.node()].forEach(n => { n.classList.remove('mapin'); void n.getBoundingClientRect; n.classList.add('mapin'); clearTimeout(n._mapin); n._mapin = setTimeout(() => n.classList.remove('mapin'), 700); });
+}
 async function go(i){
   if (PLAY) playStop(true);
   cur = Math.max(0, Math.min(STORY.stops.length - 1, i)); XEND = -1;
@@ -1759,7 +1792,9 @@ async function go(i){
   if (s.file || (s.soon && ls.file)){
     [STOP, ERA] = await Promise.all([getJSON(ls.file), getJSON(ls.era)]);
     if (!ERA._wound){ rewindAll(ERA.zones); ERA._wound = true; }
+    const ghost = mapGhost();
     clearFx(); drawZones(ERA); drawObjects(); loadExplored();
+    mapFadeIn(ghost);
     if (s.file){ MODE = 'stop'; $('chapter').textContent = STOP.title; $('ev').hidden = false; drawKeys(); showStep(0); }
     else if (STOP.play && STOP.play.to === s.year) arriveSoon(cur, true);
     else { MODE = 'none'; drawKeys(); }
