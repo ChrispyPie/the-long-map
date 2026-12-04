@@ -81,8 +81,8 @@ async function loadRegion(id){
     const t = await getJSON(r.vector), o = t.objects, g = gLand.insert('g', 'path').attr('class', 'region r-' + id);
     const land = rewindAll(d3.feature(t, o.land));
     g.append('path').datum(land).attr('class', 'land');
-    if (o.lakes) g.selectAll('path.lake').data(rewindAll(d3.feature(t, o.lakes)).features).join('path').attr('class', 'lake');
-    if (o.rivers) g.selectAll('path.river').data(d3.feature(t, o.rivers).features).join('path').attr('class', 'river');
+    if (o.lakes) g.selectAll('path.lake').data(smoothGeo(rewindAll(d3.feature(t, o.lakes))).features).join('path').attr('class', 'lake');
+    if (o.rivers) g.selectAll('path.river').data(smoothGeo(d3.feature(t, o.rivers)).features).join('path').attr('class', riverClass);
     g.append('path').datum(coastOf(land, [r.bbox, near().bbox])).attr('class', 'coast');
     g.selectAll('path').attr('d', path);
     REGION[id] = 'ok'; document.body.dataset.regions = Object.keys(REGION).filter(k => REGION[k] === 'ok').join(' ');
@@ -98,6 +98,31 @@ function rewind(f){
   return f;
 }
 const rewindAll = fc => { (fc.features || [fc]).forEach(rewind); return fc; };
+// rivers and lakes come quantized (~200-370 m steps), which shows as stair steps when zoomed in close: two rounds of
+// Chaikin corner cutting, done once at load, give them a natural curve (line ends stay put; rings stay closed)
+function chaikin(pts, closed, n = 2){
+  for (let r = 0; r < n && pts.length > 2; r++){
+    const out = closed ? [] : [pts[0]], m = pts.length - (closed ? 1 : 0);
+    for (let i = 0; i < m - (closed ? 0 : 1); i++){
+      const a = pts[i], b = pts[(i + 1) % m];
+      out.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]);
+    }
+    if (closed) out.push(out[0]); else out.push(pts[pts.length - 1]);
+    pts = out;
+  }
+  return pts;
+}
+function smoothGeo(fc){
+  (fc.features || [fc]).forEach(f => { const g = f.geometry; if (!g) return;
+    if (g.type === 'LineString') g.coordinates = chaikin(g.coordinates, false);
+    else if (g.type === 'MultiLineString') g.coordinates = g.coordinates.map(l => chaikin(l, false));
+    else if (g.type === 'Polygon') g.coordinates = g.coordinates.map(r => chaikin(r, true));
+    else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map(P => P.map(r => chaikin(r, true))); });
+  return fc;
+}
+// the great rivers of the story draw a little heavier than their tributaries
+const MAJOR_RIVER = /^(Nile|Euphrates|Tigris|Jordan|Shatt al Arab|Danube)$/;
+const riverClass = d => 'river' + (d.properties && d.properties.src === 'approx' ? ' approx' : '') + (d.properties && MAJOR_RIVER.test(d.properties.name || '') ? ' major' : '');
 function size(){ const r = $('vp').getBoundingClientRect(); return [r.width, r.height]; }
 
 function fit(){
@@ -334,7 +359,9 @@ function drawObjects(){
   inner.append('circle').attr('class','hit tap').attr('r', d => top(d.o.type) ? 15 : 12).on('click', (e, d) => { e.stopPropagation(); openObj(d.o.id); });
   // the film's highlight: a soft pulsing ring around the place the narrator names (shown only on .hl while a film plays)
   inner.filter(d => pointy(d.o.type)).append('circle').attr('class','ring').attr('r', 8);
-  inner.filter(d => d.o.type === 'city').append('circle').attr('class','dot').attr('r', d => d.o.rank === 1 ? 3 : 2.4);
+  // cities: a dot with a light rim; the great cities (rank 1) a ringed dot, the old map sign for a capital
+  inner.filter(d => d.o.type === 'city').append('circle').attr('class','dot').attr('r', d => d.o.rank === 1 ? 3.6 : 2.5);
+  inner.filter(d => d.o.type === 'city' && d.o.rank === 1).append('circle').attr('class','dotc').attr('r', 1.5);
   inner.filter(d => d.o.type === 'site').append('rect').attr('class','dot').attr('x',-2.2).attr('y',-2.2).attr('width',4.4).attr('height',4.4).attr('transform','rotate(45)');
   inner.append('text').attr('class','lab').attr('x', d => pointy(d.o.type) ? 4.5 : 0).attr('y', d => pointy(d.o.type) ? 3.6 : 3.5)
     .attr('text-anchor', d => pointy(d.o.type) ? 'start' : 'middle').text(d => d.o.name);
@@ -2128,11 +2155,11 @@ getJSON('data/site.json').then(c => { SITE = c || {}; [['donateUrl', 'donate'], 
   if (tcfg && tcfg.grid && near1(tcfg.grid.parallels, projection.parallels()) && near1(tcfg.grid.rotate, projection.rotate())) addRelief(tcfg);
   const baseLand = rewindAll(d3.feature(base, o.land));
   gLand.append('path').datum(baseLand).attr('class','land');
-  const lakes = rewindAll(d3.feature(base, o.lakes)).features;
+  const lakes = smoothGeo(rewindAll(d3.feature(base, o.lakes))).features;
   gLand.selectAll('path.lake').data(lakes).join('path').attr('class','lake');
   lakes.forEach(f => (LAKES[f.properties.name] = LAKES[f.properties.name] || []).push(f));
-  const rivers = d3.feature(base, o.rivers).features;
-  gLand.selectAll('path.river').data(rivers).join('path').attr('class', d => 'river' + (d.properties.src === 'approx' ? ' approx' : ''));
+  const rivers = smoothGeo(d3.feature(base, o.rivers)).features;
+  gLand.selectAll('path.river').data(rivers).join('path').attr('class', riverClass);
   rivers.forEach(f => (RIVERS[f.properties.name] = RIVERS[f.properties.name] || []).push(f));
   gLand.append('path').datum(coastOf(baseLand, [near().bbox])).attr('class','coast');
   REGION[near().id || 'near-east'] = 'ok';
