@@ -13,11 +13,11 @@ rendered with a 1-px bleed (514 px) so neighbours overlap and no seam shows.
 |---|---|---|---|
 | 0–2 | 4–6 | the whole world map, lon -20..95, lat -2..66 | 9–36 |
 | 3 | 7 | the whole world map again, sharper | 71 |
-| 4 | 8 | Egypt (to Thebes/Aswan), Levant, Mesopotamia, Anatolia | 143 |
-| 5 | 9 | Egypt to the Euphrates, Nile valley and Delta, Anatolia | 286 |
-| 6 | 10 | the Levant, Nile Delta, central Anatolia / Hattusa | 572 |
-| 7 | 11 | Israel / Judah; Nile Delta, Goshen, Giza / Memphis; Hattusa, Troy, and key Syrian sites (Ugarit, Kadesh, Carchemish, Damascus, Byblos, Emar, Hamath, Qarqar, Ain Dara). Not Mesopotamia. | 1144 |
-| 8 | 12 | the hill country (Samaria to Hebron, Lachish, the Dead Sea); close-ups of the same Egypt / Anatolia / Syria sites | 2288 |
+| 4 | 8 | Egypt (to Thebes/Aswan), Levant, Mesopotamia, Anatolia; Elam/Media/Fars; Italy | 143 |
+| 5 | 9 | Egypt to the Euphrates, Nile valley and Delta, Anatolia; Mesopotamia to Susa; Fars; Ecbatana; Latium | 286 |
+| 6 | 10 | the Levant, Nile Delta, central Anatolia / Hattusa; Babylon, Nineveh, Ur, Susa, Persepolis/Pasargadae, Alexandria, Antioch, Rome | 572 |
+| 7 | 11 | Israel / Judah; Nile Delta, Goshen, Giza / Memphis; Hattusa, Troy, and key Syrian sites (Ugarit, Kadesh, Carchemish, Damascus, Byblos, Emar, Hamath, Qarqar, Ain Dara); Babylon, Nineveh, Ur, Susa, Persepolis/Pasargadae, Alexandria, Antioch, Rome/Ostia | 1144 |
+| 8 | 12 | the hill country (Samaria to Hebron, Lachish, the Dead Sea); close-ups of the same Egypt / Anatolia / Syria sites; Galilee (Sepphoris, Tiberias, Gamla), Caesarea, the south Dead Sea; Babylon, Nineveh, Ur, Susa, Persepolis, Pasargadae, Rome | 2288 |
 
 To give a new region (e.g. Europe or Central Asia for a later book) detail, add its lon/lat box to the levels it
 needs in `pyramid.py` and re-run the three steps below; the site picks the tiles up from the manifest.
@@ -34,6 +34,7 @@ leave stay underneath until the new ones have loaded. So the first load is a han
     MAPSHAPER=node_modules/.bin/mapshaper build/world/build.sh   # outer land (coast mask outside the Near East)
     python3 build/terrain/fetch_tiles.py      # DEM tiles -> /workspace/tlm-terrain/cache (~330 MB, not in repo)
     node build/terrain/rings.js               # land rings in raw units -> /workspace/tlm-terrain/work/rings_raw.json
+    ONLY_NEW=1 python3 build/terrain/render_tiles.py 4 5 6 7 8   # after adding boxes: bake only the new tiles
     python3 build/terrain/render_tiles.py     # -> images/terrain/<n>/<i>_<j>.webp + data/terrain.json (~1 min, 8 cores)
 
 Look (render.py): warm parchment hypsometric tint, multi-scale hillshade (fine + broad + a soft north light),
