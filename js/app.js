@@ -270,15 +270,24 @@ function cullNow(){
   gPts.selectAll('g.obj').each(function(d){ if (this.style.display !== 'none') objs.push([this, d, pr(d)]); });
   objs.sort((a, b) => a[2] - b[2]);
   objs.forEach(x => x.push(rect(x[0].querySelector('.lab'))));
+  // the map's edge and the buttons that float over it (explore chip, map key, the hint): a place label that would be
+  // cut by the edge or sit under a button hides until there is room (the dot stays)
+  const vr = $('vp').getBoundingClientRect(), ui = [];
+  if (!PLAY) for (const el of [$('xp'), $('legend'), document.querySelector('#vp .hint')]){
+    if (!el || el.hidden || el.offsetParent === null || +(getComputedStyle(el).opacity) < .2) continue;
+    const r = el.getBoundingClientRect(); if (r.width) ui.push(r);
+  }
+  const cut = r => r.left < vr.left + 2 || r.right > vr.right - 2 || r.top < vr.top + 2 || r.bottom > vr.bottom - 2;
   // decide, then write
   const W = [];
   // in a film the places the narrator names always keep their labels: they claim their space first
   hls.forEach(([el, r]) => { if (r && !hit(r)){ W.push([el, 'nolab', false]); boxes.push(r); first.add(el); } });
   zl.forEach(([t, r]) => { if (!r){ W.push([t, 'zcull', false]); return; } const c = hit(r); W.push([t, 'zcull', c]); if (!c) boxes.push(r); });
   fx.forEach(([t, r]) => { if (!r){ W.push([t, 'nolabt', false]); return; } const c = hit(r); W.push([t, 'nolabt', c]); if (!c) boxes.push(r); });
-  for (const [el, , , r] of objs){
+  boxes.push(...ui);
+  for (const [el, d, , r] of objs){
     if (first.has(el) || !r) continue;
-    const c = hit(r); W.push([el, 'nolab', c]); if (!c) boxes.push(r);
+    const c = hit(r) || (d.o.id !== openId && cut(r)); W.push([el, 'nolab', c]); if (!c) boxes.push(r);
   }
   W.forEach(([el, cls, on]) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); });
 }
