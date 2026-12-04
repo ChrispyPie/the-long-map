@@ -258,6 +258,20 @@ for f in f167:
     f63.append(f)
 z63 = dict(z167); l63 = dict(l167, judah=[35.18,31.72]); zl63 = dict(zl167, judah="JUDAEA")
 era63 = {"year":-63,"label":"63 BC","zones":{"type":"FeatureCollection","features":f63},"zoneObjects":z63,"labelAt":l63,"zoneLabels":zl63,"note":NOTE}
+# Late eras: the Assyrian and Kassite-era shapes carried over from the earlier maps are no longer true after 539 BC
+# (Assyria fell in 612-609 BC; Elam, Babylonia, Ammon, Moab and the old provinces were absorbed by Persia and then
+# the Hellenistic kingdoms). Drop them, keep only shapes that still hold, and relabel the rest for their time.
+def trim_era(e, drop, labels=None, objs=None):
+    e["zones"]["features"] = [f for f in e["zones"]["features"] if f["properties"]["zone"] not in drop]
+    for k in ("zoneObjects","labelAt","zoneLabels"):
+        e[k] = {z: v for z, v in e[k].items() if z not in drop}
+    e["zoneLabels"].update(labels or {}); e["zoneObjects"].update(objs or {})
+    for f in e["zones"]["features"]:
+        if f["properties"]["zone"] == "samerina": f["properties"]["part"] = "Samaria, the district around the old northern capital (borders uncertain)"
+        if f["properties"]["zone"] == "edom" and e["year"] >= -167: f["properties"]["part"] = "Land of the Nabataeans around Petra (extent uncertain)"
+trim_era(era538, {"assyria","prov","damascus"}, {"samerina":"SAMARIA"}, {"samerina":"samaria"})
+trim_era(era167, {"assyria","babylon","elam","prov","damascus","ammon","moab","philistia"}, {"samerina":"SAMARIA","edom":"NABATAEANS"}, {"samerina":"samaria"})
+trim_era(era63, {"assyria","babylon","elam","prov","damascus","ammon","moab","philistia","samerina"}, {"edom":"NABATAEANS"})
 stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")

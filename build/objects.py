@@ -384,3 +384,6 @@ later('dor', -63, "A harbour town on the Carmel coast. Pompey took it from Jewis
 later('alexandria', -63, "Capital of Ptolemaic Egypt and home to a great Jewish community. In 48–47 BC Julius Caesar was trapped here in a hard war, and Antipater brought him help from Judaea.",
   ['josephusant14','plutarch'], people="Greeks, Egyptians and Jews",
   facts=[("Antipater helped Caesar in the Alexandrian war, Josephus says.",A,['josephusant14','josephuswar'])])
+later('egypt', -167, "Egypt under the Ptolemies, a Greek-Macedonian dynasty founded after the death of Alexander and ruled from Alexandria. The Ptolemies held Judaea until about 200 BC, when the Seleucid king Antiochus III took it from them. By the first century BC the dynasty leaned more and more on Rome.", ["grabbe2008","grabbe2020"], people="Egyptians; Greeks and Macedonians; a large Jewish community in Alexandria")
+later('edom', -167, "By the Hellenistic period the land around Petra is held by the Nabataeans, an Arab people grown rich on the caravan trade in incense and spices. Many Edomites had moved west into the southern hills of Judah, a land the Greeks called Idumea; the Hasmonean John Hyrcanus conquered it in the late second century BC.", ["josephusant","josephusant14","grabbe2008"], people="Nabataeans")
+
