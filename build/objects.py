@@ -342,3 +342,45 @@ later('samaria', -167, "The old capital of the northern kingdom, refounded in th
 later('tyre', -167, "The old Phoenician island city. Arrian records that Alexander took it in 332 BC after a long siege, on his way to Egypt. It remained a great port of the Hellenistic world.",
   ['arrian','tcherikover1959'], people="Phoenicians, under Hellenistic kings",
   facts=[("Alexander takes Tyre in 332 BC after a long siege, in the Greek historians.",A,['arrian'])])
+
+# ---------- 63 BC (Chapter 10): Rome arrives ----------
+o("jericho","city","Jericho",{"at":[35.444,31.856]},3,"An oasis town in the Jordan valley, north of the Dead Sea. The Hasmonean kings built winter palaces here, with pools and gardens; Josephus says the brothers Hyrcanus and Aristobulus fought near Jericho in 67 BC, and Pompey passed through on his way to Jerusalem.",["netzer2001","josephusant14"],people="Jews",since=-63,alt="Tulul Abu al-'Alayiq (the palaces)",
+  facts=[("Hasmonean winter palaces with pools have been excavated here.",A,["netzer2001"]),("Josephus says Aristobulus defeated Hyrcanus near Jericho.",A,["josephusant14","josephuswar"]),("Jericho was one of Gabinius's five council seats, Josephus says.",A,["josephusant14"])])
+o("petra","city","Petra",{"at":[35.444,30.329]},2,"Capital of the Nabataean kings, an Arab kingdom of caravan trade east and south of the Dead Sea. Its king Aretas III took the side of Hyrcanus and besieged Jerusalem in about 65 BC. The famous carved facades are mostly later.",["josephusant14","atkinson2016"],people="Nabataeans",since=-63,alt="Raqmu",
+  facts=[("Aretas, king of the Nabataeans, helped Hyrcanus besiege Aristobulus in Jerusalem, until Rome ordered him away.",A,["josephusant14","josephuswar"]),("Herod passed this way in his flight of 40 BC, Josephus says.",A,["josephusant14"])])
+o("alexandrium","site","Alexandrium",{"at":[35.461,32.096]},3,"A Hasmonean fortress on the sharp hill of Qarn Sartaba, high above the Jordan valley. Josephus says Aristobulus met Pompey here in 63 BC, and that the fortress was fought over again in the revolts that followed.",["josephusant14","atkinson2016"],people=None,since=-63,alt="Qarn Sartaba",
+  facts=[("Josephus places Aristobulus here on the eve of the siege of 63 BC.",A,["josephusant14","josephuswar"])])
+o("sepphoris","city","Sepphoris",{"at":[35.279,32.753]},3,"A town in the hills of Galilee. Josephus says the Roman governor Gabinius made it one of the five council seats in about 57 BC. In 47 BC a young Herod was set over Galilee.",["josephusant14","sharon2017"],people="Jews",since=-63,alt="Tzippori",
+  facts=[("One of Gabinius's five council seats, Josephus says.",A,["josephusant14"])])
+o("gadara","city","Gadara",{"at":[35.682,32.655]},4,"A Greek city east of the Jordan, above the Yarmuk. Pompey freed it from Jewish rule in 63 BC, and Josephus says Gabinius made it one of his five council seats.",["josephusant14","schurer1973"],people="Greek-speaking townspeople",since=-63,alt="Umm Qais",
+  facts=[("Detached from Jewish rule by Pompey in 63 BC.",A,["josephusant14","schurer1973"])])
+o("amathus","site","Amathus",{"at":[35.61,32.18]},4,"A fortified town east of the Jordan, in Peraea. Josephus names it as one of Gabinius's five council seats.",["josephusant14","sharon2017"],people="Jews",since=-63,alt="Tell Ammata",
+  facts=[("One of Gabinius's five council seats, Josephus says.",A,["josephusant14"])])
+o("masada","site","Masada",{"at":[35.354,31.316]},3,"A flat-topped rock fortress above the Dead Sea. Josephus says Herod left his family here when he fled the Parthians in 40 BC, and that they held out until he returned. His great palaces on the rock came later.",["josephusant14","josephuswar"],people=None,since=-63,
+  facts=[("Herod's family held out here in 40–39 BC, Josephus says.",A,["josephusant14","josephuswar"])])
+o("pelusium","city","Pelusium",{"at":[32.55,31.05]},3,"Egypt's eastern gateway city on the coast, at the mouth of the easternmost branch of the Nile. Pompey was killed near here when he landed in Egypt in 48 BC.",["plutarch","cassiusdio"],people="Egyptians",since=-63,alt="Tell el-Farama",
+  facts=[("Pompey was killed on landing near Pelusium in 48 BC.",A,["plutarch","cassiusdio"])])
+later('jerusalem', -63, "The city of the Second Temple and of the Hasmonean kings. In 63 BC one party opened it to Pompey and the other held the Temple mount for about three months, until the Romans broke in. In 40 BC the Parthians and Antigonus took it, and in 37 BC Herod took it with a Roman army.",
+  ['josephusant14','josephuswar','cassiusdio'], people="Jews, under Rome",
+  facts=[("Pompey took the Temple mount in 63 BC after a siege of about three months.",A,['josephusant14','cassiusdio']),("Herod and Sosius took the city in 37 BC.",A,['josephusant14','cassiusdio'])])
+later('damascus', -63, "A great Syrian city, now in the Roman province of Syria. Pompey's officer Scaurus came here, and in 63 BC Pompey himself heard the envoys of the two brothers here, and of a third party that wanted no king.",
+  ['josephusant14','diodorus40'], people="Syrians, under Rome",
+  facts=[("Pompey heard the Jewish envoys at Damascus in 63 BC.",A,['josephusant14','diodorus40'])])
+later('samaria', -63, "A Hellenistic city taken from Jewish rule by Pompey in 63 BC and rebuilt by the Roman governor Gabinius. Herod will later rebuild it again as Sebaste.",
+  ['josephusant14','schurer1973'], people="A Hellenistic population and Samaritans",
+  facts=[("Detached from Jewish rule by Pompey, and rebuilt by Gabinius.",A,['josephusant14','schurer1973'])])
+later('bethshean', -63, "Called Scythopolis by the Greeks. Pompey freed it from Jewish rule in 63 BC, and Gabinius rebuilt it. It is grouped with the Greek cities east of the Jordan.",
+  ['josephusant14','schurer1973'], people="Greek-speaking townspeople",
+  facts=[("Detached from Jewish rule by Pompey in 63 BC.",A,['josephusant14','schurer1973'])])
+later('gaza', -63, "A Greek city on the coast road to Egypt. Pompey took it from Jewish rule in 63 BC and placed it under the province of Syria; Gaza later counted its years from the coming of Rome.",
+  ['josephusant14','schurer1973','meshorer2001'], people="Greek-speaking townspeople",
+  facts=[("Detached by Pompey in 63 BC; later coins count years from the Roman era.",A,['schurer1973','meshorer2001'])])
+later('joppa', -63, "Judaea's port. Pompey took it from Jewish rule in 63 BC; Josephus says Caesar later gave it back to Hyrcanus.",
+  ['josephusant14','pucci1998'], people="Jews and Greeks",
+  facts=[("Josephus quotes a decree of Caesar returning Joppa to the Jews.",D,['josephusant14','pucci1998'])])
+later('dor', -63, "A harbour town on the Carmel coast. Pompey took it from Jewish rule in 63 BC.",
+  ['josephusant14','schurer1973'], people="Greek-speaking townspeople",
+  facts=[("Detached by Pompey in 63 BC.",A,['josephusant14','schurer1973'])])
+later('alexandria', -63, "Capital of Ptolemaic Egypt and home to a great Jewish community. In 48–47 BC Julius Caesar was trapped here in a hard war, and Antipater brought him help from Judaea.",
+  ['josephusant14','plutarch'], people="Greeks, Egyptians and Jews",
+  facts=[("Antipater helped Caesar in the Alexandrian war, Josephus says.",A,['josephusant14','josephuswar'])])
