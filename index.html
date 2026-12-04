@@ -238,11 +238,16 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   body.playing .legend, body.playing .hint { display:none; }
   .ev.dim { opacity:.55; }
   .fx { pointer-events:none; }
-  .arrow .shaft { fill:none; stroke-width:3; vector-effect:non-scaling-stroke; stroke-linecap:round; }
-  .arrow.mig .shaft { stroke:#8a1f1f; } .arrow.mig .tip { fill:#8a1f1f; }
+  .arrow .shaft { fill:none; stroke-width:3.2; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
+  .arrow .casing { fill:none; stroke:#fbf3dc; stroke-opacity:.75; stroke-width:6.5; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }
+  .arrow .tip path { stroke:#fbf3dc; stroke-width:1.4; stroke-linejoin:round; paint-order:stroke; }
+  .arrow .head circle { fill:#ffd88a; fill-opacity:.55; stroke:#fff3d0; stroke-width:1.2; stroke-opacity:.8; }
+  .arrow .head { pointer-events:none; }
+  .arrow.unsure .casing { stroke-dasharray:9 3; }
+  .arrow.mig .shaft { stroke:#8a1f1f; } .arrow.mig .tip path { fill:#8a1f1f; }
   .arrow.unsure .shaft { stroke-dasharray:7 5; }
-  .arrow.side-egypt .shaft { stroke:#1f4f8a; stroke-width:3.5; } .arrow.side-egypt .tip { fill:#1f4f8a; }
-  .arrow.side-enemy .shaft { stroke:#8a1f1f; } .arrow.side-enemy .tip { fill:#8a1f1f; }
+  .arrow.side-egypt .shaft { stroke:#1f4f8a; stroke-width:3.5; } .arrow.side-egypt .tip path { fill:#1f4f8a; }
+  .arrow.side-enemy .shaft { stroke:#8a1f1f; } .arrow.side-enemy .tip path { fill:#8a1f1f; }
   .fxlab text, .battle .blab { font:700 calc(11px * var(--tsm))/1 var(--sans); fill:#5a1010; paint-order:stroke; stroke:#efe6cc; stroke-width:3px; stroke-linejoin:round; text-anchor:middle; }
   .battle .blab { text-anchor:start; fill:#3a1a00; }
   .battle .core { fill:#b3261e; stroke:#fff; stroke-width:1.5; } .battle.unsure .core { stroke-dasharray:2 2; }
