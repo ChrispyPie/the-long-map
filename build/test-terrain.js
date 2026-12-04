@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, '..');
   T.levels.forEach(L => L.tiles.forEach(([i, j]) => { const f = file(L.n, i, j); if (!fs.existsSync(f)) missing++; else { bytes += fs.statSync(f).size; count++; } }));
   ok(`manifest: ${T.levels.length} levels, ${count} tiles, ${Math.round(bytes / 1024)} KB in all, none missing`, T.levels.length >= 9 && !missing && count > 300);
   ok('grid matches the map projection', T.grid.P === 512 && T.grid.bleed === 1 && JSON.stringify(T.grid.parallels) === '[30,40]' && T.grid.rotate[0] === -38);
-  ok('coarse levels cover the whole world map, deep levels only the story lands', T.levels[0].boxes[0][0] <= -20 && T.levels[0].boxes[0][2] >= 95 && T.levels[8].tiles.length < 200 && T.levels[8].boxes.every(b => b[2] < 42));
+  ok('coarse levels cover the whole world map, deep levels only the story lands', T.levels[0].boxes[0][0] <= -20 && T.levels[0].boxes[0][2] >= 95 && T.levels[8].tiles.length < 260 && T.levels[8].boxes.every(b => (b[2] - b[0]) * (b[3] - b[1]) < 2.5));
   const extra = fs.readdirSync(path.join(ROOT, 'images/terrain')).filter(f => !/^\d+$/.test(f));
   ok('no stray images left in images/terrain ' + JSON.stringify(extra), !extra.length);
 
@@ -46,9 +46,14 @@ const ROOT = path.join(__dirname, '..');
   const before = tn;
   await p.evaluate(([c, k]) => __app.fly(c, k), [J, 160]); await p.waitForTimeout(500);
   ok('the same view loads nothing new', tn === before);
-  // Babylon at deep zoom: no level-8 tiles exist there, so the best level there shows and nothing is blank
-  await p.evaluate(([c, k]) => __app.fly(c, k), [[44.42, 32.54], 100]); await p.waitForTimeout(1500);
-  s = await st(); ok(`Babylon at zoom 100: level ${s.lv} (no deep tiles outside the story lands), ${s.n} tiles`, s.n >= 1 && s.lv <= 5);
+  // the deep close-ups east and west of the Levant: Babylon, Persepolis, Rome reach the deepest level (8)
+  for (const [nm, c] of [['Babylon', [44.42, 32.54]], ['Persepolis', [52.89, 29.93]], ['Rome', [12.48, 41.89]]]){
+    await p.evaluate(([c, k]) => __app.fly(c, k), [c, 160]); await p.waitForTimeout(1800);
+    s = await st(); ok(`${nm} at zoom 160: level ${s.lv}, ${s.n} tiles`, s.n >= 1 && s.n <= 40 && s.lv === 8);
+  }
+  // the open desert of Arabia has no deep tiles: the best level there shows and nothing is blank
+  await p.evaluate(([c, k]) => __app.fly(c, k), [[41.0, 25.5], 100]); await p.waitForTimeout(1500);
+  s = await st(); ok(`Arabian desert at zoom 100: level ${s.lv} (no deep tiles away from the story lands), ${s.n} tiles`, s.n >= 1 && s.lv <= 4);
   await p.waitForTimeout(2600);
   ok('old tiles are gone once the new ones show', await p.evaluate(() => !document.querySelector('image.relief.old')));
   ok('no page errors ' + errs.join(' | '), !errs.length);
