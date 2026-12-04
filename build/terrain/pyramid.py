@@ -61,7 +61,8 @@ LEVELS = {
             [52.65, 29.75, 53.40, 30.40],             # Persepolis and Pasargadae
             [29.70, 31.00, 30.15, 31.35],             # Alexandria
             [35.95, 36.05, 36.35, 36.35],             # Antioch
-            [12.15, 41.65, 12.75, 42.05]]),           # Rome and Ostia
+            [12.15, 41.65, 12.75, 42.05],             # Rome and Ostia
+            [32.35, 30.85, 32.75, 31.20]]),           # Pelusium (the Delta's eastern gate)
     8: (12, [[34.6, 31.0, 35.75, 32.7],                # the hill country, Jerusalem to Samaria, Lachish, the Dead Sea
             [30.95, 29.72, 31.45, 30.15],             # Giza and Memphis
             [31.50, 30.55, 32.15, 31.20],             # eastern Delta, Goshen, Pi-Ramesses, Tanis
@@ -85,7 +86,9 @@ LEVELS = {
             [48.15, 32.08, 48.38, 32.30],             # Susa
             [52.78, 29.83, 53.00, 30.02],             # Persepolis
             [53.05, 30.10, 53.30, 30.30],             # Pasargadae
-            [12.38, 41.82, 12.58, 41.97]]),           # Rome
+            [12.38, 41.82, 12.58, 41.97],             # Rome
+            [35.36, 30.24, 35.56, 30.42],             # Petra
+            [32.45, 30.98, 32.65, 31.12]]),           # Pelusium
 }
 
 _y0, _y1 = math.radians(PAR[0]), math.radians(PAR[1])
