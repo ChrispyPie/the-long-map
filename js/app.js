@@ -1762,6 +1762,23 @@ function timelineState(s){
   d3.selectAll('#track .mk').classed('cur', (d, j) => j === cur);
   $('pill').textContent = s.label; YEAR = null;
 }
+// changing chapter on the map: the old borders fade out while the new ones and the places fade in (no hard cut)
+function mapGhost(){
+  if (REDUCED() || !gZones.node().firstChild) return null;
+  const g = gZones.node().cloneNode(true); g.removeAttribute('id'); g.classList.add('ghost'); g.setAttribute('aria-hidden', 'true');
+  // the ghost keeps the look (computed paint, frozen inline) but none of the classes, so nothing selects it as a zone
+  const src = [...gZones.node().querySelectorAll('*')], dst = [...g.querySelectorAll('*')];
+  const P = ['fill', 'fill-opacity', 'stroke', 'stroke-opacity', 'stroke-width', 'stroke-dasharray', 'opacity', 'mix-blend-mode', 'vector-effect', 'font', 'letter-spacing', 'text-transform', 'text-anchor', 'paint-order', 'visibility', 'display'];
+  src.forEach((e, i) => { const c = getComputedStyle(e), d = dst[i]; if (!d) return; d.setAttribute('style', P.map(k => k + ':' + c.getPropertyValue(k)).join(';')); d.removeAttribute('class'); d.removeAttribute('id'); });
+  g.removeAttribute('class'); g.setAttribute('class', 'ghost');
+  gZones.node().parentNode.insertBefore(g, gZones.node());
+  return g;
+}
+function mapFadeIn(ghost){
+  if (ghost) setTimeout(() => ghost.remove(), 650);
+  if (REDUCED() || !ghost) return;
+  [gZones.node(), gPts.node()].forEach(n => { n.classList.remove('mapin'); void n.getBoundingClientRect; n.classList.add('mapin'); clearTimeout(n._mapin); n._mapin = setTimeout(() => n.classList.remove('mapin'), 700); });
+}
 async function go(i){
   if (PLAY) playStop(true);
   cur = Math.max(0, Math.min(STORY.stops.length - 1, i)); XEND = -1;
@@ -1775,7 +1792,9 @@ async function go(i){
   if (s.file || (s.soon && ls.file)){
     [STOP, ERA] = await Promise.all([getJSON(ls.file), getJSON(ls.era)]);
     if (!ERA._wound){ rewindAll(ERA.zones); ERA._wound = true; }
+    const ghost = mapGhost();
     clearFx(); drawZones(ERA); drawObjects(); loadExplored();
+    mapFadeIn(ghost);
     if (s.file){ MODE = 'stop'; $('chapter').textContent = STOP.title; $('ev').hidden = false; drawKeys(); showStep(0); }
     else if (STOP.play && STOP.play.to === s.year) arriveSoon(cur, true);
     else { MODE = 'none'; drawKeys(); }

@@ -241,6 +241,12 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .cap2 .crow .snd .ico { width:17px; height:17px; display:block; margin:auto; } .cap2 .crow .snd .x { display:none; } .cap2 .crow .snd:not(.on) .w { display:none; } .cap2 .crow .snd:not(.on) .x { display:inline; }
   .cap2 .crow .cc { font-size:11px; letter-spacing:.04em; } .cap2 .crow .cc.on { background:var(--ink); color:var(--paper-hi); border-color:var(--ink); }
   body.playing .legend, body.playing .hint { display:none; }
+  /* chapter change on the map: old borders fade out, new borders and places fade in */
+  #map .ghost { pointer-events:none; animation:mapout .6s ease-in forwards; }
+  #map .mapin { animation:mapin .6s ease-out; }
+  @keyframes mapout { from { opacity:1; } to { opacity:0; } }
+  @keyframes mapin { from { opacity:0; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ #map .ghost { display:none; } #map .mapin { animation:none; } }
   /* scale bar: a small engraved ruler, bottom right; it follows the zoom (km, with miles) */
   .scalebar { position:absolute; right:10px; bottom:9px; z-index:1; pointer-events:none; display:flex; flex-direction:column; align-items:flex-end; gap:2px;
     font:600 calc(10px * var(--tsm))/1 var(--sans); color:#3a2c1a; text-shadow:0 0 2px #f6efd9, 0 0 3px #f6efd9; }
