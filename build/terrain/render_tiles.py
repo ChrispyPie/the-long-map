@@ -84,6 +84,8 @@ def init():
 if __name__ == '__main__':
     lv = [int(a) for a in sys.argv[1:]] or list(PY.LEVELS)
     jobs = [(n, i, j) for n in lv for i, j in sorted(PY.tiles(n))]
+    if os.environ.get('ONLY_NEW'):                            # ONLY_NEW=1: keep tiles already baked, render only added ones
+        jobs = [(n, i, j) for n, i, j in jobs if not os.path.exists(f'{ROOT}/images/terrain/{n}/{i}_{j}.webp')]
     sizes = {}
     with Pool(int(os.environ.get('JOBS', os.cpu_count() or 4)), initializer=init) as pool:
         for k, (n, s) in enumerate(pool.imap_unordered(tile, jobs, chunksize=2)):

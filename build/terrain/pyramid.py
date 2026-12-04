@@ -20,13 +20,27 @@ LEVELS = {
     1: (5, [[-20, -2, 95, 66]]),
     2: (6, [[-20, -2, 95, 66]]),                     # the whole world map (Europe, North Africa, Middle East, Central Asia)
     3: (7, [[-20, -2, 95, 66]]),                      # the whole world map again, sharper (Europe, Africa, Central Asia)
-    4: (8, [[24, 24, 52, 42.5]]),                     # Egypt (to Thebes/Aswan), Levant, Mesopotamia, Anatolia
+    4: (8, [[24, 24, 52, 42.5],                       # Egypt (to Thebes/Aswan), Levant, Mesopotamia, Anatolia
+           [47, 27, 55.5, 36.5],                     # Elam, Media, Fars: Susa, Ecbatana, Persepolis, Pasargadae
+           [8, 37, 19, 46]]),                        # Italy: Rome (Pompey's triumph, Titus, the Jewish community)
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
-           [26.0, 36.0, 44.0, 42.2]]),               # Anatolia, including Hattusa
+           [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
+           [42.0, 29.8, 49.2, 37.0],                 # Mesopotamia: Nineveh, Assur, Babylon, Nippur, Ur, Susa
+           [51.2, 28.8, 54.2, 31.0],                 # Fars: Persepolis, Pasargadae
+           [47.6, 34.0, 49.2, 35.4],                 # Ecbatana (Hamadan)
+           [10.8, 40.8, 15.2, 43.0]]),               # Latium / central Italy: Rome
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
-            [32.5, 38.5, 36.5, 41.2]]),               # central Anatolia / Hattusa
+            [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
+            [43.4, 31.7, 45.6, 33.4],                 # Babylon, Cuthah, Opis, Sippar, Nippur, Al-Yahudu
+            [42.6, 35.2, 43.7, 36.8],                 # Nineveh, Dur-Sharrukin, Assur
+            [45.6, 30.5, 46.6, 31.4],                 # Ur
+            [47.8, 31.7, 48.7, 32.6],                 # Susa
+            [52.3, 29.5, 53.6, 30.6],                 # Persepolis, Pasargadae
+            [29.5, 30.8, 30.4, 31.4],                 # Alexandria
+            [35.7, 35.9, 36.6, 36.5],                 # Antioch
+            [11.9, 41.5, 13.1, 42.3]]),               # Rome and its coast (Ostia)
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa
@@ -39,7 +53,15 @@ LEVELS = {
             [36.45, 34.90, 37.05, 35.40],             # Hamath
             [36.05, 35.50, 36.65, 36.00],             # Qarqar
             [36.55, 36.20, 37.15, 36.75],             # Ain Dara
-            [35.95, 33.20, 36.65, 33.85]]),           # Damascus (east edge of the Israel box)
+            [35.95, 33.20, 36.65, 33.85],             # Damascus (east edge of the Israel box)
+            [44.05, 32.30, 44.75, 32.85],             # Babylon, Kish, Cuthah
+            [42.85, 36.10, 43.45, 36.65],             # Nineveh, Dur-Sharrukin
+            [45.85, 30.75, 46.35, 31.15],             # Ur
+            [48.00, 31.95, 48.50, 32.40],             # Susa
+            [52.65, 29.75, 53.40, 30.40],             # Persepolis and Pasargadae
+            [29.70, 31.00, 30.15, 31.35],             # Alexandria
+            [35.95, 36.05, 36.35, 36.35],             # Antioch
+            [12.15, 41.65, 12.75, 42.05]]),           # Rome and Ostia
     8: (12, [[34.6, 31.0, 35.75, 32.7],                # the hill country, Jerusalem to Samaria, Lachish, the Dead Sea
             [30.95, 29.72, 31.45, 30.15],             # Giza and Memphis
             [31.50, 30.55, 32.15, 31.20],             # eastern Delta, Goshen, Pi-Ramesses, Tanis
@@ -53,7 +75,17 @@ LEVELS = {
             [36.55, 34.98, 36.95, 35.28],             # Hamath
             [36.15, 35.58, 36.50, 35.90],             # Qarqar
             [36.70, 36.32, 37.00, 36.62],             # Ain Dara
-            [36.10, 33.35, 36.50, 33.70]]),           # Damascus
+            [36.10, 33.35, 36.50, 33.70],             # Damascus
+            [35.05, 32.60, 35.80, 33.25],             # Galilee: Sepphoris, Tiberias, Gamla, Jotapata, the Sea of Galilee
+            [34.80, 32.40, 35.05, 32.60],             # Caesarea Maritima
+            [35.20, 30.85, 35.60, 31.05],             # the south end of the Dead Sea (below Masada)
+            [44.25, 32.42, 44.55, 32.68],             # Babylon
+            [43.05, 36.28, 43.30, 36.55],             # Nineveh, Dur-Sharrukin
+            [45.98, 30.87, 46.20, 31.05],             # Ur
+            [48.15, 32.08, 48.38, 32.30],             # Susa
+            [52.78, 29.83, 53.00, 30.02],             # Persepolis
+            [53.05, 30.10, 53.30, 30.30],             # Pasargadae
+            [12.38, 41.82, 12.58, 41.97]]),           # Rome
 }
 
 _y0, _y1 = math.radians(PAR[0]), math.radians(PAR[1])
