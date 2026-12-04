@@ -30,7 +30,12 @@ const icon = t => `<svg class="ic ic-${t}" viewBox="0 0 16 16" aria-hidden="true
 
 const svg = d3.select('#map');
 const root = svg.append('g');
-const gLand = root.append('g'), gZones = root.append('g'), gFx = root.append('g').attr('class','fx'), gLines = root.append('g'), gKey = root.append('g').attr('class','keys'), gPts = root.append('g'), gFxTop = root.append('g').attr('class','fx');
+const gLand = root.append('g'), gZones = root.append('g'), gFx = root.append('g').attr('class','fx'), gLines = root.append('g');
+// place markers, checklist keys and battle marks live in screen space above the zoomed map: they keep their size, so
+// a zoom frame only moves them (scaleMarks). Inside the zoomed group the browser re-laid out every label's text on
+// every zoom frame.
+const scr = svg.append('g').attr('class', 'scr');
+const gKey = scr.append('g').attr('class','keys'), gPts = scr.append('g'), gFxTop = scr.append('g').attr('class','fx');
 const projection = d3.geoConicConformal().parallels([30, 40]).rotate([-38, 0]);
 const path = d3.geoPath(projection);
 const VIEW = {type:'MultiPoint', coordinates:[[20,24],[57,24],[20,43],[57,43],[38,44.5]]};
@@ -121,8 +126,11 @@ function addRelief(cfg){
   RELIEF = cfg; document.body.classList.add('terrain'); $('tcredit').hidden = false;   // tiles come with fit()
 }
 // which tiles the view needs now: [{n, i, j, key}], coarse first
+// the map's size for the per-frame relief pass, kept from fit() / a ResizeObserver so a zoom frame does not force a layout
+let VPS = null;
+if (window.ResizeObserver) new ResizeObserver(() => { VPS = null; }).observe($('vp'));
 function reliefTiles(){
-  const G = RELIEF.grid, [w, h] = size(), k = projection.scale(), [tx, ty] = projection.translate();
+  const G = RELIEF.grid, [w, h] = VPS || (VPS = size()), k = projection.scale(), [tx, ty] = projection.translate();
   if (!w || !h) return [];
   const rx = sx => ((sx - TR.x) / TR.k - tx) / k, ry = sy => ((sy - TR.y) / TR.k - ty) / k;
   const x0 = rx(0), x1 = rx(w), y0 = ry(0), y1 = ry(h);
@@ -179,59 +187,75 @@ const reliefSoon = () => { if (!reliefRaf) reliefRaf = requestAnimationFrame(() 
 function reliefFor(s){ if (RELIEF) reliefSoon(); ((s && s.regions) || []).forEach(loadRegion); }
 function redraw(){
   root.selectAll('path:not(.nogeo)').attr('d', path);
-  gPts.selectAll('g.obj').attr('transform', d => { const p = projection(d.pt); return `translate(${p[0]},${p[1]})`; });
   scaleMarks();
 }
 // rank 1 always, rank 2 from zoom 2, rank 3 from zoom 4.5; highlighted objects always
 const showAt = (r, t) => r === 1 ? 0 : r === 2 ? 2 : (t === 'city' || t === 'site') ? 4.5 : 7;
 function scaleMarks(){
-  gPts.selectAll('g.obj')
-    .style('display', d => (K >= showAt(d.o.rank, d.o.type) || d.hl) ? null : 'none')
-    .each(function(){ d3.select(this).select('.inner').attr('transform', `scale(${1/K})`); });
-  gZones.selectAll('text.zlabel').style('font-size', (10*TSM()/K) + 'px').style('stroke-width', (2/K) + 'px').style('display', K > 9 ? 'none' : null);
+  // plain DOM writes, and only when a value changes: this runs on every frame of a zoom
+  const inv = `scale(${1/K})`;
+  const at = pt => { const p = projection(pt); return `translate(${TR.x + TR.k * p[0]},${TR.y + TR.k * p[1]})`; };   // screen space
+  gPts.selectAll('g.obj').each(function(d){
+    const disp = (K >= showAt(d.o.rank, d.o.type) || d.hl) ? '' : 'none';
+    if (this.style.display !== disp) this.style.display = disp;
+    if (!disp) this.setAttribute('transform', at(d.pt));
+  });
+  // zone labels keep one font size (CSS) and shrink with a transform around their anchor: a new font size on every
+  // frame would make the browser re-shape the text each time
+  const zd = K > 9 ? 'none' : '';
+  gZones.selectAll('text.zlabel').each(function(d){ const st = this.style; if (st.display !== zd) st.display = zd; if (zd || !d || !d.c) return;
+    if (st.fontSize) st.fontSize = ''; if (st.strokeWidth) st.strokeWidth = '';
+    const p = projection(d.c); this.setAttribute('transform', `translate(${p[0]},${p[1]}) ${inv} translate(${-p[0]},${-p[1]})`); });
   // the soft edge is for a people without a border; the two kingdoms after the split (c. 930 BC) keep a sharp, dashed edge
-  gZones.selectAll('.israel').attr('filter', function(){ return K < 3 || this.matches('.z-israel, .z-judah') ? null : 'url(#soft)'; });
-  gKey.selectAll('g.key').attr('transform', d => { const p = projection(d.pt); return `translate(${p[0]},${p[1]}) scale(${1/K})`; });
-  root.selectAll('g.fxm').attr('transform', d => { const p = projection(d.pt); return `translate(${p[0]},${p[1]}) scale(${1/K})`; });
-  root.selectAll('g.tip').attr('transform', d => { const a = projection(d.a), b = projection(d.b); const ang = Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI; return `translate(${b[0]},${b[1]}) rotate(${ang}) scale(${1/K})`; });
+  gZones.selectAll('.israel').each(function(){ const f = K < 3 || this.matches('.z-israel, .z-judah') ? null : 'url(#soft)'; if (this.getAttribute('filter') !== f){ if (f) this.setAttribute('filter', f); else this.removeAttribute('filter'); } });
+  gKey.selectAll('g.key').attr('transform', d => at(d.pt));
+  gFxTop.selectAll('g.fxm').attr('transform', d => at(d.pt));
+  root.selectAll('g.fxm').attr('transform', d => { const p = projection(d.pt); return `translate(${p[0]},${p[1]}) ${inv}`; });
+  root.selectAll('g.tip').attr('transform', d => { const a = projection(d.a), b = projection(d.b); const ang = Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI; return `translate(${b[0]},${b[1]}) rotate(${ang}) ${inv}`; });
   cullLabels();
 }
 // ---------- label collision: greedy, on screen boxes; the dot stays, only the text hides ----------
 // greedy label collision pass on real screen boxes (zone labels first, then by priority)
-let cullRaf = 0;
-function cullLabels(){ if (!cullRaf) cullRaf = requestAnimationFrame(() => { cullRaf = 0; cullNow(); }); }
+// Runs at most every CULL_MS while the map moves (and once more when it stops). All boxes are read first, then
+// all classes written, so the browser lays the map out once per pass, not once per label (visibility:hidden keeps
+// a label's box, so hidden labels can be measured too).
+let cullRaf = 0, cullT = 0, cullLast = 0;
+const CULL_MS = 140;
+function cullLabels(){
+  if (cullRaf) return;
+  const wait = CULL_MS - (performance.now() - cullLast);
+  clearTimeout(cullT);
+  if (wait <= 0) cullRaf = requestAnimationFrame(() => { cullRaf = 0; cullNow(); });
+  else cullT = setTimeout(() => { cullRaf = requestAnimationFrame(() => { cullRaf = 0; cullNow(); }); }, wait);
+}
 function cullNow(){
+  cullLast = performance.now();
   const boxes = [], pad = 1, hit = b => boxes.some(q => b.left < q.right - pad && b.right > q.left + pad && b.top < q.bottom - pad && b.bottom > q.top + pad);
-  // in a film the places the narrator names always keep their labels: they claim their space first
-  const first = new Set();
-  if (PLAY) gPts.selectAll('g.obj.hl').each(function(){ if (this.style.display === 'none') return; const lab = this.querySelector('.lab'); const r = lab && lab.getBoundingClientRect();
-    if (r && r.width && !hit(r)){ this.classList.remove('nolab'); boxes.push(r); first.add(this); } });
+  const rect = el => { const r = el && el.getBoundingClientRect(); return r && r.width ? r : null; };
+  // read: every candidate label's screen box (no writes in between)
+  const hls = [], first = new Set(), objs = [];
+  if (PLAY) gPts.selectAll('g.obj.hl').each(function(){ if (this.style.display !== 'none') hls.push([this, rect(this.querySelector('.lab'))]); });
   // zone labels among themselves: the people label (ISRAEL) first; a zone label that would sit on top of
   // another one (PHILISTIA next to ISRAEL when zoomed far out) hides until there is room
-  const zl = gZones.selectAll('text.zlabel').nodes().sort((a, b) => b.classList.contains('zl-people') - a.classList.contains('zl-people'));
-  zl.forEach(t => {
-    t.classList.remove('zcull');
-    if (t.style.display === 'none' || +(getComputedStyle(t).opacity) < .5) return;
-    const r = t.getBoundingClientRect(); if (!r.width) return;
-    if (hit(r)) t.classList.add('zcull'); else boxes.push(r);
-  });
+  const zl = gZones.selectAll('text.zlabel').nodes().sort((a, b) => b.classList.contains('zl-people') - a.classList.contains('zl-people'))
+    .map(t => [t, t.style.display === 'none' || +(getComputedStyle(t).opacity) < .5 ? null : rect(t)]);
   // transition labels (arrows, battles): newest first, they win over map labels
-  [...document.querySelectorAll('#map .fxlab text, #map .battle .blab')].reverse().forEach(t => {
-    t.classList.remove('nolabt'); const r = t.getBoundingClientRect(); if (!r.width) return;
-    if (hit(r)) t.classList.add('nolabt'); else boxes.push(r);
-  });
-  const vis = [];
-  gPts.selectAll('g.obj').each(function(d){ if (this.style.display !== 'none') vis.push([this, d]); });
+  const fx = [...document.querySelectorAll('#map .fxlab text, #map .battle .blab')].reverse().map(t => [t, rect(t)]);
   const pr = d => d.o.id === openId ? 0 : d.hl ? 1 : KEYSET.has(d.o.id) ? 2 : ((d.o.type === 'city' || d.o.type === 'site') ? 2.5 : 3) + d.o.rank;
-  vis.sort((a, b) => pr(a[1]) - pr(b[1]));
-  for (const [el, d] of vis){
-    if (first.has(el)) continue;
-    const lab = el.querySelector('.lab'); if (!lab) continue;
-    const r = lab.getBoundingClientRect(); if (!r.width) continue;
-    const clash = hit(r);
-    el.classList.toggle('nolab', clash);
-    if (!clash) boxes.push(r);
+  gPts.selectAll('g.obj').each(function(d){ if (this.style.display !== 'none') objs.push([this, d, pr(d)]); });
+  objs.sort((a, b) => a[2] - b[2]);
+  objs.forEach(x => x.push(rect(x[0].querySelector('.lab'))));
+  // decide, then write
+  const W = [];
+  // in a film the places the narrator names always keep their labels: they claim their space first
+  hls.forEach(([el, r]) => { if (r && !hit(r)){ W.push([el, 'nolab', false]); boxes.push(r); first.add(el); } });
+  zl.forEach(([t, r]) => { if (!r){ W.push([t, 'zcull', false]); return; } const c = hit(r); W.push([t, 'zcull', c]); if (!c) boxes.push(r); });
+  fx.forEach(([t, r]) => { if (!r){ W.push([t, 'nolabt', false]); return; } const c = hit(r); W.push([t, 'nolabt', c]); if (!c) boxes.push(r); });
+  for (const [el, , , r] of objs){
+    if (first.has(el) || !r) continue;
+    const c = hit(r); W.push([el, 'nolab', c]); if (!c) boxes.push(r);
   }
+  W.forEach(([el, cls, on]) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); });
 }
 let TR = {k:1, x:0, y:0};
 const zoom = d3.zoom().scaleExtent([1, 160]).on('zoom', e => { TR = e.transform; K = e.transform.k; root.attr('transform', e.transform); scaleMarks(); reliefSoon(); });
@@ -779,13 +803,37 @@ function partial(coords, f){
   return out;
 }
 const fade = (sel, to, ms) => { const from = +(sel.style('opacity') || 1); anim(ms, f => sel.style('opacity', from + (to - from) * f)); };
+// a route drawn as a smooth curve through its points (centripetal Catmull-Rom in lon/lat, ends kept), so marches
+// and flights bend like roads instead of zig-zagging between the waypoints
+function smoothRoute(c, seg = 10){
+  if (!c || c.length < 3) return c;
+  const P = [c[0], ...c, c[c.length - 1]], out = [c[0]];
+  const d = (a, b) => Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6, .5);
+  for (let i = 1; i < P.length - 2; i++){
+    const [p0, p1, p2, p3] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+    const t1 = d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3);
+    for (let k = 1; k <= seg; k++){
+      const t = t1 + (t2 - t1) * k / seg, L = (a, b, ta, tb) => [0, 1].map(j => ((tb - t) * a[j] + (t - ta) * b[j]) / (tb - ta));
+      const A1 = L(p0, p1, 0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3), B1 = L(A1, A2, 0, t2), B2 = L(A2, A3, t1, t3);
+      out.push(L(B1, B2, t1, t2));
+    }
+  }
+  return out;
+}
 function arrow(layer, coords, cls, ms, label){
+  coords = smoothRoute(coords);
   const g = layer.append('g').attr('class', 'arrow ' + cls);
+  const casing = g.append('path').attr('class','casing');     // a soft light edge so the route reads on any relief
   const line = g.append('path').attr('class','shaft');
-  const tip = g.append('g').attr('class','tip'); tip.append('path').attr('class','nogeo').attr('d','M-9 -5.5 L2 0 L-9 5.5 z');
-  const set = f => { const c = partial(coords, Math.max(0.001, f)); line.datum({type:'Feature', geometry:{type:'LineString', coordinates:c}}).attr('d', path); tip.datum({a:c[c.length-2], b:c[c.length-1]}); };
+  const tip = g.append('g').attr('class','tip'); tip.append('path').attr('class','nogeo').attr('d','M-11 -7 L3 0 L-11 7 L-8 0 z');
+  const head = ms ? g.append('g').attr('class','tip head').datum({a: coords[0], b: coords[1]}) : null;   // a glow that leads the line while it is drawn
+  if (head) head.append('circle').attr('class','nogeo').attr('r', 7);
+  const place = (el, d) => { const a = projection(d.a), b = projection(d.b); el.attr('transform', `translate(${b[0]},${b[1]}) rotate(${Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI}) scale(${1/K})`); };
+  const set = f => { const c = partial(coords, Math.max(0.001, f)), geo = {type:'Feature', geometry:{type:'LineString', coordinates:c}};
+    casing.datum(geo).attr('d', path); line.datum(geo).attr('d', path); const d = {a:c[c.length-2], b:c[c.length-1]}; tip.datum(d); place(tip, d);
+    if (head){ head.datum(d); place(head, d); head.style('opacity', f >= 1 ? 0 : 1); } };
   let lab = null;
-  if (label){ lab = layer.append('g').attr('class','fxm fxlab ' + cls).datum({pt: coords[Math.floor(coords.length/2)]}); lab.append('text').attr('y', -7).text(label); }
+  if (label){ lab = gFxTop.append('g').attr('class','fxm fxlab ' + cls).datum({pt: coords[Math.floor(coords.length/2)]}); lab.append('text').attr('y', -7).text(label); }
   if (!ms){ set(1); return; }
   if (lab) lab.style('opacity', 0);
   anim(ms * 0.8, set);
