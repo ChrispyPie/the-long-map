@@ -90,18 +90,25 @@ CH9 = [B("Then Alexander's empire takes the land, and Greek-speaking kings rule 
          claims=[["The rededication of the Temple is remembered in Hanukkah.", T, ["maccabees", "schwartz2008"]],
                  ["The Hasmonean family becomes a ruling house.", A, ["josephusant", "tcherikover1959"]]])]
 
+CH10 = [B("Then Rome comes. In sixty three BC Pompey takes the Temple mount, and Judaea becomes a smaller land, paying tribute to Rome.",
+          A, ["josephusant14", "cassiusdio"], vis=[fo([35.235, 31.777], 8)],
+          display="Then Rome comes. In 63 BC Pompey takes the Temple mount, and Judaea becomes a smaller land, paying tribute to Rome."),
+        B("Rome's civil wars sweep over the land, and in thirty seven BC Herod, named king by the Roman Senate, takes Jerusalem.",
+          A, ["josephusant14", "appian"], vis=[fo([35.3, 31.9], 5.0)],
+          display="Rome's civil wars sweep over the land, and in 37 BC Herod, named king by the Roman Senate, takes Jerusalem.")]
+
 # from Chapter 10 on the recap must stay under about 200 s, so a few early detail lines are left out (chapter, line)
-TRIM = {9: {(3, 0), (4, 0), (5, 2), (6, 2)}}
+TRIM = {9: {(3, 0), (4, 0), (5, 2), (6, 2)}, 10: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2)}}
 def recap(n_done):
     """the recap before chapter n_done + 1"""
     drop = TRIM.get(n_done, set())
-    blocks = [CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9][:n_done]
+    blocks = [CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9, CH10][:n_done]
     beats = [OPEN()] + [b for c, blk in enumerate(blocks) for i, b in enumerate(blk) if (c, i) not in drop]
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:
