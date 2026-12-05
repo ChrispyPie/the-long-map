@@ -494,5 +494,5 @@ def _auto_quick(prefix, M):
         hit = [v for where in ("intro", "play") for v in reels.get(where, []) if orig.startswith(v["line"])]
         if hit: out.append(dict(hit[0], line=M.speech(b)))
     reels["quick"] = out
-import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70
-_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70)
+import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70, narration_jews_135 as _n135
+_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70); _auto_quick("jews-135", _n135)

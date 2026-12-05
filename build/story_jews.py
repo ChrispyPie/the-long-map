@@ -10,6 +10,7 @@ import narration_jews_167 as NAR167
 import narration_jews_63 as NAR63
 import narration_jews_37 as NAR37
 import narration_jews_70 as NAR70
+import narration_jews_135 as NAR135
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -45,10 +46,12 @@ STORY = {
    "years":"37–4 BC","summary":"Herod, named king by Rome, rules Judaea for more than thirty years. He survives the fall of Antony, rebuilds the Temple on a vast platform whose walls still stand, founds Caesarea, and builds Herodium and the palaces of Masada, while killing much of his own family. At his death his kingdom is split between three sons."},
   {"year":70,"label":"AD 70","title":"The Second Temple destroyed","era":"data/eras/70ad.json","file":"data/stories/jews/70ad.json",
    "years":"AD 6–70","summary":"Judaea becomes a Roman province. Pilate governs, Caligula's statue is stopped, Agrippa I reigns briefly, and in AD 66 a great revolt breaks out. Vespasian takes Galilee, the city tears itself apart, and in AD 70 Titus burns the Temple and destroys Jerusalem."},
-  {"year":135,"label":"AD 135","title":"Bar Kokhba revolt ends",
-   "summary":"Coming soon. The last fortresses fall, Jewish life is rebuilt without the Temple, and a second great revolt, led by Bar Kokhba, ends in AD 135.",
-   "soon":{"title":"Bar Kokhba revolt ends","text":"Next chapter coming soon. The Temple is gone, but Herodium, Machaerus and Masada still hold. How this people lives without the House, and what becomes of the last fortresses, is where the next chapter begins.",
-     "hl":["jerusalem","masada"],"focus":{"c":[35.3,31.6],"k":6}}},
+  {"year":135,"label":"AD 135","title":"Bar Kokhba revolt ends","era":"data/eras/135ad.json","file":"data/stories/jews/135ad.json",
+   "years":"c. AD 72–135","summary":"Masada falls, the Temple tax goes to Jupiter, and sages at Yavneh begin a Judaism without a Temple. The diaspora rises under Trajan, Hadrian founds Aelia Capitolina, and the revolt of Simon bar Kosiba, Bar Kokhba, ends at Bethar. The province is renamed Syria Palaestina."},
+  {"year":200,"label":"AD 200","title":"The Mishnah",
+   "summary":"Coming soon. In Galilee the sages gather the oral law, and under Rabbi Judah the Prince it is written down as the Mishnah.",
+   "soon":{"title":"The Mishnah","text":"Next chapter coming soon. Jerusalem is closed to Jews and the province has a new name, but Jewish life goes on, above all in Galilee. How the sages' teaching becomes a book, the Mishnah, is where the next chapter begins.",
+     "hl":["sepphoris","tiberias"],"focus":{"c":[35.4,32.8],"k":7}}},
   {"year":638,"label":"AD 638","title":"Arab conquest of Jerusalem"},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
@@ -853,3 +856,79 @@ STOP70 = {
 }
 STOP70["quick"] = {"title":"Chapter 12 in brief", "ambient":"desert", "beats":NAR70.clean(NAR70.QUICK)}
 STOP70["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[70]}
+
+STOP135 = {
+ "story":"jews","year":135,"label":"AD 135","title":"Bar Kokhba revolt ends",
+ "keyObjects":["jerusalem","masada","herodium","machaerus","yavneh","cyrene","alexandria","cyprus","legio","bethar","hever","leontopolis"],
+ "transitionIn":{"text":"About AD 135. The revolt of Simon bar Kosiba, Bar Kokhba, has been crushed, and Jerusalem is the Roman colony Aelia Capitolina. To see how it came to this, the chapter goes back to the last fortresses after AD 70.",
+   "title":"AD 135: Bar Kokhba","ambient":"desert","beats":NAR135.clean(NAR135.INTRO_BEATS)},
+ "transitionOut":{"to":200,"text":"Next: the sages of Galilee, and the Mishnah."},
+ "events":[
+  {"id":"masada","kicker":"The last fortress","title":"Masada","date":"AD 73 or 74","cert":D,
+   "text":"After Herodium and Machaerus fell to Lucilius Bassus, Flavius Silva besieged Masada, held by Eleazar son of Yair. The Romans built a siege wall, eight camps and a great ramp on the west; all can still be seen. Josephus says that when the wall was breached the defenders chose to die by their own hands, and that two women and five children survived.",
+   "why":"The siege works are archaeology; the last night is Josephus's account, and he was not there. The year, 73 or 74, is debated. Masada later became a powerful symbol in Israel.",
+   "claims":[["The Roman siege works at Masada survive.",A,["magness2019","yadin1966"]],
+             ["Josephus describes a mass suicide; it is not independently confirmed.",D,["josephuswar7","cohen1982"]],
+             ["Masada fell in 73 or 74.",D,["cotton1989"]]],
+   "src":["josephuswar7","magness2019","yadin1966","cohen1982","cotton1989"],"objects":["masada","herodium","machaerus"],"focus":{"c":[35.354,31.316],"k":11},"hl":["masada"]},
+  {"id":"tax","kicker":"A tax on being a Jew","title":"The Jewish tax","date":"from AD 70/71","cert":A,
+   "text":"Vespasian turned the half-shekel that Jews had given to the Temple into a tax for Jupiter Capitolinus in Rome, paid by Jewish men, women and children across the empire. Receipts survive on potsherds from Egypt. Domitian collected it harshly; Nerva's coins announced an end to false accusations, but the tax went on.",
+   "why":"Roman writers, coins and Egyptian receipts all attest it. It marked Jews as a people apart in Roman law long after the war.",
+   "claims":[["After 70 the Temple tax was paid to Jupiter Capitolinus.",A,["josephuswar7","dio66"]],
+             ["Domitian enforced it harshly; Nerva reformed it.",A,["suetonius","nervacoin","heemstra2010"]]],
+   "src":["josephuswar7","dio66","suetonius","nervacoin","heemstra2010","cpj"],"objects":["jerusalem","alexandria"],"focus":{"c":[33.0,32.0],"k":3},"hl":["jerusalem","alexandria"]},
+  {"id":"yavneh","kicker":"A Judaism without a Temple","title":"Yavneh and the sages","date":"after AD 70","cert":T,
+   "text":"Rabbinic tradition tells that Yohanan ben Zakkai left the besieged city and asked for Yavneh and its sages. There, and later elsewhere, teachers later called rabbis began to shape Jewish life around law, prayer and study instead of sacrifice.",
+   "why":"The founding story is later tradition; the change itself is real, but slow. Historians doubt the idea of a single 'Council of Yavneh' that closed the Bible.",
+   "claims":[["The Yavneh story is rabbinic tradition.",T,["bgittin"]],
+             ["Rabbinic Judaism developed gradually after 70.",A,["cohen1984","schwartz2001"]]],
+   "src":["bgittin","cohen1984","schwartz2001"],"objects":["yavneh"],"focus":{"c":[34.745,31.861],"k":9},"hl":["yavneh"]},
+  {"id":"diaspora","kicker":"AD 115–117","title":"The diaspora revolt","date":"AD 115–117","cert":A,
+   "text":"Late in Trajan's reign, while he fought Parthia, Jews rose in Cyrene, Egypt, Cyprus and Mesopotamia. The fighting was savage on both sides, and the Jewish communities of Egypt's countryside, Cyrenaica and Cyprus were broken. Lusius Quietus crushed the rising in Mesopotamia; Dio says Jews were afterwards barred from Cyprus.",
+   "why":"Papyri from Egypt confirm the damage; the huge death tolls in Dio and Eusebius are not reliable counts. Whether Judaea itself rose then is unclear.",
+   "claims":[["Jews revolted in Cyrenaica, Egypt, Cyprus and Mesopotamia in 115–117.",A,["dio68","eusebiushe4","pucci2005"]],
+             ["Papyri show the devastation in Egypt.",A,["cpj"]],
+             ["The casualty figures are unreliable.",D,["pucci2005"]]],
+   "src":["dio68","eusebiushe4","pucci2005","cpj"],"objects":["cyrene","alexandria","cyprus"],"focus":{"c":[30.0,33.0],"k":1.4},"hl":["cyrene","alexandria","cyprus"]},
+  {"id":"aelia","kicker":"Hadrian's colony","title":"Aelia Capitolina","date":"c. AD 130","cert":D,
+   "text":"Around 130 Hadrian toured the east and founded a Roman colony at Jerusalem, Aelia Capitolina, named for his family and for Jupiter of the Capitol. Dio says this, and a temple to Jupiter, caused the war; Eusebius puts the colony after it. A late Roman source blames a ban on circumcision.",
+   "why":"The causes of the war are disputed. Coin finds suggest the colony came before the fighting ended. The circumcision ban rests on the unreliable Historia Augusta and later memory.",
+   "claims":[["Hadrian founded Aelia Capitolina around 130.",A,["dio69","weksler2020"]],
+             ["Its role as a cause of the war is disputed.",D,["dio69","eusebiushe4"]],
+             ["A circumcision ban as cause is disputed.",D,["hahadrian","schafer2003"]]],
+   "src":["dio69","eusebiushe4","weksler2020","hahadrian","schafer2003"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":10},"hl":["jerusalem"]},
+  {"id":"barkokhba","kicker":"Prince of Israel","title":"Simon son of Kosiba","date":"AD 132–135/6","cert":A,
+   "text":"In 132 a revolt began under Simon son of Kosiba, who called himself prince of Israel. His men struck coins over Roman silver with Hebrew legends for the freedom of Israel and of Jerusalem. Later memory called him Bar Kokhba, son of a star, and said Rabbi Akiva hailed him as messiah. Hadrian brought Julius Severus from Britain to crush the revolt.",
+   "why":"His own letters, found in desert caves, and his coins are primary evidence; the star name and Akiva's words are tradition. Whether the rebels held Jerusalem is disputed.",
+   "claims":[["Simon bar Kosiba led the revolt and called himself prince of Israel.",A,["bkletters"]],
+             ["The rebels minted coins dated to the freedom of Israel.",A,["mildenberg1984","meshorer2001"]],
+             ["Akiva's acclamation is tradition.",T,["ytaanit"]],
+             ["Whether they took Jerusalem is disputed.",D,["mildenberg1984","schafer2003"]]],
+   "src":["bkletters","mildenberg1984","meshorer2001","ytaanit","dio69","eck1999","schafer2003"],"objects":["bethar","herodium","hever"],"focus":{"c":[35.2,31.6],"k":8},"hl":["bethar","herodium","hever"]},
+  {"id":"caves","kicker":"Letters from the desert","title":"The Cave of Letters","date":"AD 132–135","cert":A,
+   "text":"In caves in the cliffs of Nahal Hever, west of the Dead Sea, Yigael Yadin's team found in 1960–61 letters sent by Simon bar Kosiba to his commanders, among them an order for the four species of Sukkot, and the archive of Babatha, a Jewish woman whose deeds and lawsuits reach from AD 94 to 132.",
+   "why":"Here the revolt speaks in its own voice. The refugees who hid these papers did not come back for them.",
+   "claims":[["Bar Kokhba's letters were found in the Cave of Letters.",A,["bkletters","yadin1971"]],
+             ["Babatha's archive was hidden there during the revolt.",A,["babatha"]]],
+   "src":["bkletters","babatha","yadin1971"],"objects":["hever"],"focus":{"c":[35.38,31.42],"k":10},"hl":["hever","masada"]},
+  {"id":"bethar","kicker":"The end of the revolt","title":"Bethar and Syria Palaestina","date":"AD 135 (or 136)","cert":A,
+   "text":"The last stronghold, Bethar, fell after a siege; Eusebius says the leader died there, and Jewish tradition remembers it on the Ninth of Av. Jerusalem became the colony of Aelia, closed to Jews, and the province was renamed Syria Palaestina. Jewish life went on, above all in Galilee.",
+   "why":"The end date may be 136. Dio's picture of total desolation is exaggerated. The reason for the new provincial name is not stated in any surviving decree.",
+   "claims":[["Bethar was the last fortress.",A,["eusebiushe4"]],
+             ["The province was renamed Syria Palaestina.",A,["eck1999"]],
+             ["Its fall is remembered on the Ninth of Av.",T,["mishnahtaanit4"]],
+             ["The war may have ended in 136.",D,["eck1999"]]],
+   "src":["eusebiushe4","eck1999","mishnahtaanit4","dio69","schwartz2001"],"objects":["bethar","jerusalem"],"focus":{"c":[35.136,31.726],"k":10},"hl":["bethar","jerusalem"]},
+ ],
+ "explore":{
+  "key":["jerusalem","masada","herodium","machaerus","yavneh","cyrene","alexandria","cyprus","legio","bethar","hever","leontopolis"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":200, "title":"From the last forts to Aelia",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt"},
+  "ambient":"desert",
+  "beats":NAR135.clean(NAR135.PLAY)}
+}
+STOP135["quick"] = {"title":"Chapter 13 in brief", "ambient":"desert", "beats":NAR135.clean(NAR135.QUICK)}
+STOP135["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[135]}
