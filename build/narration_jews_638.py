@@ -31,7 +31,7 @@ JER = P["jerusalem"]
 OPENER = [
  B("The Long Map. The Story of the Jews. Umar in Jerusalem.", F,
    vis=[yr(638), fo(JER,8,["jerusalem"])], amb="desert", note="Title card."),
- B("It is the year six hundred and thirty seven, or thirty eight. The armies of a new faith from Arabia stand at Jerusalem, and the city surrenders by treaty to the caliph Umar.", A, ["theophanes","tabari","gil1992"],
+ B("It is the year six hundred and thirty seven, or thirty eight. The armies of a new faith from Arabia stand at Jerusalem, and the city surrenders by treaty, by later accounts to the caliph Umar himself.", A, ["theophanes","tabari","gil1992"],
    vis=[fo(JER,9,["jerusalem"])],
    claims=[["Jerusalem surrendered to the Arab Muslim armies in 637 or 638.",A,["theophanes","tabari","gil1992"]],
            ["The exact year is debated.",D,["gil1992"]]]),
@@ -131,6 +131,9 @@ TEXT = [
  B("Around the year nine hundred and thirty, Aaron son of Asher, of a Tiberian family of Masoretes, points and corrects a great Bible. Later named for the city where it was kept, it is called the Aleppo Codex.", A, ["aleppocodex","yeivin1980"],
    vis=[yr(930), fo(P["tiberias"],10,["tiberias"])],
    claims=[["The Aleppo Codex was pointed by Aaron ben Asher in Tiberias, c. 930.",A,["aleppocodex"]]]),
+ B("In the year one thousand and eight, a scribe in Egypt copies a whole Bible from books corrected by ben Asher. Now called the Leningrad Codex, it is the oldest complete Hebrew Bible that survives.", A, ["yeivin1980"],
+   vis=[yr(1008), fo(P["fustat"],8,["fustat","tiberias"])],
+   claims=[["The Leningrad Codex, copied around 1008/1009, is the oldest complete Hebrew Bible manuscript.",A,["yeivin1980"]]]),
 ]
 CAIRO = [
  B("In the year nine hundred and sixty nine, a new caliphate, the Fatimids, takes Egypt and founds Cairo beside the old town of Fustat. Soon they also rule the land and Jerusalem.", A, ["kennedy2004","gil1992"],
@@ -145,6 +148,9 @@ CAIRO = [
  B("Around the year one thousand, the Fatimid caliph al-Hakim turns on Christians and Jews. Churches and synagogues are destroyed, and in the year one thousand and nine the Church of the Holy Sepulchre is torn down on his order. Later he relents.", A, ["yahya","gil1992"],
    vis=[yr(1009), fo(JER,10,["jerusalem","fustat"])],
    claims=[["Al-Hakim ordered the destruction of churches and synagogues, including the Holy Sepulchre in 1009.",A,["yahya","gil1992"]]]),
+ B("In the year one thousand and thirty three, a strong earthquake shakes the land and breaks parts of Jerusalem's walls. Letters from the city ask Egypt for help.", A, ["gil1992"],
+   vis=[yr(1033), fo(JER,9,["jerusalem","ramla"])],
+   claims=[["An earthquake in 1033 damaged Jerusalem and the land.",A,["gil1992"]]]),
 ]
 TURKS = [
  B("In the year one thousand and seventy three, the Seljuk Turks, new masters of Baghdad, take Jerusalem from the Fatimids. Geniza letters tell of hunger, ransoms and fear, and the yeshiva leaves Jerusalem for Tyre.", A, ["gil1992","goitein1967"],
@@ -185,6 +191,8 @@ DIGITS = [
     ("Around the year nine hundred and thirty,", "Around AD 930,"),
     ("In the year nine hundred and sixty nine,", "In AD 969,"),
     ("Around the year one thousand,", "Around AD 1000,"),
+    ("In the year one thousand and eight,", "In 1008,"),
+    ("In the year one thousand and thirty three,", "In 1033,"),
     ("in the year one thousand and nine", "in 1009"),
     ("In the year one thousand and seventy three,", "In 1073,"),
     ("In the year one thousand and ninety eight,", "In 1098,"),
