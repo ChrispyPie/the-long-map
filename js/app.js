@@ -375,6 +375,7 @@ function scaleBar(){
 }
 svg.call(zoom).on('dblclick.zoom', null);
 svg.append('defs').html('<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6"/></filter>' +
+  '<radialGradient id="ember"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".45" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset="1" stop-color="#c0300c" stop-opacity="0"/></radialGradient>' +
   '<clipPath id="landclip" clipPathUnits="userSpaceOnUse"><path class="lclip"/></clipPath>');
 // the area shapes (zones) stop at the coast: their outlines are drawn by hand and often reach a little into the sea.
 // The clip is the Near East land in the frozen land projection (PL), moved with the land layer (fit)
@@ -888,6 +889,7 @@ try { const q = new URLSearchParams(location.search).get('review'); if (q === '0
 // Timing rules (see build/README.md): the caption line drives the beat. Camera first, then the
 // visual events one at a time, then the line must have finished (reading time or audio), then pauseAfter.
 const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const SIEGE = /\b(siege|falls?|taken|takes?|destroyed|sack(ed)?)\b/i;   // battle labels that mean a city burned or fell
 const ANIM = {year:2000, focus:2000, migration:3200, battle:3000, border:3000};
 const GAP = 400;
 const dur = x => x.duration || ANIM[x.type] || 0;
@@ -1008,6 +1010,9 @@ const STEP = {
     const mark = () => {
       const g = gFxTop.append('g').attr('class','fxm battle' + (x.cert === 'disputed' ? ' unsure' : '')).datum({pt:x.at});
       if (ms) g.classed('pop', true).append('circle').attr('class','shock').attr('r', 10);
+      // a siege or a fallen city smoulders while the film plays: an ember glow and a few smoke puffs (CSS; still under reduced motion)
+      if (ms && SIEGE.test(x.label)){ g.classed('siege', true); g.append('circle').attr('class','ember').attr('r', 22).attr('fill','url(#ember)');
+        [0, 1, 2].forEach(i => g.append('circle').attr('class','smoke s' + i).attr('r', 5 + i).attr('cx', i * 3 - 3).attr('cy', -4)); }
       g.append('circle').attr('class','pulse').attr('r', 14); g.append('circle').attr('class','core').attr('r', 7);
       g.append('path').attr('class','swords nogeo').attr('d','M-4 -4 4 4 M4 -4 -4 4');
       g.append('text').attr('class','blab').attr('x', 11).attr('y', 4).text(x.label + CERTTXT(x.cert));
