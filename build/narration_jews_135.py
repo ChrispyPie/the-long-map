@@ -26,6 +26,11 @@ REVOLT_STEP = {"type":"border","fade":[{"zone":"judah"}],"add":[
   {"zone":"judah","certainty":"unsure","label":"REBEL-HELD (APPROX.)","labelAt":[35.15,31.50],"coords":REBEL}],"sfx":"border"}
 PALAESTINA_STEP = {"type":"border","fade":[{"zone":"judah"}],"add":[
   {"zone":"judah","certainty":"unsure","label":"SYRIA PALAESTINA","labelAt":[35.25,31.95],"coords":PROVINCE}],"sfx":"border"}
+EDOM = [[35.42,31.0],[35.9,30.98],[35.85,30.3],[35.45,29.95],[35.17,30.25],[35.25,30.75],[35.42,31.0]]
+NABAT_STEP = {"type":"border","fade":[{"zone":"edom"}],"add":[
+  {"zone":"edom","certainty":"unsure","label":"NABATAEANS","labelAt":[35.58,30.5],"coords":EDOM}],"sfx":"border"}
+ARABIA_STEP = {"type":"border","fade":[{"zone":"edom"}],"add":[
+  {"zone":"edom","certainty":"unsure","label":"PROVINCE OF ARABIA","labelAt":[35.58,30.5],"coords":EDOM}],"sfx":"border"}
 def battle(at, label): return {"type":"battle","at":at,"label":label,"cert":"attested","sfx":"battle","sfxHold":1500}
 PATH_SEVERUS = {"type":"migration","label":"Julius Severus brings troops (c. AD 133)","cert":"attested",
                 "path":[P["antioch"],[35.9,34.6],P["akko"],P["caesarea"],P["bethar"]],"sfx":"migration","sfxHold":1800}
@@ -42,7 +47,7 @@ OPENER = [
    vis=[fo(P["jerusalem"],8,["jerusalem"])],
    claims=[["Jerusalem became the colony Aelia Capitolina, and the province was renamed Syria Palaestina.",A,["dio69","eck1999","weksler2020"]]]),
  B("How did the land come from a burned Temple to this? We go back, to the years just after seventy.", F,
-   vis=[yr(71), fo([35.4,31.6],7,["masada","herodium","machaerus"])]),
+   vis=[yr(71), fo([35.4,31.6],7,["masada","herodium","machaerus"]), NABAT_STEP]),
  B("Our last chapter ended with the House in ruins, and with Herodium, Machaerus and Masada still held by rebels.", A, ["josephuswar7"],
    vis=[fo([35.5,31.5],8.5,["herodium","machaerus","masada"])],
    claims=[["After AD 70 Herodium, Machaerus and Masada remained in rebel hands for a time.",A,["josephuswar7"]]]),
@@ -102,8 +107,9 @@ AFTER = [
 DIASPORA = [
  B("A generation later, in the last years of the emperor Trajan, while he is at war in the east, Jews rise in Cyrene, in Egypt, on Cyprus and in Mesopotamia.", A, ["dio68","eusebiushe4","pucci2005"],
    vis=[yr(116), fo([32.0,33.5],1.25,["cyrene","alexandria","cyprus"]),
-        battle(P["cyrene"],"Cyrene (AD 115)"), battle(P["alexandria"],"Egypt (AD 116)"), battle(P["cyprus"],"Cyprus (AD 116)"), battle(P["mesopotamia"],"Mesopotamia (AD 116)")],
-   claims=[["In AD 115–117 Jews rose in Cyrenaica, Egypt, Cyprus and Mesopotamia.",A,["dio68","eusebiushe4","pucci2005"]]]),
+        battle(P["cyrene"],"Cyrene (AD 115)"), battle(P["alexandria"],"Egypt (AD 116)"), battle(P["cyprus"],"Cyprus (AD 116)"), battle(P["mesopotamia"],"Mesopotamia (AD 116)"), ARABIA_STEP],
+   claims=[["In AD 115–117 Jews rose in Cyrenaica, Egypt, Cyprus and Mesopotamia.",A,["dio68","eusebiushe4","pucci2005"]],
+           ["Map: Trajan had annexed the Nabataean kingdom as the Roman province of Arabia in AD 106.",A,["dio68"]]]),
  B("The Greek and Roman writers describe slaughter and the ruin of cities. Their numbers are not counts. The papyri from Egypt are quieter and harder: fields and villages damaged, and Jewish communities in the countryside that do not recover.", A, ["dio68","cpj","pucci2005"],
    vis=[fo([30.5,30.5],3.2,["alexandria","leontopolis"])],
    claims=[["The revolt was very destructive in Egypt, Cyrenaica and Cyprus.",A,["dio68","cpj"]],

@@ -289,7 +289,10 @@ f135 = [dict(f) for f in era70["zones"]["features"] if f["properties"]["zone"] !
  {"type":"Feature","properties":{"zone":"judah","certainty":"people","kingdom":True,"part":p},"geometry":{"type":"Polygon","coordinates":[c]}}
  for c, p in zip(story_jews.NAR135.END12, ["The Roman province of Judaea (end of Chapter 12)", "The north-east under Agrippa II (end of Chapter 12)"])]
 era135 = {"year":135,"label":"AD 135","zones":{"type":"FeatureCollection","features":f135},"zoneObjects":dict(era70["zoneObjects"]),
-         "labelAt":dict(era70["labelAt"], judah=[35.20,31.80]),"zoneLabels":dict(era70["zoneLabels"], judah="JUDAEA"),"note":NOTE}
+         "labelAt":dict(era70["labelAt"], judah=[35.20,31.80]),"zoneLabels":dict(era70["zoneLabels"], judah="JUDAEA", edom="ARABIA"),"note":NOTE}
+# by AD 135 the Nabataean kingdom is the Roman province of Arabia (annexed 106); the opener goes back to 71 and redraws NABATAEANS
+for f in era135["zones"]["features"]:
+    if f["properties"]["zone"] == "edom": f["properties"] = dict(f["properties"], part="Roman province of Arabia, the former Nabataean kingdom around Petra (annexed AD 106; extent approximate)")
 # AD 200 stop: the map as the Chapter 13 Play left it (Syria Palaestina), Arabia a Roman province since 106, Babylonia under the Parthians
 N200 = story_jews.NAR200
 f200 = [dict(f) for f in era135["zones"]["features"] if f["properties"]["zone"] not in ("judah", "edom")]
