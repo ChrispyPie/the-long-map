@@ -439,6 +439,22 @@ S = {
  'near1992': ('scholarship', 'Near, H. (1992). The Kibbutz Movement: A History. Vol. 1. Oxford: Littman Library / Oxford University Press.', 'https://en.wikipedia.org/wiki/Degania_Alef', 'search'),
  'azaryahu2007': ('scholarship', 'Azaryahu, M. (2007). Tel Aviv: Mythography of a City. Syracuse: Syracuse University Press.', 'https://en.wikipedia.org/wiki/Ahuzat_Bayit', 'search'),
  'nini1996': ('scholarship', 'Nini, Y. (1996). The Jews of the Yemen, 1800–1914. Chur: Harwood Academic.', 'https://en.wikipedia.org/wiki/Yemenite_Jews', 'search'),
+ 'balfour1917': ('primary', 'The Balfour Declaration: letter of Arthur James Balfour, Foreign Secretary, to Lord Rothschild, 2 November 1917 (British Library, Add MS 41178).', 'https://en.wikipedia.org/wiki/Balfour_Declaration', 'search'),
+ 'stein1961': ('scholarship', 'Stein, L. (1961). The Balfour Declaration. London: Vallentine Mitchell.', 'https://en.wikipedia.org/wiki/Balfour_Declaration', 'search'),
+ 'schneer2010': ('scholarship', 'Schneer, J. (2010). The Balfour Declaration: The Origins of the Arab-Israeli Conflict. New York: Random House.', 'https://en.wikipedia.org/wiki/Sykes%E2%80%93Picot_Agreement', 'search'),
+ 'kedourie1976': ('scholarship', 'Kedourie, E. (1976). In the Anglo-Arab Labyrinth: The McMahon-Husayn Correspondence and its Interpretations, 1914–1939. Cambridge: Cambridge University Press.', 'https://en.wikipedia.org/wiki/McMahon%E2%80%93Hussein_correspondence', 'search'),
+ 'segev2000': ('scholarship', 'Segev, T. (2000). One Palestine, Complete: Jews and Arabs under the British Mandate. New York: Metropolitan Books.', 'https://en.wikipedia.org/wiki/Mandatory_Palestine', 'search'),
+ 'grainger2006': ('scholarship', 'Grainger, J. D. (2006). The Battle for Palestine, 1917. Woodbridge: Boydell Press.', 'https://en.wikipedia.org/wiki/Battle_of_Jerusalem_(1917)', 'search'),
+ 'jabotinsky1945': ('primary', 'Jabotinsky, V. (1945). The Story of the Jewish Legion. Trans. S. Katz. New York: B. Ackerman.', 'https://en.wikipedia.org/wiki/Jewish_Legion', 'search'),
+ 'engle1959': ('scholarship', 'Engle, A. (1959). The Nili Spies. London: Hogarth Press.', 'https://en.wikipedia.org/wiki/Nili', 'search'),
+ 'porath1974': ('scholarship', 'Porath, Y. (1974). The Emergence of the Palestinian-Arab National Movement, 1918–1929. London: Frank Cass.', 'https://en.wikipedia.org/wiki/1920_Nebi_Musa_riots', 'search'),
+ 'sanremo1920': ('primary', 'San Remo Resolution of the Supreme Council of the Allied Powers, 25 April 1920.', 'https://en.wikipedia.org/wiki/San_Remo_conference', 'search'),
+ 'mandate1922': ('primary', 'League of Nations, Mandate for Palestine, approved 24 July 1922 (with the Transjordan memorandum of 16 September 1922).', 'https://en.wikipedia.org/wiki/Mandate_for_Palestine', 'search'),
+ 'haycraft1921': ('primary', 'Palestine: Disturbances in May, 1921. Reports of the Commission of Inquiry (Haycraft Report), Cmd. 1540, London: HMSO, 1921.', 'https://en.wikipedia.org/wiki/Jaffa_riots', 'search'),
+ 'barron1923': ('primary', 'Barron, J. B. (1923). Palestine: Report and General Abstracts of the Census of 1922. Jerusalem: Government of Palestine.', 'https://en.wikipedia.org/wiki/1922_census_of_Palestine', 'search'),
+ 'shaw1930': ('primary', 'Report of the Commission on the Palestine Disturbances of August 1929 (Shaw Report), Cmd. 3530, London: HMSO, 1930.', 'https://en.wikipedia.org/wiki/1929_Palestine_riots', 'search'),
+ 'cohen2015': ('scholarship', 'Cohen, H. (2015). Year Zero of the Arab-Israeli Conflict: 1929. Waltham, MA: Brandeis University Press.', 'https://en.wikipedia.org/wiki/1929_Hebron_massacre', 'search'),
+ 'peel1937': ('primary', 'Palestine Royal Commission Report (Peel Report), Cmd. 5479, London: HMSO, July 1937.', 'https://en.wikipedia.org/wiki/Peel_Commission', 'search'),
 }
 
 def export():
