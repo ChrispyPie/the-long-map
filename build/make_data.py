@@ -289,7 +289,10 @@ f135 = [dict(f) for f in era70["zones"]["features"] if f["properties"]["zone"] !
  {"type":"Feature","properties":{"zone":"judah","certainty":"people","kingdom":True,"part":p},"geometry":{"type":"Polygon","coordinates":[c]}}
  for c, p in zip(story_jews.NAR135.END12, ["The Roman province of Judaea (end of Chapter 12)", "The north-east under Agrippa II (end of Chapter 12)"])]
 era135 = {"year":135,"label":"AD 135","zones":{"type":"FeatureCollection","features":f135},"zoneObjects":dict(era70["zoneObjects"]),
-         "labelAt":dict(era70["labelAt"], judah=[35.20,31.80]),"zoneLabels":dict(era70["zoneLabels"], judah="JUDAEA"),"note":NOTE}
+         "labelAt":dict(era70["labelAt"], judah=[35.20,31.80]),"zoneLabels":dict(era70["zoneLabels"], judah="JUDAEA", edom="ARABIA"),"note":NOTE}
+# by AD 135 the Nabataean kingdom is the Roman province of Arabia (annexed 106); the opener goes back to 71 and redraws NABATAEANS
+for f in era135["zones"]["features"]:
+    if f["properties"]["zone"] == "edom": f["properties"] = dict(f["properties"], part="Roman province of Arabia, the former Nabataean kingdom around Petra (annexed AD 106; extent approximate)")
 stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
