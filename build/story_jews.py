@@ -9,6 +9,7 @@ import narration_jews_538 as NAR538
 import narration_jews_167 as NAR167
 import narration_jews_63 as NAR63
 import narration_jews_37 as NAR37
+import narration_jews_70 as NAR70
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -42,11 +43,12 @@ STORY = {
    "years":"c. 67–37 BC","summary":"Two Hasmonean brothers fight for the throne, and both look to Rome. In 63 BC Pompey takes the Temple mount after a three-month siege. Judaea becomes a smaller land paying tribute, Rome's civil wars sweep over it, and in 37 BC Herod, named king by the Roman Senate, takes Jerusalem."},
   {"year":-37,"label":"37 BC","title":"Herod the King","era":"data/eras/37bc.json","file":"data/stories/jews/37bc.json",
    "years":"37–4 BC","summary":"Herod, named king by Rome, rules Judaea for more than thirty years. He survives the fall of Antony, rebuilds the Temple on a vast platform whose walls still stand, founds Caesarea, and builds Herodium and the palaces of Masada, while killing much of his own family. At his death his kingdom is split between three sons."},
-  {"year":70,"label":"AD 70","title":"The Second Temple destroyed",
-   "summary":"Coming soon. Judaea comes under Roman governors, a great revolt breaks out, and in AD 70 the Temple is destroyed.",
-   "soon":{"title":"The Second Temple destroyed","text":"Next chapter coming soon. Herod's kingdom has been split in three under Rome. What becomes of those shares, and of this people under the emperors, is where the next chapter begins.",
-     "hl":["jerusalem"],"focus":{"c":[35.2,31.7],"k":6}}},
-  {"year":135,"label":"AD 135","title":"Bar Kokhba revolt ends"},
+  {"year":70,"label":"AD 70","title":"The Second Temple destroyed","era":"data/eras/70ad.json","file":"data/stories/jews/70ad.json",
+   "years":"AD 6–70","summary":"Judaea becomes a Roman province. Pilate governs, Caligula's statue is stopped, Agrippa I reigns briefly, and in AD 66 a great revolt breaks out. Vespasian takes Galilee, the city tears itself apart, and in AD 70 Titus burns the Temple and destroys Jerusalem."},
+  {"year":135,"label":"AD 135","title":"Bar Kokhba revolt ends",
+   "summary":"Coming soon. The last fortresses fall, Jewish life is rebuilt without the Temple, and a second great revolt, led by Bar Kokhba, ends in AD 135.",
+   "soon":{"title":"Bar Kokhba revolt ends","text":"Next chapter coming soon. The Temple is gone, but Herodium, Machaerus and Masada still hold. How this people lives without the House, and what becomes of the last fortresses, is where the next chapter begins.",
+     "hl":["jerusalem","masada"],"focus":{"c":[35.3,31.6],"k":6}}},
   {"year":638,"label":"AD 638","title":"Arab conquest of Jerusalem"},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
@@ -770,3 +772,84 @@ STOP37 = {
 }
 STOP37["quick"] = {"title":"Chapter 11 in brief", "ambient":"desert", "beats":NAR37.clean(NAR37.QUICK)}
 STOP37["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[37]}
+
+STOP70 = {
+ "story":"jews","year":70,"label":"AD 70","title":"The Second Temple destroyed",
+ "keyObjects":["jerusalem","caesarea","masada","sepphoris","tiberias","jotapata","gamla","gischala","bethhoron","herodium","machaerus","gerizim"],
+ "transitionIn":{"text":"AD 70. Jerusalem is under siege and the Temple is burning. To see how it came to this, the chapter goes back to AD 6, when Judaea first became a Roman province.",
+   "title":"AD 70: The Second Temple destroyed","ambient":"desert","beats":NAR70.clean(NAR70.INTRO_BEATS)},
+ "transitionOut":{"to":135,"text":"Next: the last fortresses, life without the Temple, and the revolt of Bar Kokhba."},
+ "events":[
+  {"id":"province","kicker":"Direct Roman rule","title":"The province and the census","date":"AD 6","cert":A,
+   "text":"In AD 6 Augustus removed Archelaus and sent him into exile. Judaea, Samaria and Idumea became a Roman province under a prefect at Caesarea, beside the governor of Syria. Quirinius, the governor of Syria, held a census for the tax, and Judas the Galilean and a teacher named Zadok called on the people to refuse it. Galilee and Peraea stayed with Antipas, and the north-east with Philip.",
+   "why":"This is the start of direct Roman rule, but only in the south. Josephus later links Judas's teaching to the war of 66; that link is his judgement, written after the Temple fell.",
+   "claims":[["In AD 6 Archelaus was deposed and his lands became a Roman province.",A,["josephusant18","josephuswar2","schurer1973"]],
+             ["Quirinius held a census, and Judas the Galilean led resistance to it.",A,["josephusant18","josephuswar2"]],
+             ["How directly this resistance led to the war of 66 is debated.",D,["goodman2007","mason2016"]]],
+   "src":["josephusant18","josephuswar2","schurer1973","smallwood1976","goodman2007"],"objects":["caesarea","jerusalem"],"focus":{"c":[35.2,31.9],"k":5.5},"hl":["caesarea","jerusalem"]},
+  {"id":"pilate","kicker":"Prefect of Judaea","title":"Pontius Pilate","date":"c. AD 26–36","cert":A,
+   "text":"Pilate governed Judaea for about ten years. A stone from Caesarea names him as prefect. Josephus tells of army standards brought into Jerusalem by night, and Philo, a contemporary, of gilded shields honouring the emperor; both were withdrawn after protest. He took Temple money for an aqueduct and put down the protest by force. Under him Jesus of Nazareth, a Jewish teacher from Galilee, was crucified. After he attacked a Samaritan gathering on Mount Gerizim he was sent to Rome.",
+   "why":"Here a stone, a contemporary Jewish writer (Philo) and Josephus stand side by side. The Josephus passage on Jesus was later expanded by Christian copyists; Tacitus independently records the execution. The Gospels' story is religious tradition and is not told here.",
+   "claims":[["The Pilate stone names Pontius Pilate as prefect of Judaea.",A,["pilatestone"]],
+             ["Pilate brought images honouring the emperor into Jerusalem and withdrew them after protest.",A,["josephusant18","philoembassy"]],
+             ["Jesus was crucified under Pilate.",A,["tacitusannals","josephusant20","meier1991"]],
+             ["Pilate was recalled after the Gerizim killings.",A,["josephusant18"]],
+             ["Whether Josephus and Philo describe the same episode is debated.",D,["bond1998"]]],
+   "src":["pilatestone","josephusant18","josephuswar2","philoembassy","tacitusannals","bond1998","meier1991"],"objects":["caesarea","jerusalem","gerizim"],"focus":{"c":[35.1,32.0],"k":6},"hl":["caesarea","jerusalem","gerizim"]},
+  {"id":"statue","kicker":"The House not profaned","title":"Caligula's statue","date":"AD 39–41","cert":A,
+   "text":"The emperor Gaius (Caligula) ordered his statue set up in the Temple. Petronius, the governor of Syria, marched with troops, but crowds met him and said they would die first; he delayed. Agrippa, Herod's grandson, pleaded with the emperor. In January 41 Gaius was murdered in Rome, and the statue was never set up.",
+   "why":"One of the best attested crises of the period: Philo was in Rome on an embassy to Gaius at the time and wrote about it. The House was not profaned, but the fear stayed.",
+   "claims":[["Gaius ordered his statue placed in the Temple.",A,["philoembassy","josephusant18","josephuswar2"]],
+             ["Petronius delayed and Agrippa intervened; Gaius was killed in AD 41.",A,["philoembassy","josephusant18","josephusant19"]]],
+   "src":["philoembassy","josephusant18","josephuswar2","josephusant19"],"objects":["jerusalem","antioch"],"focus":{"c":[35.7,33.6],"k":3.2},"hl":["jerusalem","antioch"]},
+  {"id":"agrippa","kicker":"A Jewish king again","title":"Agrippa I","date":"AD 41–44","cert":A,
+   "text":"Claudius made Agrippa, Herod's grandson, king over a land as large as Herod's. Josephus describes him as careful of the Temple and the Law. He began a third wall on the north side of Jerusalem, which was not finished in his time. He died suddenly at Caesarea in 44, and the whole land became a province under procurators.",
+   "why":"For three years the land had a Jewish king again. Josephus and the book of Acts both tell his sudden death, in different ways. Later his son Agrippa II ruled lands in the north and sided with Rome in the war.",
+   "claims":[["Agrippa I ruled the whole land from AD 41 to 44.",A,["josephusant19","josephuswar2"]],
+             ["He died at Caesarea in AD 44.",A,["josephusant19"]],
+             ["Acts 12 gives a parallel account of his death.",T,["ntgospels"]]],
+   "src":["josephusant19","josephuswar2","josephuswar5","schurer1973","ntgospels"],"objects":["caesarea","jerusalem"],"focus":{"c":[35.4,32.2],"k":4.6},"hl":["caesarea","jerusalem"]},
+  {"id":"revolt","kicker":"AD 66","title":"The revolt begins","date":"AD 66","cert":A,
+   "text":"Under the procurator Gessius Florus, who took money from the Temple, Jerusalem rioted and his troops killed people. Eleazar, the captain of the Temple, stopped the sacrifice offered for the emperor. Rebels seized Masada and overcame the Roman garrison in Jerusalem. Cestius Gallus, governor of Syria, marched on the city, withdrew, and was beaten at Beth-horon. The rebels struck silver shekels reading 'Jerusalem the Holy'.",
+   "why":"Many leading priests and notables tried to keep the peace; the revolt was not the act of every Jew. Josephus's picture of Florus is hostile and has no second source.",
+   "claims":[["The sacrifice for the emperor was stopped in AD 66.",A,["josephuswar2"]],
+             ["Cestius Gallus was defeated at Beth-horon.",A,["josephuswar2"]],
+             ["The rebels minted silver shekels dated by years of the revolt.",A,["meshorer2001"]],
+             ["Josephus's portrait of Florus is one-sided.",D,["mason2016","goodman2007"]]],
+   "src":["josephuswar2","meshorer2001","goodman2007","mason2016"],"objects":["jerusalem","masada","bethhoron"],"focus":{"c":[35.2,31.7],"k":6},"hl":["jerusalem","masada","bethhoron"]},
+  {"id":"galilee","kicker":"Vespasian's campaign","title":"Galilee, and Josephus","date":"AD 67","cert":A,
+   "text":"Vespasian gathered his army at Ptolemais and marched into Galilee. Sepphoris sided with Rome. At Jotapata the commander Joseph son of Matthias held out for 47 days and then surrendered; he became Josephus, the historian of the war, and a client of Vespasian's family. Gamla in the Golan fell after a hard siege, and John of Gischala escaped to Jerusalem.",
+   "why":"Our main source was a defeated rebel commander who wrote in Rome for the victors. At Gamla the stones stand beside him: arrowheads, ballista stones and the breach in the wall.",
+   "claims":[["Vespasian conquered Galilee in AD 67.",A,["josephuswar3","josephuswar4"]],
+             ["Josephus commanded at Jotapata and surrendered.",A,["josephuswar3","josephuslife"]],
+             ["Excavations at Gamla confirm a Roman assault.",A,["syon2014"]],
+             ["Josephus's account of his own survival is not independently confirmed.",D,["mason2016"]]],
+   "src":["josephuswar3","josephuswar4","josephuslife","mason2016","syon2014"],"objects":["sepphoris","jotapata","gamla","gischala","akko"],"focus":{"c":[35.45,32.85],"k":8},"hl":["sepphoris","jotapata","gamla","gischala"]},
+  {"id":"siege","kicker":"A city against itself","title":"The siege of Jerusalem","date":"AD 68–70","cert":A,
+   "text":"Inside Jerusalem the Zealots, John of Gischala and Simon son of Giora fought one another and burned stores of grain. At Passover in AD 70 Titus arrived with four legions. The Romans broke through the walls one by one, built a siege wall around the city, and took the Antonia fortress. Famine spread, and the daily offering in the Temple stopped.",
+   "why":"The destruction was not only a Roman act; the war among Jews inside the city is part of the story. Josephus's numbers of dead and his worst famine stories cannot be checked.",
+   "claims":[["Rival Jewish factions fought inside Jerusalem.",A,["josephuswar5","price1992"]],
+             ["Titus besieged Jerusalem from spring AD 70.",A,["josephuswar5","tacitushist5"]],
+             ["Josephus's casualty figures are not independently confirmed.",D,["mason2016"]]],
+   "src":["josephuswar4","josephuswar5","josephuswar6","tacitushist5","price1992","mason2016"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":11},"hl":["jerusalem"]},
+  {"id":"fire","kicker":"Summer AD 70","title":"The Temple burned","date":"Av, AD 70","cert":D,
+   "text":"In the summer of AD 70 the Temple was burned and the city destroyed, except for three of Herod's towers and part of the wall. Josephus says Titus wanted to spare the House; Sulpicius Severus, perhaps following Tacitus, says Titus chose to destroy it. Josephus dates the fire to the 10th of Av; Jewish tradition mourns both Temples on the 9th of Av. In Rome a triumph displayed the menorah and the table, later carved on the Arch of Titus, and coins proclaimed 'Judaea Capta'.",
+   "why":"The burning is certain; who ordered it is disputed, so both voices are kept. The platform's retaining walls, among them the Western Wall, still stand.",
+   "claims":[["The Temple was burned in AD 70.",A,["josephuswar6","dio66"]],
+             ["Whether Titus ordered the fire is disputed.",D,["josephuswar6","sulpicius","goodman2007"]],
+             ["The Ninth of Av commemorates both destructions.",T,["mishnahtaanit4"]],
+             ["The Arch of Titus shows the Temple spoils.",A,["archtitus"]]],
+   "src":["josephuswar6","josephuswar7","dio66","sulpicius","goodman2007","mishnahtaanit4","archtitus","meshorer2001"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":12},"hl":["jerusalem"]},
+ ],
+ "explore":{
+  "key":["jerusalem","caesarea","masada","sepphoris","tiberias","jotapata","gamla","gischala","bethhoron","herodium","machaerus","gerizim"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":135, "title":"From AD 6 to the fall of the Temple",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt"},
+  "ambient":"desert",
+  "beats":NAR70.clean(NAR70.PLAY)}
+}
+STOP70["quick"] = {"title":"Chapter 12 in brief", "ambient":"desert", "beats":NAR70.clean(NAR70.QUICK)}
+STOP70["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[70]}

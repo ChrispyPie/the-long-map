@@ -382,6 +382,32 @@ VIGNETTES = {
             {"line": "In time, a Roman general will stand in Jerusalem, and this Hasmonean house will lose its independence", "src": "images/vignettes/c9-horizon.webp", "alt": "Jerusalem on its hills under a long quiet sky, a road leading west, the story unfinished", "caption": "The story is not finished (impression)", "fx": "clouds"},
         ],
     },
+    "jews-70": {
+        "intro": [
+            {"line": "The Long Map. The Story of the Jews. The Second Temple destroyed.", "src": "images/vignettes/c12-title.webp", "alt": "The Temple on its great platform in flames above the city, Roman soldiers watching from a ruined wall", "caption": "The Temple burning, AD 70 (impression)", "fx": "dust"},
+            {"line": "A census is taken for the tax", "src": "images/vignettes/c12-petronius.webp", "alt": "A Roman officer on horseback before a great crowd of Jewish farmers seated on the ground in protest", "caption": "Jews before a Roman governor (impression)"},
+        ],
+        "play": [
+            {"line": "Under the emperor Tiberius", "src": "images/vignettes/c12-pilate-plate.webp", "photo": True, "alt": "Sepia photograph of a worn limestone block with a few lines of Latin letters", "caption": "The Pilate stone from Caesarea, Israel Museum · photo Carole Raddato, CC BY-SA 2.0"},
+            {"line": "Pilate brings into Jerusalem", "src": "images/vignettes/c12-standards.webp", "alt": "Kneeling Jewish protesters before a Roman governor on a tribunal, soldiers holding standards with eagles and portrait discs", "caption": "Protest against the emperor's images (impression)"},
+            {"line": "He also takes money from the Temple treasury", "src": "images/vignettes/c11-aqueduct-plate.webp", "photo": True, "alt": "Sepia photograph of a stone aqueduct on arches standing on a sandy beach by the sea", "caption": "A Roman-era aqueduct, here at Caesarea; Pilate's served Jerusalem · photo Carole Raddato, CC BY-SA 2.0"},
+            {"line": "Philo, who was in Rome", "src": "images/vignettes/c12-petronius.webp", "alt": "A Roman officer on horseback before a great crowd of Jewish farmers seated on the ground in protest", "caption": "Crowds before Petronius (impression)", "fx": "dust"},
+            {"line": "The new emperor, Claudius", "src": "images/vignettes/c12-agrippa.webp", "alt": "A king in a purple robe and white diadem band seated on a stone throne among courtiers, a scribe writing", "caption": "Agrippa I, king again (impression)"},
+            {"line": "Then Eleazar", "src": "images/vignettes/c12-sacrifice.webp", "alt": "A priest in white raises his hand to stop a bull being led to the great altar in the Temple court", "caption": "The sacrifice for the emperor is stopped (impression)"},
+            {"line": "Rebels seize Masada", "src": "images/vignettes/c11-masada-plate.webp", "photo": True, "alt": "Sepia photograph of ancient walls with painted plaster panels and column stumps on a terrace of Masada", "caption": "The northern palace at Masada · photo Oren Rozen, CC BY-SA 3.0"},
+            {"line": "The governor of Syria, Cestius", "src": "images/vignettes/c12-bethhoron.webp", "alt": "Jewish fighters on rocky slopes shooting arrows at a Roman column with wagons in a narrow pass", "caption": "Beth-horon (impression)", "fx": "dust"},
+            {"line": "A rebel government is formed", "src": "images/vignettes/c12-shekel-plate.webp", "photo": True, "alt": "Sepia photograph of both sides of a silver coin with a chalice and a stem with three pomegranates, Hebrew letters around", "caption": "Silver shekel of the revolt, year two · public domain"},
+            {"line": "At Jotapata, a hill town", "src": "images/vignettes/c12-jotapata.webp", "alt": "Roman soldiers with a siege tower and ramp attacking a walled hill town, defenders pouring liquid from the wall", "caption": "The siege of Jotapata (impression)", "fx": "dust"},
+            {"line": "They fight in the streets", "src": "images/vignettes/c12-grain.webp", "alt": "Jewish fighters clash in a narrow street while a grain store burns behind them", "caption": "Factions burn the grain (impression)", "fx": "dust"},
+            {"line": "The Romans break the outer walls", "src": "images/vignettes/c12-siegewall.webp", "alt": "Roman soldiers digging a trench and building a stone wall around the city, army tents on the hills", "caption": "The siege wall around Jerusalem (impression)"},
+            {"line": "Then the Temple is set on fire", "src": "images/vignettes/c12-title.webp", "alt": "The Temple on its great platform in flames above the city, Roman soldiers watching from a ruined wall", "caption": "The Temple burning, AD 70 (impression)", "fx": "dust"},
+            {"line": "The upper city falls a month later", "src": "images/vignettes/c12-ruins.webp", "alt": "A ruined city with three tall towers still standing beside a massive stone platform, a Roman camp nearby", "caption": "Jerusalem after the destruction (impression)", "fx": "dust"},
+            {"line": "The great platform Herod raised", "src": "images/vignettes/c11-wall-plate.webp", "photo": True, "alt": "Sepia photograph of enormous dressed limestone blocks with flat margins in an underground stretch of the Western Wall", "caption": "Herodian stones in the Western Wall Tunnels · photo Middle East Minorities, CC BY 4.0"},
+            {"line": "In Rome, Vespasian and Titus", "src": "images/vignettes/c12-arch-plate.webp", "photo": True, "alt": "Sepia photograph of a Roman stone relief: men in tunics carrying a large seven-branched lampstand on poles", "caption": "The Temple lampstand carried in Titus's triumph, Arch of Titus, Rome · photo Laurel Lodged, public domain"},
+            {"line": "Coins are struck across the empire", "src": "images/vignettes/c12-capta-plate.webp", "photo": True, "alt": "Sepia photograph of both sides of a Roman bronze coin: an emperor's head, and a palm tree with a mourning woman seated beneath it", "caption": "Judaea Capta sestertius of Vespasian · photo CNG, CC BY-SA 3.0"},
+            {"line": "Yet the war is not over", "src": "images/vignettes/c11-masada-plate.webp", "photo": True, "alt": "Sepia photograph of ancient walls with painted plaster panels and column stumps on a terrace of Masada", "caption": "The northern palace at Masada · photo Oren Rozen, CC BY-SA 3.0"},
+        ],
+    },
     "jews-37": {
         "intro": [
             {"line": "The Long Map. The Story of the Jews. Herod the King.", "src": "images/vignettes/c11-title.webp", "alt": "A huge stone platform under construction on a hill, with scaffolding, ramps, a wooden crane and a tall rectangular sanctuary rising in the middle", "caption": "Herod's Temple mount being built (impression)", "fx": "dust"},
@@ -468,5 +494,5 @@ def _auto_quick(prefix, M):
         hit = [v for where in ("intro", "play") for v in reels.get(where, []) if orig.startswith(v["line"])]
         if hit: out.append(dict(hit[0], line=M.speech(b)))
     reels["quick"] = out
-import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37
-_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37)
+import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70
+_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70)
