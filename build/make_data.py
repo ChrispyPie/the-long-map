@@ -278,7 +278,13 @@ f37 = [dict(f) for f in era63["zones"]["features"] if f["properties"]["zone"] !=
  for c, p in zip(story_jews.NAR37.END10, ["Judaea after Pompey's settlement (end of Chapter 10)", "Galilee (end of Chapter 10)", "Peraea, east of the Jordan (end of Chapter 10)"])]
 era37 = {"year":-37,"label":"37 BC","zones":{"type":"FeatureCollection","features":f37},"zoneObjects":dict(era63["zoneObjects"]),
          "labelAt":dict(era63["labelAt"], judah=[35.15,31.62]),"zoneLabels":dict(era63["zoneLabels"], judah="JUDAEA"),"note":NOTE}
-stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37
+# AD 70 stop: the map as the Chapter 11 Play left it (Herod's kingdom in three shares; JUDAEA label)
+f70 = [dict(f) for f in era37["zones"]["features"] if f["properties"]["zone"] != "judah"] + [
+ {"type":"Feature","properties":{"zone":"judah","certainty":"people","kingdom":True,"part":p},"geometry":{"type":"Polygon","coordinates":[c]}}
+ for c, p in zip(story_jews.NAR70.END11, ["Judaea, Samaria and Idumea under Archelaus (end of Chapter 11)", "Galilee under Antipas (end of Chapter 11)", "Peraea under Antipas (end of Chapter 11)", "The north-east under Philip (end of Chapter 11)"])]
+era70 = {"year":70,"label":"AD 70","zones":{"type":"FeatureCollection","features":f70},"zoneObjects":dict(era37["zoneObjects"]),
+         "labelAt":dict(era37["labelAt"], judah=[35.12,31.70]),"zoneLabels":dict(era37["zoneLabels"], judah="JUDAEA"),"note":NOTE}
+stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
 check_stop(stop1000, era1000, "jews-1000")
@@ -290,6 +296,7 @@ check_stop(stop538, era538, "jews-538")
 check_stop(stop167, era167, "jews-167")
 check_stop(stop63, era63, "jews-63")
 check_stop(stop37, era37, "jews-37")
+check_stop(stop70, era70, "jews-70")
 def w(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p,"w"), ensure_ascii=False, separators=(",",":"))
@@ -307,6 +314,7 @@ w("data/eras/538bc.json", era538)
 w("data/eras/167bc.json", era167)
 w("data/eras/63bc.json", era63)
 w("data/eras/37bc.json", era37)
+w("data/eras/70ad.json", era70)
 w("data/stories/jews/story.json", story_jews.STORY)
 w("data/stories/jews/1207bc.json", stop)
 w("data/stories/jews/1150bc.json", stop1150)
@@ -319,7 +327,8 @@ w("data/stories/jews/538bc.json", stop538)
 w("data/stories/jews/167bc.json", stop167)
 w("data/stories/jews/63bc.json", stop63)
 w("data/stories/jews/37bc.json", stop37)
-for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37):
+w("data/stories/jews/70ad.json", stop70)
+for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70):
     play, tin = st["play"], st["transitionIn"]
     print(st["label"], "events", len(st["events"]), "play beats", len(play["beats"]), "words", play["words"], "voice min", round(sum(b.get("audioMs", b["duration"])+b["pauseAfter"] for b in play["beats"])/60000, 1),
           "opening beats", len(tin["beats"]) if isinstance(tin, dict) else 0, "explore keys", len(st["explore"]["key"]))

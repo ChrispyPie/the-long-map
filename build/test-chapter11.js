@@ -4,7 +4,7 @@
 // Bible ref cites the Bible, every vignette matches one line, the Play runs to AD 70 and ends on the teaser for the
 // next chapter. Browser (390x844): the opener and the whole Play run start to finish (speed 8, voice on), every
 // line's recording is requested, Herod's kingdom then the three shares are drawn, vignettes show, and the end
-// opens the AD 70 'coming soon' page.
+// opens Chapter 12's Quick/Full chooser.
 // Usage: node build/test-chapter11.js [url] [noshots]; SHOTS=dir for ch11_*.png screenshots.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
   const caps = b => b.steps.filter(x => x.type === 'caption');
   const s37 = story.stops.find(s => s.year === -37), s70 = story.stops.find(s => s.year === 70);
   ok('37 is a live stop with its own map', s37 && s37.file === 'data/stories/jews/37bc.json' && s37.era === 'data/eras/37bc.json' && fs.existsSync(path.join(ROOT, s37.era)));
-  ok('AD 70 is the next, coming soon stop', s70 && !s70.file && s70.soon && data.play.to === 70);
+  ok('AD 70 is the next live stop', s70 && s70.file === 'data/stories/jews/70ad.json' && !s70.soon && data.play.to === 70);
   ok('every source cited in the chapter exists', (() => { const S = J('data/sources.json'), ids = new Set(Object.keys(S.sources || S)); return all.every(b => caps(b).every(c => (c.src || []).every(x => ids.has(x)))); })());
   ok('8 events, each claim sourced and labelled', data.events.length === 8 && data.events.every(e => (e.claims || []).length && e.claims.every(c => Array.isArray(c[2]) && c[2].length && ['attested', 'disputed', 'tradition'].includes(c[1]))));
   const vig = all.filter(b => b.vignette);
@@ -48,7 +48,7 @@ const ROOT = path.join(__dirname, '..');
     await p.goto(url, {waitUntil: 'networkidle'}); await p.waitForTimeout(1500);
     await p.evaluate(() => __app.go(11)); await p.waitForTimeout(1600);
     let s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, parts: __app.parts().length}));
-    ok(name + ' timeline to 37 BC: live stop, Chapter 11 ' + JSON.stringify(s), s.mode === 'stop' && /37/.test(s.pill) && s.parts === 11);
+    ok(name + ' timeline to 37 BC: live stop, Chapter 11 ' + JSON.stringify(s), s.mode === 'stop' && /37/.test(s.pill) && s.parts === 12);
     await shot('intro');
     await p.tap('#gostory'); await p.waitForTimeout(300); if (await p.evaluate(() => !!__app.lenPick)) await p.click('#lpfull'); /* Quick or Full */ await p.waitForTimeout(2000);
     s = await p.evaluate(() => ({play: __app.play, voice: __app.voice}));
@@ -77,9 +77,8 @@ const ROOT = path.join(__dirname, '..');
     ok(name + ' the chapter ends on Stay with the story / Explore the map', await p.evaluate(() => __app.ended && !document.getElementById('choice').hidden && /Stay with the story/.test(document.getElementById('choicego').textContent)));
     await shot('endchoice');
     await p.tap('#choicego'); await p.waitForTimeout(800);
-    await p.waitForTimeout(2000);
-    s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, flag: !!document.querySelector('.soonflag')}));
-    ok(name + ' Stay with the story after Chapter 11 → AD 70 coming soon ' + JSON.stringify(s), s.mode === 'soon' && /70/.test(s.pill) && s.flag);
+    s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, lp: __app.lenPick, txt: (document.getElementById('lenpick') || {}).textContent}));
+    ok(name + ' Stay with the story after Chapter 11 → Chapter 12 chooser ' + JSON.stringify(s), s.lp && /Chapter 12/.test(s.txt || '') && /70/.test(s.txt || ''));
     await shot('end37');
     ok(name + ' Chapter 11 counted as watched', await p.evaluate(() => __app.parts()[10].done));
   } catch (e) { ok(name + ' ran: ' + e.message.split('\n')[0], false); }
