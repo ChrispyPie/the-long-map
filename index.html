@@ -307,6 +307,9 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
     footer { padding:14px 16px 24px; }
   }
 
+  /* ?world=americas: a plain map of another map world (js/app.js atlasOpen), no story chrome */
+  body.atlas .timeline, body.atlas .legend, body.atlas .hint, body.atlas #xp, body.atlas #bookbtn, body.atlas .ev, body.atlas #pill { display:none !important; }
+  body.atlas .layout { grid-template-columns:minmax(0,1fr) !important; }
   /* about notice and the opening book */
   .flink { font-size:calc(12px * var(--ts)); padding:0; margin-left:0; }
   .intro { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box;

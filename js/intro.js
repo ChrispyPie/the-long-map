@@ -43,6 +43,6 @@
     f[(i < 0 ? f.length - 1 : i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
   });
   ['about', 'about2'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', e => { e.stopPropagation(); show(); }); });
-  if (!seen()) show();
+  if (!seen() && !/[?&]world=/.test(location.search)) show();   // ?world=...: a plain map preview, no notice
   window.__intro = { show, start, get state(){ return state; }, KEY };
 })();

@@ -45,3 +45,7 @@ DEM: "Terrain Tiles" on AWS Open Data (Terrarium encoding), a composite of SRTM 
 GMTED2010 (USGS, public domain), ETOPO1 (NOAA, public domain) and others. Attribution on the site:
 "Shaded relief: elevation from Terrain Tiles on AWS Open Data (SRTM, GMTED2010, ETOPO1; public domain)".
 For a pure-public-domain chain, swap the source for SRTM 3" / Copernicus GLO-90 (free licence, attribution) — same pipeline.
+
+A second map world: `TLM_WORLD=americas` switches pyramid.py, fetch_tiles.py, rings.js and render_tiles.py to the
+Americas grid (pyramid.py `WORLDS`): coast from data/world/americas.topo.json (build/world/americas.sh), tiles in
+images/terrain-americas/, manifest data/terrain-americas.json.

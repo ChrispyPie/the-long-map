@@ -97,6 +97,26 @@ LEVELS = {
             [35.75, 32.60, 36.10, 32.95]]),           # the Yarmuk gorge and Jabiya side (AD 636)
 }
 
+# A second map "world" with its own projection and grid (data/world.json "worlds"): TLM_WORLD=americas switches every
+# script (fetch, rings, render) to it; tiles go to images/terrain-<world>/, the manifest to data/terrain-<world>.json.
+WORLDS = {
+    'americas': dict(PAR=(8.0, 42.0), ROT=80.0, X0=-2.0, Y0=-2.0, LEVELS={
+        0: (4, [[-150, -56, -10, 76]]),               # past the pan bounds: no bare edge when zoomed out
+        1: (5, [[-150, -56, -10, 76]]),
+        2: (6, [[-150, -56, -10, 76]]),
+        3: (7, [[-128, -42, -32, 60]]),
+        4: (8, [[-76.5, 39.0, -69.5, 42.8],              # New Amsterdam / New York, Newport
+                [-36.5, -9.8, -33.8, -6.8],               # Recife (Dutch Brazil, Kahal Zur Israel)
+                [-70.4, 11.3, -67.9, 12.9],               # Curacao
+                [-78.6, 17.6, -75.9, 18.7]]),             # Jamaica
+    }),
+}
+import os as _os
+WORLD = _os.environ.get('TLM_WORLD', '')
+if WORLD:
+    _w = WORLDS[WORLD]; PAR, ROT, X0, Y0, LEVELS = _w['PAR'], _w['ROT'], _w['X0'], _w['Y0'], _w['LEVELS']
+SUFFIX = '-' + WORLD if WORLD else ''          # images/terrain<SUFFIX>/, data/terrain<SUFFIX>.json
+
 _y0, _y1 = math.radians(PAR[0]), math.radians(PAR[1])
 _f = lambda y: np.tan((math.pi / 2 + y) / 2)
 _n = math.log(math.cos(_y0) / math.cos(_y1)) / math.log(_f(_y1) / _f(_y0))
