@@ -113,7 +113,7 @@ EAST = [
    vis=[fo([39.5,32.8],2.8,["tiberias","sura","pumbedita"])]),
 ]
 DURA = [
- B("On the Euphrates, in the frontier town of Dura-Europos, a small synagogue is rebuilt in the year two hundred and forty four, and painted from floor to ceiling with this people's stories: the Exodus, Ezekiel among the dry bones, Esther before the king.", A, ["kraeling1956","fine2005"],
+ B("On the Euphrates, at Dura-Europos, a small synagogue is rebuilt in the year two hundred and forty four, and painted with this people's stories: the Exodus, Ezekiel's dry bones, Esther before the king.", A, ["kraeling1956","fine2005"],
    vis=[yr(244), fo(P["dura"],9,["dura"])],
    claims=[["The Dura-Europos synagogue was renovated in AD 244/245 and painted with biblical scenes.",A,["kraeling1956","fine2005"]]]),
  B("About twelve years later, the Persians take the town. The synagogue, filled with earth to strengthen the wall, lies buried until it is found in nineteen thirty two.", A, ["kraeling1956"],
@@ -249,7 +249,7 @@ import quick as _quick
 def _k(txt):
     i = next(i for i, b in enumerate(PLAY) if b["steps"][-1]["text"].startswith(txt)); return "pl%02d" % i
 QUICK_KEYS = [_k(t) for t in ["Around the year two hundred, he", "In the year two hundred and twenty four",
-    "At Sura, Rav", "On the Euphrates, in the frontier", "In the year three hundred and sixty three",
+    "At Sura, Rav", "On the Euphrates, at Dura", "In the year three hundred and sixty three",
     "In Galilee, around the year four hundred", "At Beit Alpha",
     "In the early seventh century", "Far to the south"]]
 QUICK, QUICK_FROM = _quick.build(__import__(__name__), "Chapter 14 in brief", QUICK_KEYS,
