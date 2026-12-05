@@ -235,7 +235,7 @@ function updateRelief(){
   // tiles that leave stay underneath until the new ones have loaded, so zooming never flashes blank
   gRelief.selectAll('image.relief').data(T, d => d.key).join(
     en => en.append('image').attr('class', 'relief').attr('preserveAspectRatio', 'none').attr('data-k', d => d.key)
-      .on('load', function(){ this.classList.add('ok'); reliefSweep(); })
+      .on('load', function(){ this.classList.add('ok'); reliefSweep(); mapReady(); })
       .attr('href', d => RELIEF.src.replace('{n}', d.n).replace('{i}', d.i).replace('{j}', d.j)),
     up => up.each(function(){ this.classList.remove('old'); }),
     ex => ex.each(function(){ this.classList.add('old'); this.parentNode.insertBefore(this, this.parentNode.firstChild); }))
@@ -243,6 +243,14 @@ function updateRelief(){
   placeRelief();
   clearTimeout(updateRelief.t); updateRelief.t = setTimeout(() => reliefSweep(true), 2500);
   reliefSweep();
+}
+// the first-load card (#maploading) leaves once the land is drawn and a relief tile has arrived (or after 4 s at most)
+let MAP_READY = false;
+setTimeout(() => mapReady(), 12000);   // never left up if something failed to load
+function mapReady(){
+  if (MAP_READY) return; MAP_READY = true;
+  const el = $('maploading'); if (!el) return;
+  el.classList.add('done'); setTimeout(() => el.remove(), 700);
 }
 function reliefSweep(force){
   const g = gRelief.node();
@@ -2271,6 +2279,7 @@ async function atlasOpen(w){
   $('stitle').textContent = w.name || 'Map'; $('chapter').textContent = w.note || '';
   $('vp').setAttribute('aria-label', 'Map of ' + (w.name || 'the world') + '. Plus and minus zoom, arrow keys pan.');
   fit();
+  mapReady();
 }
 (async function init(){
   const [base, story, lib] = await Promise.all([getJSON('data/base.topo.json'), getJSON(STORY_URL), getJSON('data/objects/near-east.json')]);
@@ -2303,6 +2312,7 @@ async function atlasOpen(w){
   REGION[near().id || 'near-east'] = 'ok';
   placeObjects();
   fit();
+  if (!RELIEF) mapReady(); else setTimeout(mapReady, 4000);
   buildTrack();
   const dk = DEEP && parts()[DEEP.ch - 1];
   await go(dk ? dk.k : STORY.stops.findIndex(s => s.file));

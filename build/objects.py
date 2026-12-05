@@ -546,6 +546,15 @@ UNTIL = {
     "caesarea": 1265,       # taken and razed by Baybars in 1265
     "ashkelon": 1270,       # razed by Baybars in 1270 and left empty
     "sardis": 1402,         # destroyed by Timur in 1402
+    # checked on the 1517 map: more ancient names that had long left the map
+    "libyans": -715,        # 'Libu' as Egypt's Libyan enemies and then dynasts; the Libyan dynasties ended c. 715 BC
+    "zobah": -732,          # an Aramean kingdom; the Aramean states were absorbed by Assyria by 732 BC
+    "wayshorus": -1000,     # the New Kingdom name of the fortified Sinai road (Hoffmeier)
+    "cyrene": 700,          # declined after the Arab conquest of 643 and was deserted by the 8th century
+    "pelusium": 1118,       # burned by Baldwin I of Jerusalem in 1118 and abandoned
+    "tanis": 700,           # its last town faded in late antiquity; the site became the village of San el-Hagar
+    "sippar": 200,          # occupation ends in the Parthian period
+    "opis": 200,            # no longer named after the Seleucid period (Seleucia took over this stretch of the Tigris)
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
