@@ -455,3 +455,16 @@ later('jerusalem', 638, "Surrendered by treaty to the Arab Muslim armies in 637 
       facts=[("The Dome of the Rock's inscription is dated AH 72 (AD 691/692).",A,["domeinscription","grabar2006"]),
              ("The text of 'Umar's covenant' comes from later Arabic histories.",D,["tabari","levyrubin2011"])])
 later('tiberias', 638, "Under Islamic rule, the home of the Masoretes who gave the Hebrew Bible its vowel signs and accents; Aaron ben Asher pointed the Aleppo Codex here around 930. The yeshiva of the Land sat here before moving to Jerusalem.",["yeivin1980","aleppocodex","gil1992"],people="Arabs and Jews")
+
+# ---------- 1099 (Chapter 16): the Crusades ----------
+o("mainz","city","Mainz",{"at":[8.27,50.00]},2,"A Rhineland city with one of the oldest Jewish communities of Germany, home of the Kalonymus family and of great teachers. In May 1096 crusading bands destroyed the community; the Hebrew chronicles record its martyrs.",["hebrewchronicles","chazan1987"],people="Germans and Jews",since=1099)
+o("worms","city","Worms",{"at":[8.36,49.63]},3,"A Rhineland city whose Jewish community was attacked by crusaders in May 1096; many were killed despite the bishop's protection. Rashi is said to have studied here.",["hebrewchronicles","chazan1987"],people="Germans and Jews",since=1099)
+o("speyer","city","Speyer",{"at":[8.43,49.32]},3,"A Rhineland city where Bishop John protected most of the Jews from the crusaders in 1096.",["hebrewchronicles","chazan1987"],people="Germans and Jews",since=1099)
+o("clermont","city","Clermont",{"at":[3.08,45.78]},3,"A town in central France where Pope Urban II called for the First Crusade in November 1095.",["rileysmith1986"],people="Franks",since=1099)
+o("constantinople","city","Constantinople",{"at":[28.97,41.01]},1,"Capital of the Byzantine (East Roman) empire on the Bosporus. The armies of the First Crusade crossed here into Asia in 1097.",["asbridge2004"],people="Byzantine Greeks",since=1099)
+o("hattin","site","Horns of Hattin",{"at":[35.45,32.80]},3,"A double hill west of Tiberias where Saladin destroyed the army of the Kingdom of Jerusalem in July 1187.",["ibnathir","lyons1982"],since=1099)
+later('jerusalem', 1099, "Taken by the First Crusade on 15 July 1099, with a massacre of Muslims and Jews; capital of the Latin Kingdom of Jerusalem, where Jews were not allowed to live. Saladin took it in 1187 and Jews returned. In 1267 Nahmanides found it ruined and set up a synagogue.",["gestafrancorum","ibnqalanisi","prawer1988","nahmanides1267"],people="Franks, then Muslims; a small Jewish community after 1187",
+      facts=[("Ibn al-Qalanisi reports the synagogue burned with Jews inside in 1099.",A,["ibnqalanisi"]),
+             ("Geniza letters tell of Jewish captives ransomed by the Jews of Ascalon and Egypt.",A,["goitein1952"])])
+later('akko', 1099, "The main port of the Crusader states, capital of the Kingdom of Jerusalem after 1191, with a Jewish community and scholars from France after 1211. Maimonides landed here in 1165. The Mamluks took it in 1291.",["prawer1988","kraemer2008","holt1986"],people="Franks, Italians, Jews and Muslims")
+later('fustat', 1099, "Maimonides settled here around 1168, as doctor at the court of Saladin's family and head of the Jews of Egypt; his autographs survive in the Geniza.",["kraemer2008","goitein1967"],people="Arabs, Copts, Jews")
