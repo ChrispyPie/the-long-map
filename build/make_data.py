@@ -293,7 +293,15 @@ era135 = {"year":135,"label":"AD 135","zones":{"type":"FeatureCollection","featu
 # by AD 135 the Nabataean kingdom is the Roman province of Arabia (annexed 106); the opener goes back to 71 and redraws NABATAEANS
 for f in era135["zones"]["features"]:
     if f["properties"]["zone"] == "edom": f["properties"] = dict(f["properties"], part="Roman province of Arabia, the former Nabataean kingdom around Petra (annexed AD 106; extent approximate)")
-stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135
+# AD 200 stop: the map as the Chapter 13 Play left it (Syria Palaestina), Arabia a Roman province since 106, Babylonia under the Parthians
+N200 = story_jews.NAR200
+f200 = [dict(f) for f in era135["zones"]["features"] if f["properties"]["zone"] not in ("judah", "edom")]
+f200 += [dict(f, properties=dict(f["properties"], part="Roman province of Arabia (annexed AD 106; extent approximate)")) for f in era135["zones"]["features"] if f["properties"]["zone"] == "edom"]
+f200 += [{"type":"Feature","properties":{"zone":"judah","certainty":"people","kingdom":True,"part":"Syria Palaestina (end of Chapter 13)"},"geometry":{"type":"Polygon","coordinates":[N200.PROVINCE]}},
+         {"type":"Feature","properties":{"zone":"babylon","certainty":"unsure","part":"Babylonia under the Parthian kings (approximate)"},"geometry":{"type":"Polygon","coordinates":[N200.BABYLONIA]}}]
+era200 = {"year":200,"label":"AD 200","zones":{"type":"FeatureCollection","features":f200},"zoneObjects":dict(era135["zoneObjects"], babylon="babylon"),
+         "labelAt":dict(era135["labelAt"], judah=[35.25,31.95], babylon=[45.6,31.6]),"zoneLabels":dict(era135["zoneLabels"], judah="SYRIA PALAESTINA", edom="ARABIA", babylon="PARTHIANS"),"note":NOTE}
+stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135; stop200 = story_jews.STOP200
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
 check_stop(stop1000, era1000, "jews-1000")
@@ -307,6 +315,7 @@ check_stop(stop63, era63, "jews-63")
 check_stop(stop37, era37, "jews-37")
 check_stop(stop70, era70, "jews-70")
 check_stop(stop135, era135, "jews-135")
+check_stop(stop200, era200, "jews-200")
 def w(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p,"w"), ensure_ascii=False, separators=(",",":"))
@@ -326,6 +335,7 @@ w("data/eras/63bc.json", era63)
 w("data/eras/37bc.json", era37)
 w("data/eras/70ad.json", era70)
 w("data/eras/135ad.json", era135)
+w("data/eras/200ad.json", era200)
 w("data/stories/jews/story.json", story_jews.STORY)
 w("data/stories/jews/1207bc.json", stop)
 w("data/stories/jews/1150bc.json", stop1150)
@@ -340,7 +350,8 @@ w("data/stories/jews/63bc.json", stop63)
 w("data/stories/jews/37bc.json", stop37)
 w("data/stories/jews/70ad.json", stop70)
 w("data/stories/jews/135ad.json", stop135)
-for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135):
+w("data/stories/jews/200ad.json", stop200)
+for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200):
     play, tin = st["play"], st["transitionIn"]
     print(st["label"], "events", len(st["events"]), "play beats", len(play["beats"]), "words", play["words"], "voice min", round(sum(b.get("audioMs", b["duration"])+b["pauseAfter"] for b in play["beats"])/60000, 1),
           "opening beats", len(tin["beats"]) if isinstance(tin, dict) else 0, "explore keys", len(st["explore"]["key"]))
