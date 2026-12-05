@@ -566,6 +566,11 @@ UNTIL = {
     "tanis": 700,           # its last town faded in late antiquity; the site became the village of San el-Hagar
     "sippar": 200,          # occupation ends in the Parthian period
     "opis": 200,            # no longer named after the Seleucid period (Seleucia took over this stretch of the Tigris)
+    # checked on the 1882 and 1917 maps
+    "mizpah": -400,         # Tell en-Nasbeh lost its role once Jerusalem was restored and declined in the Persian period (Lipschits 2005)
+    "leontopolis": 73,      # Vespasian had the Onias temple closed in AD 73 (Josephus, War 7.433-436)
+    "hever": 135,           # the refugees' caves of the Bar Kokhba revolt, AD 132-135 (Yadin 1971)
+    "fustat": 1517,         # after the fire of 1168 Fustat shrank into Old Cairo, a quarter of Cairo (Goitein 1967); no separate town later
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build

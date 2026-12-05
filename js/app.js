@@ -442,7 +442,9 @@ function stopNamed(){
     walk(STOP); }
   return NAMED;
 }
-const gone = o => o.until != null && !!STOP && STOP.year > o.until;
+// from 1800 on the small ancient sites (rank 3 'site' markers: tells, caves, ruins) are left off the modern maps too,
+// unless the stop names them; modern places carry a since year (build/objects.py)
+const gone = o => !!STOP && ((o.until != null && STOP.year > o.until) || (STOP.year >= 1800 && o.type === 'site' && o.rank === 3 && !(o.since >= 1700)));
 const onMap = o => (!o.since || (STOP && STOP.year >= o.since)) && (!gone(o) || stopNamed().has(o.id));
 function drawObjects(){
   gLines.selectAll('*').remove(); gPts.selectAll('*').remove();
