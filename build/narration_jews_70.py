@@ -301,5 +301,6 @@ QUICK_KEYS = [_k(t) for t in ["Under the emperor Tiberius", "The new emperor, Cl
     "Josephus says Titus wanted", "Yet the war is not over", "How will this people"]]
 QUICK, QUICK_FROM = _quick.build(__import__(__name__), "Chapter 12 in brief", QUICK_KEYS,
     ("Chapter Twelve, in two minutes.", [fo([35.3,32.0],2.4)]),
+    steps_map={"pl19": ["pl14"]},
     )
 QUICK[-1]["pauseAfter"] = 2000
