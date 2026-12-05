@@ -411,6 +411,7 @@ o("tiberias","city","Tiberias",{"at":[35.542,32.780]},3,"A city Herod Antipas fo
 o("jotapata","city","Jotapata",{"at":[35.278,32.833]},3,"A fortified hill town in Lower Galilee (Yodefat). In AD 67 Josephus led its defence against Vespasian; it fell after a siege of 47 days, and Josephus surrendered.",["josephuswar3","mason2016"],people="Jews",alt="Yodefat",since=70)
 o("gamla","city","Gamla",{"at":[35.741,32.903]},3,"A Jewish town on a camel-backed ridge in the Golan. Josephus fortified it in 66; it fell to Vespasian in 67 after a hard siege. Excavations found a synagogue, arrowheads, ballista stones and the breach in the wall.",["josephuswar4","syon2014"],people="Jews",since=70)
 o("gischala","city","Gischala",{"at":[35.447,33.027]},3,"A town in Upper Galilee (Gush Halav), home of John of Gischala, a rebel leader who escaped to Jerusalem when it fell in AD 67.",["josephuswar4","josephuslife"],people="Jews",alt="Gush Halav",since=70)
+o("rome","city","Rome",{"at":[12.4964,41.9028]},1,"The capital of the Roman Empire, on the Tiber in Italy. In AD 71 Vespasian and Titus celebrated their triumph over Judaea here, and the lampstand and table from the Temple were carried in the procession. The Arch of Titus, set up after AD 81, still shows the scene.",["josephuswar7","archtitus"],people="Romans and many others",since=70)   # coordinates: Wikipedia
 later('jerusalem', 70, "Herod's city, with its rebuilt Temple, was the centre of Jewish life under the Roman governors. From 66 it was held by the rebels and torn by rival factions. In AD 70 Titus besieged it; the Temple was burned and the city destroyed, except for three towers and part of the wall left for a Roman garrison. The retaining walls of the Temple platform still stand.", ["josephuswar5","josephuswar6","josephuswar7","netzer2006"], people="Jews",
       facts=[("The Temple was burned in the summer of AD 70.",A,["josephuswar6","dio66"]),("Whether Titus ordered the burning is disputed.",D,["josephuswar6","sulpicius"])])
 later('caesarea', 70, "The seat of the Roman governors of Judaea from AD 6. The Pilate stone, naming Pontius Pilate as prefect, was found in its theatre. Quarrels between Jews and Greeks over the city's civic rights helped spark the revolt of 66.", ["pilatestone","josephuswar2","josephusant20"], people="Greeks, Jews, Samaritans and Roman officials")
@@ -478,6 +479,16 @@ UNTIL = {
     "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
     "herodium": 135,        # last held by the Bar Kokhba rebels
     "bethar": 135,          # fell in AD 135
+    # peoples whose name had left the map (their label would be an anachronism later)
+    "mycenaeans": -1100,    # the palace societies of Greece were gone by c. 1100 BC
+    "seapeoples": -1150,    # last named in the reign of Ramesses III (c. 1180s-1150s BC)
+    "shasu": -1100,         # the Egyptian term fades from the texts after the 20th dynasty
+    "canaanites": -1000,    # the Late Bronze Canaanite city-state world ended in Iron I
+    "arameans": -732,       # the last great Aramean kingdom, Damascus, fell to Assyria in 732 BC
+    "israelk": -722,        # the northern kingdom fell to Assyria in 722 BC
+    "philistines": -604,    # Ashkelon and Ekron destroyed by Nebuchadnezzar in 604 BC; the Philistines vanish as a people
+    "ammon": -582,          # Ammon and Moab subdued by Nebuchadnezzar in 582 BC (Josephus, Ant. 10.181)
+    "moab": -582,
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
