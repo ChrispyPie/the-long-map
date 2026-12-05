@@ -185,6 +185,8 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .t-lake .lhit { fill:transparent; pointer-events:all; }
   .zone.hl { fill-opacity:.5; stroke-width:2.4; } .israel.hl { fill:#f0a020; }
   .obj.nolab .lab { visibility:hidden; }
+  /* a dot whose name had no room is drawn quieter, so a crowded area reads as a few named places, not a scatter */
+  .obj.nolab:not(.hl):not(.sel) .dot, .obj.nolab:not(.hl):not(.sel) .dotc, .obj.nolab:not(.hl):not(.sel) .ring { opacity:.42; }
   /* desktop: pointing at a place lights it up and shows its name even where labels had to make room */
   @media (hover:hover){ .obj:hover .lab { fill:#7a3d00; visibility:visible; } .obj:hover .dot { fill:#b5651d; } .obj:hover .dotc { fill:#7a3d00; } }
   /* a soft engraved edge around the map picture */
