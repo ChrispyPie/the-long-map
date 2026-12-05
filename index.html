@@ -70,6 +70,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .river.major { stroke-width:1.7; } body.terrain .river.major { stroke-width:1.9; stroke:#44708f; }
   .relief { pointer-events:none; } #tcredit[hidden] { display:none; }
   body.terrain .zone { mix-blend-mode:multiply; } body.terrain .zone.hl { fill-opacity:.38; }
+  .obj.ruin .inner { opacity:.6; } .obj.ruin .lab { font-style:italic; }   /* a place already gone by this chapter, named by it (js/app.js gone) */
   .zone { cursor:pointer; vector-effect:non-scaling-stroke; fill:#a8946c; stroke:#6e5c3a; }   /* a zone without its own colour: warm grey, never SVG's default black */
   /* area shapes stop at the coast (js/app.js landClip): hand-drawn outlines often reach a little into the sea */
   #map path.zone, #map path.israel, #map path.halo { clip-path:url(#landclip); }
