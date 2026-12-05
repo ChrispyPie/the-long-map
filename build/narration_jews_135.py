@@ -230,5 +230,6 @@ QUICK_KEYS = [_k(t) for t in ["Then Flavius Silva", "Josephus, who was not there
     "In Galilee, teachers"]]
 QUICK, QUICK_FROM = _quick.build(__import__(__name__), "Chapter 13 in brief", QUICK_KEYS,
     ("Chapter Thirteen, in two minutes.", [fo([35.3,32.0],2.4)]),
+    steps_map={"pl16": ["pl15"]},
     )
 QUICK[-1]["pauseAfter"] = 2000
