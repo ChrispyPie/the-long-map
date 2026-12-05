@@ -513,6 +513,31 @@ UNTIL = {
     "philistines": -604,    # Ashkelon and Ekron destroyed by Nebuchadnezzar in 604 BC; the Philistines vanish as a people
     "ammon": -582,          # Ammon and Moab subdued by Nebuchadnezzar in 582 BC (Josephus, Ant. 10.181)
     "moab": -582,
+    # checked for the late maps (638, 1099, 1517): ancient places that were gone or deserted by then
+    "thebes": -30,          # after the Ptolemaic revolts Strabo (17.1.46, c. 25 BC) found only villages on the site
+    "memphis": 700,         # eclipsed by Fustat after the Arab conquest (641); its ruins were quarried for Cairo
+    "napata": 350,          # the Kushite town faded with the kingdom of Meroe in the 4th century AD
+    "assur": 240,           # the Parthian city was sacked by the Sasanian Ardashir I c. AD 240 and never recovered (Andrae; Hauser)
+    "nippur": 900,          # abandoned around the 9th century AD (Gibson, Oriental Institute excavations)
+    "ctesiphon": 900,       # declined after Baghdad was founded in 762 and was deserted by the 10th century
+    "dura": 257,            # taken by the Sasanians c. AD 256 and abandoned (Kraeling)
+    "nehardea": 259,        # destroyed in war in 259 (Sherira Gaon)
+    "anshan": -1000,        # Tal-i Malyan: the Middle Elamite town was abandoned around 1000 BC (Sumner)
+    "kartn": -1000,         # Kar-Tukulti-Ninurta declined after its founder's murder c. 1197 BC; only small later traces
+    "yenoam": -1100,        # named only in New Kingdom Egyptian texts
+    "megiddo": -350,        # the mound was abandoned in the Persian period, 4th century BC (Finkelstein)
+    "hazor": -150,          # last a small Hellenistic citadel, 2nd century BC (Yadin; Ben-Tor)
+    "lachish": -150,        # deserted after the Hellenistic period (Ussishkin)
+    "gath": -800,           # Tell es-Safi was destroyed c. 830 BC, probably by Hazael, and never recovered (Maeir)
+    "tirzah": -600,         # Tell el-Far'ah North was abandoned around 600 BC (de Vaux)
+    "mycenae": 160,         # destroyed by Argos in 468 BC; Pausanias (2.16) saw only ruins c. AD 160
+    "troy": 1350,           # Ilion shrank after the 6th century AD and was deserted in the late Byzantine period (Rose)
+    "gadara": 749,          # ruined by the earthquake of 749
+    "petra": 700,           # largely deserted by the 7th-8th century after the earthquakes of 363 and 551
+    "sheba": 600,           # Marib declined after the final breach of its great dam, c. AD 570
+    "caesarea": 1265,       # taken and razed by Baybars in 1265
+    "ashkelon": 1270,       # razed by Baybars in 1270 and left empty
+    "sardis": 1402,         # destroyed by Timur in 1402
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build

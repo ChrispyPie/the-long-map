@@ -24,7 +24,10 @@ LEVELS = {
            [47, 27, 55.5, 36.5],                     # Elam, Media, Fars: Susa, Ecbatana, Persepolis, Pasargadae
            [8, 37, 19, 46],                          # Italy: Rome (Pompey's triumph, Titus, the Jewish community)
            [36, 20, 44, 26],                         # the Hejaz: Medina, Mecca, Khaybar (the 7th century)
-           [6.5, 48.5, 9.5, 50.5]]),                 # the Rhineland: Mainz, Worms, Speyer (1096)
+           [6.5, 48.5, 9.5, 50.5],                   # the Rhineland: Mainz, Worms, Speyer (1096)
+           [1.5, 44.8, 4.5, 46.8],                   # Clermont (Urban II's call, 1095)
+           [-10, 36, -2, 40],                        # Iberia: Lisbon, Granada (1492, 1496-97)
+           [21.5, 39.8, 24.5, 41.5]]),               # Salonica (the Sephardi refuge after 1492)
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
            [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
@@ -34,7 +37,11 @@ LEVELS = {
            [10.8, 40.8, 15.2, 43.0],                 # Latium / central Italy: Rome
            [38.6, 23.8, 40.4, 26.0],                 # Medina, Khaybar
            [39.4, 21.0, 40.4, 21.9],                 # Mecca
-           [7.3, 48.9, 9.0, 50.3]]),                 # the Rhineland
+           [7.3, 48.9, 9.0, 50.3],                   # the Rhineland
+           [2.6, 45.4, 3.6, 46.1],                   # Clermont
+           [-9.6, 38.4, -8.7, 39.0],                 # Lisbon
+           [-4.2, 36.9, -3.2, 37.5],                 # Granada
+           [22.4, 40.3, 23.4, 40.9]]),               # Salonica
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
             [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
@@ -49,7 +56,9 @@ LEVELS = {
             [40.4, 34.5, 41.0, 35.0],                 # Dura-Europos (the synagogue)
             [43.1, 33.2, 43.5, 33.6],                 # Nehardea
             [7.8, 49.1, 8.7, 50.15],                  # Mainz, Worms, Speyer
-            [28.6, 40.8, 29.3, 41.3]]),               # Constantinople / Istanbul
+            [28.6, 40.8, 29.3, 41.3],                 # Constantinople / Istanbul
+            [36.9, 36.2, 37.6, 36.8],                 # Marj Dabiq (1516) and Aleppo
+            [22.7, 40.5, 23.15, 40.8]]),              # Salonica
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa
