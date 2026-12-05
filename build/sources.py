@@ -287,6 +287,7 @@ S = {
  "bond1998": ('scholarship', 'Bond, H. K. (1998). Pontius Pilate in History and Interpretation. Cambridge: Cambridge University Press. (Pilate in Philo, Josephus, the stone and the Gospels)', 'https://en.wikipedia.org/wiki/Pontius_Pilate', 'search'),
  "meier1991": ('scholarship', 'Meier, J. P. (1991). A Marginal Jew: Rethinking the Historical Jesus, vol. 1. New York: Doubleday. (The Josephus passages on Jesus and James, and the Christian additions)', 'https://en.wikipedia.org/wiki/Josephus_on_Jesus', 'search'),
  "syon2014": ('scholarship', 'Syon, D. (2014). Gamla III: The Shmarya Gutmann Excavations 1976–1989. Jerusalem: Israel Antiquities Authority. (Arrowheads, ballista stones and the breach of the wall at Gamla)', 'https://en.wikipedia.org/wiki/Gamla', 'search'),
+ "mishnahtaanit4": ("primary","Mishnah Ta'anit 4:6 (five things befell our fathers on the Ninth of Av: the First and Second Temples were destroyed), redacted c. AD 200. On Sefaria.","https://www.sefaria.org/Mishnah_Taanit.4.6","search"),
 }
 
 def export():
