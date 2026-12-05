@@ -145,8 +145,10 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .obj .hit, .zhit { fill:transparent; cursor:pointer; }
   .obj .lab { font:calc(11px * var(--tsm))/1 var(--sans); fill:#1c2418; paint-order:stroke; stroke:#efe6cc; stroke-width:2.5px; stroke-linejoin:round; pointer-events:none; }
   .t-river .lab, .t-lake .lab { fill:#1f4a72; font-style:italic; }
-  .t-sea .lab { fill:#2c4f6e; font-style:italic; letter-spacing:.15em; font-size:calc(12px * var(--tsm)); stroke:none; }
-  .t-region .lab { fill:#5a4c30; font-style:italic; letter-spacing:.08em; text-transform:uppercase; font-size:calc(9.5px * var(--tsm)); }
+  /* classical map type: seas and regions in an italic book face, places in a clear sans */
+  .t-sea .lab { fill:#2c4f6e; font-family:var(--serif); font-style:italic; letter-spacing:.18em; font-size:calc(13px * var(--tsm)); stroke:none; }
+  .t-region .lab { fill:#5a4c30; font-family:var(--serif); font-style:italic; letter-spacing:.1em; text-transform:uppercase; font-size:calc(10px * var(--tsm)); }
+  .t-river .lab, .t-lake .lab { font-family:var(--serif); font-size:calc(11.5px * var(--tsm)); }
   .t-people .lab { fill:#6b4c10; font-weight:700; letter-spacing:.06em; font-size:calc(10.5px * var(--tsm)); }
   .t-route .lab { fill:#6a3a1a; font-size:calc(10px * var(--tsm)); }
   .obj.hl .lab { fill:#7a3d00; font-weight:700; }
