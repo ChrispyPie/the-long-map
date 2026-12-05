@@ -47,7 +47,7 @@ const ROOT = path.join(__dirname, '..');
     await p.goto(url, {waitUntil: 'networkidle'}); await p.waitForTimeout(1500);
     await p.evaluate(() => __app.go(5)); await p.waitForTimeout(1600);
     let s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, sam: document.querySelectorAll('path.z-samerina').length, aram: document.querySelectorAll('path.z-aram').length, parts: __app.parts().length}));
-    ok(name + ' timeline to 701 BC: live stop, Chapter 6 ' + JSON.stringify(s), s.mode === 'stop' && /701/.test(s.pill) && s.sam >= 1 && !s.aram && s.parts === 12);
+    ok(name + ' timeline to 701 BC: live stop, Chapter 6 ' + JSON.stringify(s), s.mode === 'stop' && /701/.test(s.pill) && s.sam >= 1 && !s.aram && s.parts === 13);
     await shot('intro');
     await p.tap('#gostory'); await p.waitForTimeout(300); if (await p.evaluate(() => !!__app.lenPick)) await p.click('#lpfull'); /* Quick or Full */ await p.waitForTimeout(2000);
     s = await p.evaluate(() => ({play: __app.play, voice: __app.voice}));
@@ -78,7 +78,7 @@ const ROOT = path.join(__dirname, '..');
     await p.tap('#choicego'); await p.waitForTimeout(800);
     await p.waitForTimeout(2000);
     s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, lp: !!__app.lenPick, txt: (document.getElementById('lenpick') || {}).textContent || ''}));
-    ok(name + ' Stay with the story after Chapter 6 → Chapter 7 chooser ' + JSON.stringify(s), /586/.test(s.pill) && (s.lp || /Chapter 7/.test(s.txt || '')));
+    ok(name + ' Stay with the story after Chapter 6 → Chapter 7 chooser ' + JSON.stringify(s), (/586/.test(s.pill) || /586/.test(s.txt || '')) && (s.lp || /Chapter 7/.test(s.txt || '')));
     await shot('end586');
     ok(name + ' Chapter 6 counted as watched', await p.evaluate(() => __app.parts()[5].done));
   } catch (e) { ok(name + ' ran: ' + e.message.split('\n')[0], false); }

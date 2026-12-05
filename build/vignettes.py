@@ -408,6 +408,31 @@ VIGNETTES = {
             {"line": "Yet the war is not over", "src": "images/vignettes/c11-masada-plate.webp", "photo": True, "alt": "Sepia photograph of ancient walls with painted plaster panels and column stumps on a terrace of Masada", "caption": "The northern palace at Masada · photo Oren Rozen, CC BY-SA 3.0"},
         ],
     },
+    "jews-135": {
+        "intro": [
+            {'line': 'The Long Map. The Story of the Jews. Bar Kokhba.', 'src': 'images/vignettes/c13-title.webp', 'alt': 'Roman soldiers climbing a terraced hill with olive trees toward a burning walled hilltop fortress at dusk', 'caption': 'The fall of Bethar (impression)', 'fx': 'dust'},
+            {'line': 'Jerusalem is now a Roman colony', 'src': 'images/vignettes/c12-ruins.webp', 'alt': 'A ruined city with three tall towers still standing beside a massive stone platform, a Roman camp nearby', 'caption': 'Jerusalem in ruins after AD 70 (impression)'},
+            {'line': 'Our last chapter ended', 'src': 'images/vignettes/c12-arch-plate.webp', 'alt': 'Sepia photograph of a Roman stone relief: men in tunics carrying a large seven-branched lampstand on poles', 'caption': "The Temple lampstand carried in Titus's triumph, Arch of Titus, Rome · photo Laurel Lodged, public domain", 'photo': True},
+        ],
+        "play": [
+            {'line': 'A new Roman governor, Lucilius Bassus', 'src': 'images/vignettes/c13-legions.webp', 'alt': 'A long column of Roman legionaries with shields and eagle standards marching on a road through the hills, an officer on horseback', 'caption': 'Legions sent to Judaea (impression)', 'fx': 'dust'},
+            {'line': 'Then Flavius Silva marches', 'src': 'images/vignettes/c13-ramp.webp', 'alt': 'A flat-topped desert rock by the Dead Sea with a long siege ramp up its side and walled Roman camps below', 'caption': 'The siege of Masada (impression)'},
+            {'line': 'Josephus, who was not there', 'src': 'images/vignettes/c11-masada-plate.webp', 'alt': 'Sepia photograph of ancient walls with painted plaster panels and column stumps on a terrace of Masada', 'caption': 'The northern palace at Masada · photo Oren Rozen, CC BY-SA 3.0', 'photo': True},
+            {'line': 'In the nineteen sixties Yigael Yadin', 'src': 'images/vignettes/c13-ramp-plate.webp', 'alt': 'Sepia photograph looking down from Masada at the long earthen Roman siege ramp and the desert below', 'caption': 'The Roman siege ramp at Masada today · photo Carole Raddato, CC BY-SA 2.0', 'photo': True},
+            {'line': 'The tax that Jews had paid', 'src': 'images/vignettes/c12-capta-plate.webp', 'alt': "Sepia photograph of both sides of a Roman bronze coin: an emperor's head, and a palm tree with a mourning woman seated beneath it", 'caption': 'Judaea Capta sestertius of Vespasian · photo CNG, CC BY-SA 3.0', 'photo': True},
+            {'line': 'Later Jewish memory tells of a teacher', 'src': 'images/vignettes/c13-yavneh.webp', 'alt': 'Bearded teachers in simple robes sitting under a vine in a stone courtyard, scrolls on a low table', 'caption': 'Sages teaching (impression)'},
+            {'line': 'A generation later', 'src': 'images/vignettes/c13-diaspora.webp', 'alt': 'A Greek city with temples on a ridge above the sea, smoke rising from burning buildings', 'caption': 'Cyrene in the diaspora revolt (impression)', 'fx': 'dust'},
+            {'line': 'Trajan dies', 'src': 'images/vignettes/c13-hadrian-plate.webp', 'alt': 'Sepia photograph of a marble bust of a bearded Roman emperor with curly hair', 'caption': 'Hadrian, Naples National Archaeological Museum · photo Commonists, CC BY-SA 4.0', 'photo': True},
+            {'line': 'About the year one hundred and thirty, Hadrian', 'src': 'images/vignettes/c13-hadrian.webp', 'alt': 'A Roman ploughman with oxen marking out lines in front of a ruined city and an empty stone platform', 'caption': 'Marking out the colony of Aelia (impression)'},
+            {'line': 'In the year one hundred and thirty two', 'src': 'images/vignettes/c13-rebels.webp', 'alt': 'Jewish fighters in tunics with short swords gathered at a hidden cave entrance in rocky hills, a leader giving orders', 'caption': 'Rebels at a hiding place (impression)'},
+            {'line': 'His people strike coins', 'src': 'images/vignettes/c13-coin-plate.webp', 'alt': 'Sepia photograph of both sides of a silver coin: a temple front with columns, and a palm branch with a citron', 'caption': 'Silver tetradrachm of the Bar Kokhba revolt · photo CNG, CC BY-SA 3.0', 'photo': True},
+            {'line': 'His letters, found in caves', 'src': 'images/vignettes/c13-cave.webp', 'alt': 'Refugees in a dim desert cave lit by an oil lamp wrapping documents and placing them in a bag and a basket', 'caption': 'Hiding the papers in the Cave of Letters (impression)'},
+            {'line': 'Rome sends its best general', 'src': 'images/vignettes/c13-legions.webp', 'alt': 'A long column of Roman legionaries with shields and eagle standards marching on a road through the hills, an officer on horseback', 'caption': 'Legions sent to Judaea (impression)', 'fx': 'dust'},
+            {'line': 'The last fortress is Bethar', 'src': 'images/vignettes/c13-title.webp', 'alt': 'Roman soldiers climbing a terraced hill with olive trees toward a burning walled hilltop fortress at dusk', 'caption': 'The fall of Bethar (impression)', 'fx': 'dust'},
+            {'line': 'Jerusalem is rebuilt as a Roman city', 'src': 'images/vignettes/c13-hadrian.webp', 'alt': 'A Roman ploughman with oxen marking out lines in front of a ruined city and an empty stone platform', 'caption': 'Marking out the colony of Aelia (impression)'},
+            {'line': 'The land is not emptied', 'src': 'images/vignettes/c13-galilee.webp', 'alt': 'Hills of Galilee by a lake at golden evening light, a stone village and families walking on a path', 'caption': 'Galilee (impression)'},
+        ],
+    },
     "jews-37": {
         "intro": [
             {"line": "The Long Map. The Story of the Jews. Herod the King.", "src": "images/vignettes/c11-title.webp", "alt": "A huge stone platform under construction on a hill, with scaffolding, ramps, a wooden crane and a tall rectangular sanctuary rising in the middle", "caption": "Herod's Temple mount being built (impression)", "fx": "dust"},
@@ -494,5 +519,5 @@ def _auto_quick(prefix, M):
         hit = [v for where in ("intro", "play") for v in reels.get(where, []) if orig.startswith(v["line"])]
         if hit: out.append(dict(hit[0], line=M.speech(b)))
     reels["quick"] = out
-import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70
-_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70)
+import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70, narration_jews_135 as _n135
+_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70); _auto_quick("jews-135", _n135)
