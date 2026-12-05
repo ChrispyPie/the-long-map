@@ -315,10 +315,11 @@ f1099 += [{"type":"Feature","properties":{"zone":"judah","certainty":"people","k
 era1099 = {"year":1099,"label":"1099","zones":{"type":"FeatureCollection","features":f1099},"zoneObjects":dict(era638["zoneObjects"]),
          "labelAt":dict(era638["labelAt"]),"zoneLabels":dict(era638["zoneLabels"], judah="FATIMID AGAIN (1098)", babylon="CALIPHATE (IRAQ)"),"note":NOTE}
 # 1517 stop: the map as the Chapter 16 Play left it (Mamluk rule)
-f1517 = [dict(f) for f in era1099["zones"]["features"] if f["properties"]["zone"] != "judah"]
+f1517 = [dict(f) for f in era1099["zones"]["features"] if f["properties"]["zone"] not in ("judah", "babylon")]
+f1517 += [{"type":"Feature","properties":{"zone":"babylon","certainty":"unsure","part":"Iraq under the Safavid shahs of Persia from 1508; the Ottomans take Baghdad in 1534 (approximate)"},"geometry":{"type":"Polygon","coordinates":[N638.BABYLONIA]}}]
 f1517 += [{"type":"Feature","properties":{"zone":"judah","certainty":"people","kingdom":True,"part":"Under the Mamluk sultans of Cairo (end of Chapter 16)"},"geometry":{"type":"Polygon","coordinates":[N638.PROVINCE]}}]
 era1517 = {"year":1517,"label":"1517","zones":{"type":"FeatureCollection","features":f1517},"zoneObjects":dict(era1099["zoneObjects"]),
-         "labelAt":dict(era1099["labelAt"]),"zoneLabels":dict(era1099["zoneLabels"], judah="MAMLUK RULE"),"note":NOTE}
+         "labelAt":dict(era1099["labelAt"]),"zoneLabels":dict(era1099["zoneLabels"], judah="MAMLUK RULE", babylon="SAFAVID PERSIA (IRAQ)"),"note":NOTE}
 stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135; stop200 = story_jews.STOP200; stop638 = story_jews.STOP638; stop1099 = story_jews.STOP1099; stop1517 = story_jews.STOP1517
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
