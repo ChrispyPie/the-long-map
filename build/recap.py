@@ -119,6 +119,44 @@ CH16 = [B("Crusaders attack the Jews of the Rhineland and take Jerusalem in the 
           A, ["hebrewchronicles", "gestafrancorum", "ibnathir", "prawer1988"], vis=[fo([35.235, 31.777], 8)],
           display="Crusaders attack the Jews of the Rhineland and take Jerusalem in 1099. Saladin takes it back, and Jews return.")]
 
+CH17 = [B("Spain expels its Jews in fourteen ninety two, and many find refuge with the Ottomans, who take the land in fifteen seventeen. Safed becomes a town of law and mysticism.",
+          A, ["alhambradecree", "ray2013", "finkel2005", "david1999"], vis=[fo([30.0, 37.0], 1.4)],
+          display="Spain expels its Jews in 1492, and many find refuge with the Ottomans, who take the land in 1517. Safed becomes a town of law and mysticism.")]
+
+# From Chapter 18 on, the first thirteen chapters are told as five eras (new lines, new recording), so the recap
+# stays well under 200 s however long the book grows.
+ERAS = [B("In twelve oh seven BC, an Egyptian stone names a people called Israel, in Canaan. Tradition remembers judges, and the kings David and Solomon. By about nine thirty BC there are two kingdoms, Israel and Judah.",
+          D, ["stele", "bible", "mazar2010", "finksilb2006"], vis=[fo([35.3, 31.9], 4.5)],
+          claims=[["An Egyptian stone of 1207 BC names Israel.", A, ["stele", "kitchen4"]],
+                  ["The judges and the united kingdom of David and Solomon are tradition; its size is debated.", T, ["bible", "mazar2010", "finksilb2006"]],
+                  ["By about 930 BC there are two kingdoms.", A, ["biran1995", "mazar2010"]]],
+          display="In 1207 BC, an Egyptian stone names a people called Israel, in Canaan. Tradition remembers judges, and the kings David and Solomon. By about 930 BC there are two kingdoms, Israel and Judah."),
+        B("Assyria destroys the northern kingdom in seven twenty two BC. Judah survives, until Babylon burns Jerusalem and carries many into exile. The Bible says the Temple fell too.",
+          A, ["tadmor2011", "frame2021", "lipschits2005", "bible"], vis=[fo([40.0, 33.0], 1.8)],
+          claims=[["Assyria destroys Israel in 722 BC.", A, ["tadmor2011", "frame2021"]],
+                  ["Babylon burns Jerusalem and deports many.", A, ["lipschits2005", "shiloh1984"]],
+                  ["The Bible says the Temple was destroyed.", T, ["bible"]]],
+          display="Assyria destroys the northern kingdom in 722 BC. Judah survives, until Babylon burns Jerusalem and carries many into exile. The Bible says the Temple fell too."),
+        B("Persia lets exiles return to a small province, Yehud. Greek kings follow, and a revolt remembered at Hanukkah makes the Hasmoneans a ruling house.",
+          A, ["stern2001", "abc7", "maccabees", "josephusant"], vis=[fo([35.2, 31.8], 5.0)],
+          claims=[["Persia rules Yehud, a small province.", A, ["stern2001", "abc7"]],
+                  ["The revolt is remembered in Hanukkah.", T, ["maccabees"]],
+                  ["The Hasmoneans become a ruling house.", A, ["josephusant", "tcherikover1959"]]]),
+        B("Rome takes control in sixty three BC, and Herod, its client king, rebuilds the Temple on a vast platform.",
+          A, ["josephusant14", "josephusant15", "richardson1996"], vis=[fo([35.235, 31.777], 8)],
+          display="Rome takes control in 63 BC, and Herod, its client king, rebuilds the Temple on a vast platform."),
+        B("In the year seventy Rome destroys the Temple, and after Bar Kokhba's revolt Jerusalem is closed to Jews.",
+          A, ["josephuswar6", "dio66", "dio69"], vis=[fo([35.235, 31.777], 8)],
+          display="In AD 70 Rome destroys the Temple, and after Bar Kokhba's revolt Jerusalem is closed to Jews.")]
+def recap_eras(n_done):
+    """from Chapter 18: eras for Chapters 1-13, then one block per later chapter"""
+    blocks = [CH14, CH15, CH16, CH17][:n_done - 13]
+    beats = [OPEN()] + ERAS + [b for blk in blocks for b in blk]
+    import copy; beats = copy.deepcopy(beats)
+    beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
+    beats[-1]["pauseAfter"] = 1200
+    return beats
+
 # from Chapter 10 on the recap must stay under about 200 s, so a few early detail lines are left out (chapter, line)
 TRIM = {9: {(3, 0), (4, 0), (5, 2), (6, 2)}, 10: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2)},
         11: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1)},
@@ -136,7 +174,7 @@ def recap(n_done):
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:
