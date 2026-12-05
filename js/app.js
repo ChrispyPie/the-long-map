@@ -474,9 +474,16 @@ function drawObjects(){
     .attr('text-anchor', d => pointy(d.o.type) ? 'start' : 'middle').text(d => nameAt(d.o));
   redraw();
 }
-function setHighlight(ids){
-  const s = new Set(ids || []);
+function setHighlight(ids, ripple){
+  const s = new Set(ids || []), was = new Set();
+  gPts.selectAll('g.obj').each(d => { if (d.hl) was.add(d.o.id); });
   gPts.selectAll('g.obj').each(d => d.hl = s.has(d.o.id)).classed('hl', d => d.hl);
+  // a place the film names now sends out two soft rings once (CSS; not under reduced motion)
+  if (ripple && document.body.classList.contains('playing') && !REDUCED())
+    gPts.selectAll('g.obj').filter(function(d){ return d.hl && !was.has(d.o.id) && this.querySelector('.ring'); }).select('g.inner').each(function(){
+      const g = d3.select(this);
+      ['', ' r2'].forEach(c => { const r = g.insert('circle', ':first-child').attr('class', 'ripple' + c).attr('r', 8); setTimeout(() => r.remove(), 1800); });
+    });
   gLines.selectAll('g.lobj').classed('hl', o => s.has(o.id));
   const zs = new Set(OBJS.filter(o => s.has(o.id) && o.zone).map(o => o.zone));
   gZones.selectAll('path.zone, path.israel').classed('hl', f => zs.has(f.properties.zone));
@@ -1004,7 +1011,7 @@ function flyFocus(x, ms){ const v = focusView(x); flyTo(v.c, v.k, ms); }
 const CERTTXT = c => c === 'disputed' ? ' · Disputed' : '';
 const STEP = {
   year: (x, ms) => tweenYear(x.to, ms),
-  focus: (x, ms) => { setHighlight(x.hl || []); PLAY.lastFocus = x; if (ms) flyFocus(x, ms / SPEED); },
+  focus: (x, ms) => { setHighlight(x.hl || [], !!ms); PLAY.lastFocus = x; if (ms) flyFocus(x, ms / SPEED); },
   migration: (x, ms) => arrow(gFx, x.path, 'mig' + (x.cert === 'disputed' ? ' unsure' : ''), ms, x.label + CERTTXT(x.cert)),
   battle: (x, ms) => {
     // the armies' arrows first, then the battle marker

@@ -175,6 +175,9 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   body.playing .obj.hl.t-region .lab { font-size:calc(11px * var(--tsm)); transform:none; }
   @keyframes placering { 0%,100% { transform:scale(.8); stroke-opacity:.95; } 50% { transform:scale(1.25); stroke-opacity:.45; } }
   @media (prefers-reduced-motion: reduce){ body.playing .obj.hl .ring { animation:none; } }
+  .obj .ripple { fill:none; stroke:#b5651d; stroke-width:1.8; vector-effect:non-scaling-stroke; opacity:0; pointer-events:none; transform-box:fill-box; transform-origin:center; animation:ripple 1.3s ease-out both; }
+  .obj .ripple.r2 { animation-delay:.28s; }
+  @keyframes ripple { from { transform:scale(.7); opacity:.85; } to { transform:scale(3.4); opacity:0; } }
   .obj.sel .dot { fill:var(--accent-map); stroke:#1c2418; stroke-width:1.5; }
   .obj.sel .lab { fill:#000; font-weight:700; }
   .route { fill:none; stroke:#7a4a22; stroke-width:1.6; stroke-dasharray:4 3; vector-effect:non-scaling-stroke; }
