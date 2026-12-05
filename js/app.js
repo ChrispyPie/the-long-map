@@ -248,7 +248,20 @@ function scaleMarks(){
   // the soft edge is for a people without a border; the two kingdoms after the split (c. 930 BC) keep a sharp, dashed edge
   gZones.selectAll('.israel').each(function(){ const f = K < 3 || this.matches('.z-israel, .z-judah') ? null : 'url(#soft)'; if (this.getAttribute('filter') !== f){ if (f) this.setAttribute('filter', f); else this.removeAttribute('filter'); } });
   gKey.selectAll('g.key').attr('transform', d => at(d.pt));
-  gFxTop.selectAll('g.fxm').attr('transform', d => at(d.pt));
+  // route labels stay on screen: a long one near the edge slides in (and shrinks if wider than the map); a battle
+  // label near the right edge flips to the left of its marker. Text widths are measured once per label
+  const [VW] = VPS || (VPS = size());
+  gFxTop.selectAll('g.fxm').each(function(d){
+    const p = projection(d.pt); let x = TR.x + TR.k * p[0], sc = '';
+    const lab = this.classList.contains('fxlab') ? this.querySelector('text') : this.classList.contains('battle') ? this.querySelector('text.blab') : null;
+    if (lab && VW){
+      if (!d._w || d._t !== lab.textContent){ d._w = lab.getComputedTextLength() || 0; d._t = lab.textContent; }
+      if (this.classList.contains('fxlab')){ const hw = d._w / 2 + 6;
+        if (2 * hw > VW){ sc = ` scale(${(VW / (2 * hw)).toFixed(3)})`; x = VW / 2; } else x = Math.min(VW - hw, Math.max(hw, x)); }
+      else { const flip = x + 11 + d._w + 6 > VW && x - 11 - d._w > 6; if (lab._flip !== flip){ lab._flip = flip; lab.setAttribute('x', flip ? -11 : 11); lab.style.textAnchor = flip ? 'end' : ''; } }
+    }
+    this.setAttribute('transform', `translate(${x},${TR.y + TR.k * p[1]})${sc}`);
+  });
   root.selectAll('g.fxm').attr('transform', d => { const p = projection(d.pt); return `translate(${p[0]},${p[1]}) ${inv}`; });
   root.selectAll('g.tip').attr('transform', d => { const a = projection(d.a), b = projection(d.b); const ang = Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI; return `translate(${b[0]},${b[1]}) rotate(${ang}) ${inv}`; });
   cullLabels();
