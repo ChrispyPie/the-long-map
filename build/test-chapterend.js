@@ -59,7 +59,7 @@ const ROOT = path.join(__dirname, '..');
         s = await st();
         const z2 = await p.evaluate(() => [...document.querySelectorAll('.zlabel')].map(t => t.textContent).sort().join('|'));
         ok(`Ch${n} Explore keeps the end-of-chapter map ${JSON.stringify({xend: s.xend, film: s.reel})}`, !s.reel && s.xend === k && z2 === zonesEnd && s.mode === 'stop');
-        ok(`Ch${n} Explore step: checklist and Continue`, await p.evaluate(n => /end of Chapter/.test(document.getElementById('evbody').textContent) && document.querySelectorAll('#evbody .checklist li').length > 3 && !!document.getElementById('xpnext') && (n < 9 ? /Continue to Chapter/ : /coming soon/).test(document.getElementById('xpnext').textContent), n));
+        ok(`Ch${n} Explore step: checklist and Continue`, await p.evaluate(n => /end of Chapter/.test(document.getElementById('evbody').textContent) && document.querySelectorAll('#evbody .checklist li').length > 3 && !!document.getElementById('xpnext') && (n < 11 ? /Continue to Chapter/ : /coming soon/).test(document.getElementById('xpnext').textContent), n));
         if (k === 0 && shots) await p.screenshot({path: `${D}/chapter-end-explore-phone.png`});
         await p.tap('#xpnext'); await p.waitForTimeout(700);
       } else {
