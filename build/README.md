@@ -5,6 +5,7 @@
   - Lakes: ne_10m_lakes, only natural lakes (Dead Sea, Sea of Galilee, Van, Urmia, Tuz, Sevan, Hammar, Beyşehir, Eğirdir, Tana, Aral). Modern dam lakes left out.
   - Rivers: ne_10m_rivers_lake_centerlines (Nile, Euphrates, Tigris, Jordan, Karkheh, Halys and others). Canals left out.
   - Middle Euphrates, Deir ez-Zor (40.05 E) to Abu Kamal: Natural Earth was up to ~1 km off the valley at high zoom, so that stretch of arc 282 is the OSM main channel (way 693965070, © OpenStreetMap contributors, ODbL), simplified (RDP 0.0012°) and quantized into the same topology; the geometry's src is 'ne+osm'. Script: build/world/euphrates_osm.py (runs once on the original Natural Earth arc).
+  - Rhine (Alpine Rhine to the Waal) and Main: added from ne_10m by build/world/rhine_base.py, because the Rhineland (Ch16: Speyer, Worms, Mainz) lies inside the base box where the outer layer never loads; build/world/build.sh was re-run so the outer 50m Rhine is erased.
   - Orontes is NOT in Natural Earth 10m. It is drawn by hand through modern towns (Hermel, Homs, Hama, Jisr al-Shughur, Antakya), marked `src:"approx"` and shown dashed.
   - Tool: mapshaper (`-clip`, `-simplify`, `-o format=topojson quantization=30000`).
 - `data/eras/1207bc.json` (was `data/stops/1207bc.json`): zone outlines from `build/zones-1207.py`, clipped to land with mapshaper. Outlines are approximate and based on the sources listed in the file. `make_data.py` adds `zoneObjects` (zone → fact box) and label positions.
