@@ -558,3 +558,15 @@ UNTIL = {
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
+
+# ---------- the name a place went by from a stop year on (map label and fact box title; js/app.js objAt) ----------
+NAMES = {
+    "akko": [(1099, "Acre (Akko)")],                                   # Crusader Acre (Saint-Jean d'Acre); Ptolemais is the Hellenistic-Roman name
+    "bethshean": [(-167, "Scythopolis (Beth-Shean)"), (638, "Beisan (Beth-Shean)")],   # Greek Scythopolis from the 3rd c. BC; Arabic Baysan
+    "joppa": [(638, "Jaffa (Joppa)")],                                 # Arabic Yafa
+    "paneas": [(638, "Banias (Paneas)")],                              # Arabic Baniyas
+    "rabbah": [(-167, "Philadelphia (Rabbah)"), (638, "Amman (Rabbah)")],   # renamed Philadelphia under Ptolemy II; Arabic Amman
+    "constantinople": [(1453, "Constantinople (Istanbul)")],           # Ottoman capital from 1453; Kostantiniyye officially, Istanbul in common use
+}
+for _id, _ns in NAMES.items():
+    next(x for x in O if x["id"] == _id)["names"] = [list(n) for n in _ns]   # an unknown id stops the build

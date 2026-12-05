@@ -468,7 +468,7 @@ function drawObjects(){
   inner.filter(d => d.o.type === 'city' && d.o.rank === 1).append('circle').attr('class','dotc').attr('r', 1.5);
   inner.filter(d => d.o.type === 'site').append('rect').attr('class','dot').attr('x',-2.2).attr('y',-2.2).attr('width',4.4).attr('height',4.4).attr('transform','rotate(45)');
   inner.append('text').attr('class','lab').attr('x', d => pointy(d.o.type) ? 4.5 : 0).attr('y', d => pointy(d.o.type) ? 3.6 : 3.5)
-    .attr('text-anchor', d => pointy(d.o.type) ? 'start' : 'middle').text(d => d.o.name);
+    .attr('text-anchor', d => pointy(d.o.type) ? 'start' : 'middle').text(d => nameAt(d.o));
   redraw();
 }
 function setHighlight(ids){
@@ -531,10 +531,13 @@ function redrawZones(){
 // ---------- small fact box ----------
 const srcList = keys => '<ol>' + keys.map(k => { const s = SRC[k]; if (!s) return ''; const t = esc(s.t); return '<li>' + (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${t}</a>` : t) + (s.kind === 'tradition' ? ' ' + badge('tradition') : '') + '</li>'; }).join('') + '</ol>';
 // a fact box can carry a newer text for later stops (build/objects.py later): the latest one whose year has come
+// the name a place went by at this stop (build/objects.py NAMES: [[from year, name], ...]); the first name otherwise
+const nameAt = o => { let n = o.name; (o.names || []).forEach(([y, v]) => { if (STOP && STOP.year >= y) n = v; }); return n; };
 function objAt(o){
-  const l = (o.later || []).filter(x => STOP && STOP.year >= x.frm).sort((a, b) => b.frm - a.frm)[0];
-  return l ? Object.assign({}, o, {desc: l.desc, people: l.people || o.people, src: [...new Set([...(l.src || []), ...(o.src || [])])],
-    facts: [...(l.facts || []), ...(o.facts || [])]}) : o;
+  const l = (o.later || []).filter(x => STOP && STOP.year >= x.frm).sort((a, b) => b.frm - a.frm)[0], name = nameAt(o);
+  const alt = name !== o.name ? [o.name, o.alt].filter(Boolean).join(', ') : o.alt;
+  return l ? Object.assign({}, o, {name, alt, desc: l.desc, people: l.people || o.people, src: [...new Set([...(l.src || []), ...(o.src || [])])],
+    facts: [...(l.facts || []), ...(o.facts || [])]}) : name !== o.name ? Object.assign({}, o, {name, alt}) : o;
 }
 function fillSrcDetails(root, keys, extra){
   const d = root && root.querySelector('details.src'); if (!d) return;
@@ -614,7 +617,7 @@ $('xp').onclick = e => { e.stopPropagation(); showStep(steps().length - 1); };
 function renderChecklist(){
   const box = $('evbody').querySelector('.checklist'); if (!box) return;
   box.innerHTML = [...KEYSET].map(id => { const o = OBJ[id], d = EXPLORED.has(id);
-    return `<li><button type="button" class="ck${d ? ' done' : ''}" data-o="${id}"><span class="box" aria-hidden="true">${d ? '✓' : ''}</span>${icon(o.type)}<span class="nm">${esc(o.name)}</span><span class="sr">${d ? 'explored' : 'not yet explored'}</span></button></li>`; }).join('');
+    return `<li><button type="button" class="ck${d ? ' done' : ''}" data-o="${id}"><span class="box" aria-hidden="true">${d ? '✓' : ''}</span>${icon(o.type)}<span class="nm">${esc(nameAt(o))}</span><span class="sr">${d ? 'explored' : 'not yet explored'}</span></button></li>`; }).join('');
   box.querySelectorAll('.ck').forEach(b => b.onclick = ev => { ev.stopPropagation(); openObj(b.dataset.o, true); });
   const n = $('evbody').querySelector('.xpcount'); if (n) n.textContent = `${EXPLORED.size}/${KEYSET.size} explored`;
 }
