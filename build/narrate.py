@@ -11,7 +11,7 @@ make_data.py uses ms as the line's real length and refuses lines whose text no l
 import hashlib, json, os, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 import recap as R
-import narration_jews_1207 as N, narration_jews_1150 as N1150, narration_jews_1000 as N1000, narration_jews_930 as N930, narration_jews_722 as N722, narration_jews_701 as N701, narration_jews_586 as N586, narration_jews_538 as N538, narration_jews_167 as N167, narration_jews_63 as N63, narration_jews_37 as N37, narration_jews_70 as N70, narration_jews_135 as N135
+import narration_jews_1207 as N, narration_jews_1150 as N1150, narration_jews_1000 as N1000, narration_jews_930 as N930, narration_jews_722 as N722, narration_jews_701 as N701, narration_jews_586 as N586, narration_jews_538 as N538, narration_jews_167 as N167, narration_jews_63 as N63, narration_jews_37 as N37, narration_jews_70 as N70, narration_jews_135 as N135, narration_jews_200 as N200
 VOICE = "VC6vCXhVaI8BZefRtXZV"; MODEL = "eleven_multilingual_v2"; FMT = "mp3_22050_32"
 SETTINGS = {"stability": 0.32, "similarity_boost": 0.75, "style": 0.47, "use_speaker_boost": True, "speed": 1.0}
 OUT = "assets/narration"; IDX = f"{OUT}/index.json"
@@ -29,7 +29,8 @@ REELS = {"jews-1207-in": (N, N.INTRO_BEATS), "jews-1207-play": (N, N.PLAY), "jew
          "jews-37-in": (N37, N37.INTRO_BEATS), "jews-37-play": (N37, N37.PLAY), "jews-37-quick": (N37, N37.QUICK),
          "jews-70-in": (N70, N70.INTRO_BEATS), "jews-70-play": (N70, N70.PLAY), "jews-70-quick": (N70, N70.QUICK),
          "jews-135-in": (N135, N135.INTRO_BEATS), "jews-135-play": (N135, N135.PLAY), "jews-135-quick": (N135, N135.QUICK),
-         **{f"jews-{y}-recap": (R, R.RECAPS[y]) for y in (1150, 1000, 930, 722, 701, 586, 538, 167, 63, 37, 70, 135)}}
+         "jews-200-in": (N200, N200.INTRO_BEATS), "jews-200-play": (N200, N200.PLAY), "jews-200-quick": (N200, N200.QUICK),
+         **{f"jews-{y}-recap": (R, R.RECAPS[y]) for y in (1150, 1000, 930, 722, 701, 586, 538, 167, 63, 37, 70, 135, 200)}}
 def sha(t): return hashlib.sha1(t.encode()).hexdigest()[:12]
 def ms(fp):
     r = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",fp], capture_output=True, text=True, check=True)
