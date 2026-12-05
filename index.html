@@ -622,6 +622,11 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .pop.paper[hidden] { display:none; }
   .pop.paper::before { inset:0 2px 0 2px; border-radius:6px 6px 0 0; }
   #popbody { overflow:auto; padding:2px 18px 22px; min-height:0; flex:1; }
+  /* the fact box slides up like a card dealt onto the map (phone), or eases in beside it (desktop) */
+  .pop:not([hidden]) { animation:popup .32s cubic-bezier(.2,.8,.25,1); }
+  @keyframes popup { from { transform:translateY(28px); opacity:0; } to { transform:none; opacity:1; } }
+  @media (min-width:900px){ .pop:not([hidden]) { animation-name:popside; } @keyframes popside { from { transform:translateX(-14px); opacity:0; } to { transform:none; opacity:1; } } }
+  @media (prefers-reduced-motion: reduce){ .pop:not([hidden]) { animation:none; } }
   .pop .grab { margin:10px auto 4px; flex:none; background:#b99c69; }
   .pop .x { z-index:1; }
   @media (min-width:900px){ .pop.paper::before { inset:2px; border-radius:4px; } #popbody { padding-top:14px; } }
