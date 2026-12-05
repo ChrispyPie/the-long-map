@@ -468,3 +468,29 @@ later('jerusalem', 1099, "Taken by the First Crusade on 15 July 1099, with a mas
              ("Geniza letters tell of Jewish captives ransomed by the Jews of Ascalon and Egypt.",A,["goitein1952"])])
 later('akko', 1099, "The main port of the Crusader states, capital of the Kingdom of Jerusalem after 1191, with a Jewish community and scholars from France after 1211. Maimonides landed here in 1165. The Mamluks took it in 1291.",["prawer1988","kraemer2008","holt1986"],people="Franks, Italians, Jews and Muslims")
 later('fustat', 1099, "Maimonides settled here around 1168, as doctor at the court of Saladin's family and head of the Jews of Egypt; his autographs survive in the Geniza.",["kraemer2008","goitein1967"],people="Arabs, Copts, Jews")
+# ---------- how long a place lasted ----------
+# until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
+# later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
+# chapter names it (a focus or key object of that stop), it is drawn dimmed, as a ruin. Only clear, well-known ends
+# are listed (sources already on each fact box); places that lived on in a smaller form are left on every map.
+UNTIL = {
+    "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
+    "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
+    "ugarit": -1185,        # destroyed c. 1185 BC and never rebuilt (Yon)
+    "emar": -1185,          # destroyed c. 1185 BC
+    "izbetsartah": -1000,   # the Iron I village was abandoned around 1000 BC
+    "qeiyafa": -970,        # a short-lived town of the early 10th century BC
+    "choghazanbil": -640,    # sacked by Ashurbanipal c. 640 BC
+    "dursharrukin": -705,   # Sargon's new capital, left unfinished and abandoned after his death in 705 BC
+    "kalhu": -612,          # sacked with the fall of Assyria, 614-612 BC
+    "ekron": -604,          # destroyed by Nebuchadnezzar in 604 BC, not rebuilt as a city
+    "ajrud": -750,          # Kuntillet Ajrud: a way station of c. 800 BC
+    "persepolis": -330,     # burned by Alexander in 330 BC
+    "jotapata": 67,         # taken and razed by Vespasian in AD 67
+    "gamla": 67,            # taken by the Romans in AD 67 and never resettled
+    "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
+    "herodium": 135,        # last held by the Bar Kokhba rebels
+    "bethar": 135,          # fell in AD 135
+}
+for _id, _y in UNTIL.items():
+    next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
