@@ -15,6 +15,7 @@ import narration_jews_200 as NAR200
 import narration_jews_638 as NAR638
 import narration_jews_1099 as NAR1099
 import narration_jews_1517 as NAR1517
+import narration_jews_1665 as NAR1665
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -60,10 +61,12 @@ STORY = {
    "years":"1095–1291","summary":"Crusading bands destroy Jewish communities in the Rhineland, and in 1099 the Franks take Jerusalem, killing Muslims and Jews. Jews are barred from the city of the Latin kingdom. Maimonides sails to Acre, Saladin retakes Jerusalem in 1187 and Jews return, Nahmanides finds a ruined city in 1267, and in 1291 Acre falls to the Mamluks."},
   {"year":1517,"label":"1517","title":"The Ottomans arrive","era":"data/eras/1517ad.json","file":"data/stories/jews/1517ad.json",
    "years":"1291–c. 1600","summary":"Under the Mamluks Jerusalem is a small town. Spain expels its Jews in 1492, and many find refuge in the Ottoman Empire, which takes the land in 1516–1517. Suleiman builds Jerusalem's walls, Jews pray at the Western Wall, and in Safed Joseph Karo and Isaac Luria shape Jewish law and mysticism."},
-  {"year":1665,"label":"1665","title":"A false messiah",
-   "summary":"Coming soon. Sabbatai Zevi, and the hope that swept the Jewish world.",
-   "soon":{"title":"A false messiah","text":"Next chapter coming soon. In 1665 a young rabbi from Smyrna, Sabbatai Zevi, is proclaimed the Messiah, and Jews from Amsterdam to Yemen prepare to go to the Land of Israel. What happens next is where the next chapter begins.",
-     "hl":["jerusalem"],"focus":{"c":[30.0,37.0],"k":2}}},
+  {"year":1665,"label":"1665","title":"A false messiah","era":"data/eras/1665ad.json","file":"data/stories/jews/1665ad.json",
+   "years":"1648–1840","summary":"After the massacres of 1648, Sabbatai Zevi is hailed as Messiah across the Jewish world, then converts to Islam in 1666. Small groups keep going up to the land: Judah the Pious and the Hurva, Tiberias rebuilt under Zahir al-Umar, the Hasidim and the Perushim. Napoleon fails at Acre, Egypt rules for a decade, and the Damascus libel of 1840 brings Jews in Europe to speak up."},
+  {"year":1882,"label":"1882","title":"The first aliyah",
+   "summary":"Coming soon. Young Jews from Russia come to farm the land.",
+   "soon":{"title":"The first aliyah","text":"Next chapter coming soon. In 1882, after pogroms in Russia, young Jews come to the land to farm it, and found villages like Rishon LeZion. What happens next is where the next chapter begins.",
+     "hl":["jerusalem","joppa"],"focus":{"c":[34.9,31.9],"k":6}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -1211,3 +1214,63 @@ STOP1517 = {
 }
 STOP1517["quick"] = {"title":"Chapter 17 in brief", "ambient":"desert", "beats":NAR1517.clean(NAR1517.QUICK)}
 STOP1517["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1517]}
+STOP1665 = {
+ "story":"jews","year":1665,"label":"1665","title":"A false messiah",
+ "keyObjects":["smyrna","gaza","gallipoli","salonica","jerusalem","tiberias","safed","akko","damascus"],
+ "transitionIn":{"text":"1665. In Gaza, Nathan proclaims Sabbatai Zevi the Messiah. The chapter runs from the massacres of 1648 to the Damascus affair of 1840.",
+   "title":"1665: A false messiah","ambient":"desert","beats":NAR1665.clean(NAR1665.INTRO_BEATS)},
+ "transitionOut":{"to":1882,"text":"Next: the first aliyah."},
+ "events":[
+  {"id":'1648',"kicker":'1648',"title":'The Khmelnytsky years',"date":'1648–1649',"cert":A,
+   "text":"Cossacks led by Bohdan Khmelnytsky rose against Polish rule in Ukraine and destroyed many Jewish communities. Hebrew chronicles like Nathan Hannover's Yeven Metzulah remember the 'decrees of 1648'.",
+   "why":'The Hebrew chronicles give far higher death tolls than modern estimates; the number is disputed.',
+   "claims":[["The Khmelnytsky rising destroyed many Jewish communities.",A,["stampfer2003","hannover"]],["The death toll is disputed.",D,["stampfer2003"]]],
+   "src":['stampfer2003', 'hannover'],"objects":['constantinople'],"focus":{"c":[30.0, 40.0],"k":2},"hl":['constantinople']},
+  {"id":'sabbatai',"kicker":'1665',"title":'Sabbatai Zevi and Nathan of Gaza',"date":'1665–1666',"cert":A,
+   "text":'In Gaza, Nathan proclaimed Sabbatai Zevi of Smyrna the Messiah. The news swept from Amsterdam and Hamburg to Salonica and Yemen; some sold their homes to go to the land. Jacob Sasportas of Hamburg fought the movement in his letters.',
+   "why":'Glikl of Hameln remembers the excitement in Hamburg in her memoirs.',
+   "claims":[["Nathan proclaimed Sabbatai Messiah in 1665.",A,["scholem1973"]],["The movement spread across the Jewish world.",A,["scholem1973","glikl","sasportas"]]],
+   "src":['scholem1973', 'glikl', 'sasportas'],"objects":['gaza', 'smyrna', 'jerusalem'],"focus":{"c":[31.0, 35.0],"k":2.4},"hl":['gaza', 'smyrna']},
+  {"id":'conversion',"kicker":'1666',"title":'The conversion',"date":'September 1666',"cert":A,
+   "text":"Arrested on arrival and held at Gallipoli, Sabbatai was brought before the sultan's court at Edirne and became a Muslim, Aziz Mehmed Effendi. Most followers turned away; some kept believing in secret. He died in exile in 1676.",
+   "why":'How exactly the choice was put to him is told differently in the sources.',
+   "claims":[["Sabbatai converted to Islam in 1666.",A,["scholem1973"]],["The exact choice put to him is told differently.",D,["scholem1973"]]],
+   "src":['scholem1973', 'mansel1995'],"objects":['gallipoli', 'constantinople'],"focus":{"c":[27.5, 40.5],"k":6},"hl":['gallipoli']},
+  {"id":'donme',"kicker":'After 1666',"title":'The Dönme of Salonica',"date":'17th–20th century',"cert":A,
+   "text":"A group of Sabbatai's believers in Salonica also became Muslims but kept their own rites and marriages among themselves for centuries. The Turks called them the Dönme, the converts.",
+   "why":'They lived as a separate group until the twentieth century.',
+   "claims":[["The Dönme kept Sabbatean rites in Salonica.",A,["baer2010"]]],
+   "src":['baer2010'],"objects":['salonica'],"focus":{"c":[22.94, 40.64],"k":8},"hl":['salonica']},
+  {"id":'hurva',"kicker":'1700–1720',"title":'Judah the Pious and the Hurva',"date":'1700–1720',"cert":A,
+   "text":"The preacher Judah he-Hasid led a large group from Poland to Jerusalem in 1700 and died days after arriving. His followers' synagogue was burned in 1720 by their creditors, and Ashkenazi Jews were kept out of the city for about a century. The site was called the Hurva, the ruin.",
+   "why":'The size of his group is disputed.',
+   "claims":[["Judah he-Hasid came in 1700; the synagogue was burned in 1720.",A,["barnai1992"]],["The size of the group is disputed.",D,["barnai1992"]]],
+   "src":['barnai1992'],"objects":['jerusalem'],"focus":{"c":[35.235, 31.778],"k":12},"hl":['jerusalem']},
+  {"id":'tiberias1740',"kicker":'1740',"title":'Zahir al-Umar and Tiberias',"date":'1740',"cert":A,
+   "text":'Zahir al-Umar, ruler of Galilee from Acre, invited Rabbi Haim Abulafia of Smyrna to rebuild the Jewish community of Tiberias, with land and a few years free of taxes. The community has lived there ever since.',
+   "why":'Zahir hoped Jewish traders would bring prosperity to his town.',
+   "claims":[["Zahir al-Umar invited Haim Abulafia to Tiberias in 1740.",A,["philipp2001","barnai1992"]]],
+   "src":['philipp2001', 'barnai1992'],"objects":['tiberias', 'akko'],"focus":{"c":[35.4, 32.85],"k":9},"hl":['tiberias', 'akko']},
+  {"id":'hasidim',"kicker":'1777–1808',"title":'Hasidim and Perushim',"date":'1777–1808',"cert":A,
+   "text":'About three hundred Hasidim came with Menahem Mendel of Vitebsk in 1777 and settled in Safed and Tiberias. From 1808 disciples of the Vilna Gaon, the Perushim, settled in Safed and then Jerusalem. They lived largely on the halukka, money sent from abroad.',
+   "why":'Both groups laid the base of the Ashkenazi community in the land.',
+   "claims":[["The Hasidic aliyah of 1777.",A,["yivomendel","barnai1992"]],["The Perushim from 1808.",A,["morgenstern2006"]]],
+   "src":['yivomendel', 'barnai1992', 'morgenstern2006'],"objects":['safed', 'tiberias', 'jerusalem'],"focus":{"c":[35.3, 32.4],"k":6},"hl":['safed', 'tiberias']},
+  {"id":'damascus1840',"kicker":'1840',"title":'The Damascus affair',"date":'1840',"cert":A,
+   "text":'Jews of Damascus were falsely accused of murdering a Christian monk for his blood, and their leaders were arrested and tortured. Moses Montefiore and Adolphe Crémieux went to the East and won their release. The same year Ottoman rule returned to the land after a decade of Egyptian rule.',
+   "why":'It was the first time Jews of Europe acted together, in public, for Jews in the East.',
+   "claims":[["The Damascus blood libel of 1840.",A,["frankel1997"]],["Montefiore and Crémieux won the prisoners\' release.",A,["frankel1997","green2010"]]],
+   "src":['frankel1997', 'green2010', 'fahmy1997'],"objects":['damascus'],"focus":{"c":[36.3, 33.5],"k":7},"hl":['damascus']},
+ ],
+ "explore":{
+  "key":["smyrna","gaza","gallipoli","salonica","jerusalem","tiberias","safed","akko","damascus"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1882, "title":"From Sabbatai Zevi to Damascus",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR1665.clean(NAR1665.PLAY)}
+}
+STOP1665["quick"] = {"title":"Chapter 18 in brief", "ambient":"desert", "beats":NAR1665.clean(NAR1665.QUICK)}
+STOP1665["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1665]}
