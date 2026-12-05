@@ -22,14 +22,17 @@ LEVELS = {
     3: (7, [[-20, -2, 95, 66]]),                      # the whole world map again, sharper (Europe, Africa, Central Asia)
     4: (8, [[24, 24, 52, 42.5],                       # Egypt (to Thebes/Aswan), Levant, Mesopotamia, Anatolia
            [47, 27, 55.5, 36.5],                     # Elam, Media, Fars: Susa, Ecbatana, Persepolis, Pasargadae
-           [8, 37, 19, 46]]),                        # Italy: Rome (Pompey's triumph, Titus, the Jewish community)
+           [8, 37, 19, 46],                          # Italy: Rome (Pompey's triumph, Titus, the Jewish community)
+           [36, 20, 44, 26]]),                       # the Hejaz: Medina, Mecca, Khaybar (the 7th century)
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
            [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
            [42.0, 29.8, 49.2, 37.0],                 # Mesopotamia: Nineveh, Assur, Babylon, Nippur, Ur, Susa
            [51.2, 28.8, 54.2, 31.0],                 # Fars: Persepolis, Pasargadae
            [47.6, 34.0, 49.2, 35.4],                 # Ecbatana (Hamadan)
-           [10.8, 40.8, 15.2, 43.0]]),               # Latium / central Italy: Rome
+           [10.8, 40.8, 15.2, 43.0],                 # Latium / central Italy: Rome
+           [38.6, 23.8, 40.4, 26.0],                 # Medina, Khaybar
+           [39.4, 21.0, 40.4, 21.9]]),               # Mecca
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
             [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
@@ -61,7 +64,10 @@ LEVELS = {
             [52.65, 29.75, 53.40, 30.40],             # Persepolis and Pasargadae
             [29.70, 31.00, 30.15, 31.35],             # Alexandria
             [35.95, 36.05, 36.35, 36.35],             # Antioch
-            [12.15, 41.65, 12.75, 42.05]]),           # Rome and Ostia
+            [12.15, 41.65, 12.75, 42.05],             # Rome and Ostia
+            [32.35, 30.85, 32.75, 31.20],             # Pelusium (the Delta's eastern gate)
+            [39.35, 24.25, 39.85, 24.70],             # Medina
+            [43.55, 33.15, 44.00, 33.50]]),           # Pumbedita (Fallujah), the Babylonian academies
     8: (12, [[34.6, 31.0, 35.75, 32.7],                # the hill country, Jerusalem to Samaria, Lachish, the Dead Sea
             [30.95, 29.72, 31.45, 30.15],             # Giza and Memphis
             [31.50, 30.55, 32.15, 31.20],             # eastern Delta, Goshen, Pi-Ramesses, Tanis
@@ -85,8 +91,31 @@ LEVELS = {
             [48.15, 32.08, 48.38, 32.30],             # Susa
             [52.78, 29.83, 53.00, 30.02],             # Persepolis
             [53.05, 30.10, 53.30, 30.30],             # Pasargadae
-            [12.38, 41.82, 12.58, 41.97]]),           # Rome
+            [12.38, 41.82, 12.58, 41.97],             # Rome
+            [35.36, 30.24, 35.56, 30.42],             # Petra
+            [32.45, 30.98, 32.65, 31.12],             # Pelusium
+            [35.75, 32.60, 36.10, 32.95]]),           # the Yarmuk gorge and Jabiya side (AD 636)
 }
+
+# A second map "world" with its own projection and grid (data/world.json "worlds"): TLM_WORLD=americas switches every
+# script (fetch, rings, render) to it; tiles go to images/terrain-<world>/, the manifest to data/terrain-<world>.json.
+WORLDS = {
+    'americas': dict(PAR=(8.0, 42.0), ROT=80.0, X0=-2.0, Y0=-2.0, LEVELS={
+        0: (4, [[-150, -56, -10, 76]]),               # past the pan bounds: no bare edge when zoomed out
+        1: (5, [[-150, -56, -10, 76]]),
+        2: (6, [[-150, -56, -10, 76]]),
+        3: (7, [[-128, -42, -32, 60]]),
+        4: (8, [[-76.5, 39.0, -69.5, 42.8],              # New Amsterdam / New York, Newport
+                [-36.5, -9.8, -33.8, -6.8],               # Recife (Dutch Brazil, Kahal Zur Israel)
+                [-70.4, 11.3, -67.9, 12.9],               # Curacao
+                [-78.6, 17.6, -75.9, 18.7]]),             # Jamaica
+    }),
+}
+import os as _os
+WORLD = _os.environ.get('TLM_WORLD', '')
+if WORLD:
+    _w = WORLDS[WORLD]; PAR, ROT, X0, Y0, LEVELS = _w['PAR'], _w['ROT'], _w['X0'], _w['Y0'], _w['LEVELS']
+SUFFIX = '-' + WORLD if WORLD else ''          # images/terrain<SUFFIX>/, data/terrain<SUFFIX>.json
 
 _y0, _y1 = math.radians(PAR[0]), math.radians(PAR[1])
 _f = lambda y: np.tan((math.pi / 2 + y) / 2)

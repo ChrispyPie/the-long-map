@@ -30,6 +30,11 @@ const icon = t => `<svg class="ic ic-${t}" viewBox="0 0 16 16" aria-hidden="true
 
 const svg = d3.select('#map');
 const root = svg.append('g');
+// the land layer (relief tiles, coast, rivers, lakes, the outer world) is drawn once in a frozen copy of the
+// projection (PL, the first fit) and follows later fits with a transform: a resize (entering the film's full screen,
+// turning the phone) is then a scale + shift for the big coast/river paths instead of re-projecting them all
+// (fitExtent of the same view only changes the projection's scale and translate, so the two agree exactly).
+let PL = null, pathL = null;
 const gLand = root.append('g'), gZones = root.append('g'), gFx = root.append('g').attr('class','fx'), gLines = root.append('g');
 // place markers, checklist keys and battle marks live in screen space above the zoomed map: they keep their size, so
 // a zoom frame only moves them (scaleMarks). Inside the zoomed group the browser re-laid out every label's text on
@@ -84,7 +89,7 @@ async function loadRegion(id){
     if (o.lakes) g.selectAll('path.lake').data(smoothGeo(rewindAll(d3.feature(t, o.lakes))).features).join('path').attr('class', 'lake');
     if (o.rivers) g.selectAll('path.river').data(smoothGeo(d3.feature(t, o.rivers)).features).join('path').attr('class', riverClass);
     g.append('path').datum(coastOf(land, [r.bbox, near().bbox])).attr('class', 'coast');
-    g.selectAll('path').attr('d', path);
+    g.selectAll('path').attr('d', pathL || path);
     REGION[id] = 'ok'; document.body.dataset.regions = Object.keys(REGION).filter(k => REGION[k] === 'ok').join(' ');
   } catch (e){ REGION[id] = null; console.warn('region', id, e); }
 }
@@ -121,13 +126,16 @@ function smoothGeo(fc){
   return fc;
 }
 // the great rivers of the story draw a little heavier than their tributaries
-const MAJOR_RIVER = /^(Nile|Euphrates|Tigris|Jordan|Shatt al Arab|Danube)$/;
+const MAJOR_RIVER = /^(Nile|Euphrates|Tigris|Jordan|Shatt al Arab|Danube|Mississippi|Missouri|St. Lawrence|Amazonas|Paraná|Orinoco)$/;
 const riverClass = d => 'river' + (d.properties && d.properties.src === 'approx' ? ' approx' : '') + (d.properties && MAJOR_RIVER.test(d.properties.name || '') ? ' major' : '');
 function size(){ const r = $('vp').getBoundingClientRect(); return [r.width, r.height]; }
 
 function fit(){
   const [w,h] = size();
   projection.fitExtent([[6,6],[w-6,h-6]], VIEW);
+  if (!PL && w > 20 && h > 20){ PL = d3.geoConicConformal().parallels(projection.parallels()).rotate(projection.rotate()).scale(projection.scale()).translate(projection.translate()); pathL = d3.geoPath(PL); }
+  if (PL){ const sg = projection.scale() / PL.scale(), [pt0, pt1] = projection.translate(), [lt0, lt1] = PL.translate();
+  gLand.attr('transform', sg === 1 && pt0 === lt0 && pt1 === lt1 ? null : `translate(${pt0 - sg * lt0},${pt1 - sg * lt1}) scale(${sg})`); }
   svg.attr('viewBox', `0 0 ${w} ${h}`);
   // pan as far as the world map goes (data/world.json "bounds"); zoom out until it fits the screen
   const [W, S, E, N] = WORLD.bounds, a = projection([W, N]), b = projection([E, N]), c = projection([W, S]), d = projection([E, S]), m = projection([(W + E) / 2, S]);
@@ -180,8 +188,8 @@ function reliefTiles(){
 }
 function placeRelief(){
   if (!RELIEF) return;
-  const G = RELIEF.grid, k = projection.scale(), [tx, ty] = projection.translate(), b = G.bleed || 0;
-  gRelief.selectAll('image.relief').each(function(d){
+  const P0 = PL || projection, G = RELIEF.grid, k = P0.scale(), [tx, ty] = P0.translate(), b = G.bleed || 0;
+  gRelief.selectAll('image.relief:not([x])').each(function(d){
     const S = G.S0 / 2 ** d.n, px = S / G.P;
     this.setAttribute('x', tx + k * (G.X0 + d.i * S - b * px)); this.setAttribute('y', ty + k * (G.Y0 + d.j * S - b * px));
     this.setAttribute('width', k * (S + 2 * b * px)); this.setAttribute('height', k * (S + 2 * b * px));
@@ -211,8 +219,11 @@ function reliefSweep(force){
 }
 const reliefSoon = () => { if (!reliefRaf) reliefRaf = requestAnimationFrame(() => { regionsCheck(); updateRelief(); }); };
 function reliefFor(s){ if (RELIEF) reliefSoon(); ((s && s.regions) || []).forEach(loadRegion); }
+let LAND_DRAWN = false;
 function redraw(){
-  root.selectAll('path:not(.nogeo)').attr('d', path);
+  // land paths only once (later fits move them with gLand's transform); zones, routes and effects every time
+  if (!LAND_DRAWN && pathL){ gLand.selectAll('path:not(.nogeo)').attr('d', pathL); LAND_DRAWN = true; }
+  [gZones, gFx, gLines].forEach(g => g.selectAll('path:not(.nogeo)').attr('d', path));
   scaleMarks();
 }
 // rank 1 always, rank 2 from zoom 2, rank 3 from zoom 4.5; highlighted objects always
@@ -2184,6 +2195,22 @@ window.__app = { get regions(){ return {...REGION}; }, viewBox, get scaleExtent(
 // donations: hidden until data/site.json has a donateUrl (https only)
 // "Report an error" works the same way with reportUrl
 getJSON('data/site.json').then(c => { SITE = c || {}; [['donateUrl', 'donate'], ['reportUrl', 'report']].forEach(([k, id]) => { const u = c && c[k]; if (typeof u === 'string' && /^https:\/\//.test(u)){ const a = $(id); a.href = id === 'report' && typeof c.reportPost === 'string' && /^https:\/\//.test(c.reportPost) ? c.reportPost : u; a.hidden = false; } }); if (!(c && c.reportUrl) && c && typeof c.reportPost === 'string' && /^https:\/\//.test(c.reportPost)){ $('report').href = c.reportPost; $('report').hidden = false; } }).catch(() => {});
+const ATLAS = (/^[a-z]{2,20}$/.exec(new URLSearchParams(location.search).get('world') || '') || [])[0];
+async function atlasOpen(w){
+  document.body.classList.add('atlas'); applyWorld(w);
+  const [topo, tcfg] = await Promise.all([getJSON(near().vector), getJSON(w.terrain).catch(() => null)]);
+  const near1 = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-6);
+  if (tcfg && tcfg.grid && near1(tcfg.grid.parallels, projection.parallels()) && near1(tcfg.grid.rotate, projection.rotate())) addRelief(tcfg);
+  const o = topo.objects, land = rewindAll(d3.feature(topo, o.land));
+  gLand.append('path').datum(land).attr('class','land');
+  gLand.selectAll('path.lake').data(smoothGeo(rewindAll(d3.feature(topo, o.lakes))).features).join('path').attr('class','lake');
+  gLand.selectAll('path.river').data(smoothGeo(d3.feature(topo, o.rivers)).features).join('path').attr('class', riverClass);
+  gLand.append('path').datum(coastOf(land, [near().bbox])).attr('class','coast');
+  REGION[near().id] = 'ok';
+  $('stitle').textContent = w.name || 'Map'; $('chapter').textContent = w.note || '';
+  $('vp').setAttribute('aria-label', 'Map of ' + (w.name || 'the world') + '. Plus and minus zoom, arrow keys pan.');
+  fit();
+}
 (async function init(){
   const [base, story, lib] = await Promise.all([getJSON('data/base.topo.json'), getJSON(STORY_URL), getJSON('data/objects/near-east.json')]);
   STORY = story; OBJS = lib.objects; OBJS.forEach(o => OBJ[o.id] = o);
@@ -2191,9 +2218,14 @@ getJSON('data/site.json').then(c => { SITE = c || {}; [['donateUrl', 'donate'], 
   // each book in the series brings its own accent colours (story.json "theme"), on the shared leather-and-paper look
   Object.entries(STORY.theme || {}).forEach(([k, v]) => { if (/^[a-z-]+$/.test(k) && /^#[0-9a-f]{3,8}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v); });
   if (STORY.book) $('sbook').textContent = STORY.book;
+  const wj = await getJSON('data/world.json').catch(() => null);
+  // ?world=americas: a second map world with its own projection, coast and relief (data/world.json "worlds"), shown
+  // as a plain map for now (no story stops there yet); the story always runs on the main world
+  const alt = ATLAS && wj && wj.worlds && wj.worlds[ATLAS];
+  if (alt) return atlasOpen(alt);
   const o = base.objects;
-  applyWorld(await getJSON('data/world.json').catch(() => null));
-  const tcfg = await getJSON('data/terrain.json').catch(() => null);
+  applyWorld(wj);
+  const tcfg = await getJSON((wj && wj.terrain) || 'data/terrain.json').catch(() => null);
   // the relief tiles are baked in one projection: only use them when the map is in the same one
   const near1 = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-6);
   if (tcfg && tcfg.grid && near1(tcfg.grid.parallels, projection.parallels()) && near1(tcfg.grid.rotate, projection.rotate())) addRelief(tcfg);

@@ -5,8 +5,12 @@
 const fs = require('fs'), vm = require('vm');
 global.window = global; global.self = global; global.document = {};
 vm.runInThisContext(fs.readFileSync(__dirname + '/../../js/d3-lite.min.js', 'utf8'));
-const out = process.argv[2] || '/workspace/tlm-terrain/work/rings_raw.json';
-const p = d3.geoConicConformal().parallels([30, 40]).rotate([-38, 0]).scale(1).translate([0, 0]);
+// TLM_WORLD=americas: the second map world (its projection from build/terrain/pyramid.py WORLDS, its land from
+// data/world/americas.topo.json; no outer layer)
+const WORLD = process.env.TLM_WORLD || '';
+const PROJ = {'': [[30, 40], -38], americas: [[8, 42], 80]}[WORLD];
+const out = process.argv[2] || '/workspace/tlm-terrain/work/rings_raw' + (WORLD ? '-' + WORLD : '') + '.json';
+const p = d3.geoConicConformal().parallels(PROJ[0]).rotate([PROJ[1], 0]).scale(1).translate([0, 0]);
 const fix = poly => d3.geoArea({type:'Polygon', coordinates:poly}) > 2*Math.PI ? poly.map(r => r.slice().reverse()) : poly;
 function rings(file){
   if (!fs.existsSync(file)) return [];
@@ -16,6 +20,7 @@ function rings(file){
   d3.geoPath(p, {moveTo(x, y){ end(); cur = [[x, y]]; }, lineTo(x, y){ cur.push([x, y]); }, closePath(){ end(); }, arc(){}})(land); end();
   return R;
 }
-const res = {near: rings(__dirname + '/../../data/base.topo.json'), outer: rings(process.env.TLM_MASK || '/workspace/tlm-terrain/work/mask_outer.topo.json')};
+const res = WORLD ? {near: rings(__dirname + '/../../data/world/' + WORLD + '.topo.json'), outer: []}
+  : {near: rings(__dirname + '/../../data/base.topo.json'), outer: rings(process.env.TLM_MASK || '/workspace/tlm-terrain/work/mask_outer.topo.json')};
 fs.mkdirSync(require('path').dirname(out), {recursive: true}); fs.writeFileSync(out, JSON.stringify(res));
 console.log('rings near', res.near.length, 'outer', res.outer.length);

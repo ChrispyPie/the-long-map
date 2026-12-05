@@ -145,8 +145,10 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .obj .hit, .zhit { fill:transparent; cursor:pointer; }
   .obj .lab { font:calc(11px * var(--tsm))/1 var(--sans); fill:#1c2418; paint-order:stroke; stroke:#efe6cc; stroke-width:2.5px; stroke-linejoin:round; pointer-events:none; }
   .t-river .lab, .t-lake .lab { fill:#1f4a72; font-style:italic; }
-  .t-sea .lab { fill:#2c4f6e; font-style:italic; letter-spacing:.15em; font-size:calc(12px * var(--tsm)); stroke:none; }
-  .t-region .lab { fill:#5a4c30; font-style:italic; letter-spacing:.08em; text-transform:uppercase; font-size:calc(9.5px * var(--tsm)); }
+  /* classical map type: seas and regions in an italic book face, places in a clear sans */
+  .t-sea .lab { fill:#2c4f6e; font-family:var(--serif); font-style:italic; letter-spacing:.18em; font-size:calc(13px * var(--tsm)); stroke:none; }
+  .t-region .lab { fill:#5a4c30; font-family:var(--serif); font-style:italic; letter-spacing:.1em; text-transform:uppercase; font-size:calc(10px * var(--tsm)); }
+  .t-river .lab, .t-lake .lab { font-family:var(--serif); font-size:calc(11.5px * var(--tsm)); }
   .t-people .lab { fill:#6b4c10; font-weight:700; letter-spacing:.06em; font-size:calc(10.5px * var(--tsm)); }
   .t-route .lab { fill:#6a3a1a; font-size:calc(10px * var(--tsm)); }
   .obj.hl .lab { fill:#7a3d00; font-weight:700; }
@@ -169,6 +171,11 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .t-lake .lhit { fill:transparent; pointer-events:all; }
   .zone.hl { fill-opacity:.5; stroke-width:2.4; } .israel.hl { fill:#f0a020; }
   .obj.nolab .lab { visibility:hidden; }
+  /* desktop: pointing at a place lights it up and shows its name even where labels had to make room */
+  @media (hover:hover){ .obj:hover .lab { fill:#7a3d00; visibility:visible; } .obj:hover .dot { fill:#b5651d; } .obj:hover .dotc { fill:#7a3d00; } }
+  /* a soft engraved edge around the map picture */
+  .vpshade { position:absolute; inset:0; pointer-events:none; z-index:0; border-radius:inherit; box-shadow:inset 0 0 26px rgba(58,38,14,.26), inset 0 0 3px rgba(58,38,14,.35); }
+  body.cine .vpshade { display:none; }
   .gone { stroke-dasharray:3 4; }
 
   /* certainty labels: neutral hues, none of them a flag colour */
@@ -300,6 +307,9 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
     footer { padding:14px 16px 24px; }
   }
 
+  /* ?world=americas: a plain map of another map world (js/app.js atlasOpen), no story chrome */
+  body.atlas .timeline, body.atlas .legend, body.atlas .hint, body.atlas #xp, body.atlas #bookbtn, body.atlas .ev, body.atlas #pill { display:none !important; }
+  body.atlas .layout { grid-template-columns:minmax(0,1fr) !important; }
   /* about notice and the opening book */
   .flink { font-size:calc(12px * var(--ts)); padding:0; margin-left:0; }
   .intro { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box;
@@ -868,6 +878,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
 <div class="mapcol">
 <div class="viewport" id="vp" tabindex="0" aria-label="Map of the Near East, from Greece to Persia. Plus and minus zoom, arrow keys pan.">
   <svg id="map" role="img" aria-hidden="true"></svg>
+  <div class="vpshade" aria-hidden="true"></div>
   <div class="cyear" id="cyear" aria-hidden="true"></div>
   <div class="legend" id="legend">
     <button type="button" class="legbtn" id="legbtn" aria-expanded="false" aria-controls="legbody">Map key</button>
