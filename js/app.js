@@ -248,7 +248,20 @@ function scaleMarks(){
   // the soft edge is for a people without a border; the two kingdoms after the split (c. 930 BC) keep a sharp, dashed edge
   gZones.selectAll('.israel').each(function(){ const f = K < 3 || this.matches('.z-israel, .z-judah') ? null : 'url(#soft)'; if (this.getAttribute('filter') !== f){ if (f) this.setAttribute('filter', f); else this.removeAttribute('filter'); } });
   gKey.selectAll('g.key').attr('transform', d => at(d.pt));
-  gFxTop.selectAll('g.fxm').attr('transform', d => at(d.pt));
+  // route labels stay on screen: a long one near the edge slides in (and shrinks if wider than the map); a battle
+  // label near the right edge flips to the left of its marker. Text widths are measured once per label
+  const [VW] = VPS || (VPS = size());
+  gFxTop.selectAll('g.fxm').each(function(d){
+    const p = projection(d.pt); let x = TR.x + TR.k * p[0], sc = '';
+    const lab = this.classList.contains('fxlab') ? this.querySelector('text') : this.classList.contains('battle') ? this.querySelector('text.blab') : null;
+    if (lab && VW){
+      if (!d._w || d._t !== lab.textContent){ d._w = lab.getComputedTextLength() || 0; d._t = lab.textContent; }
+      if (this.classList.contains('fxlab')){ const hw = d._w / 2 + 6;
+        if (2 * hw > VW){ sc = ` scale(${(VW / (2 * hw)).toFixed(3)})`; x = VW / 2; } else x = Math.min(VW - hw, Math.max(hw, x)); }
+      else { const flip = x + 11 + d._w + 6 > VW && x - 11 - d._w > 6; if (lab._flip !== flip){ lab._flip = flip; lab.setAttribute('x', flip ? -11 : 11); lab.style.textAnchor = flip ? 'end' : ''; } }
+    }
+    this.setAttribute('transform', `translate(${x},${TR.y + TR.k * p[1]})${sc}`);
+  });
   root.selectAll('g.fxm').attr('transform', d => { const p = projection(d.pt); return `translate(${p[0]},${p[1]}) ${inv}`; });
   root.selectAll('g.tip').attr('transform', d => { const a = projection(d.a), b = projection(d.b); const ang = Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI; return `translate(${b[0]},${b[1]}) rotate(${ang}) ${inv}`; });
   cullLabels();
@@ -380,7 +393,18 @@ function placeObjects(){
   });
 }
 // an object with "since" is drawn only from that stop's map on (e.g. sites added with c. 1150 BC)
-const onMap = o => !o.since || (STOP && STOP.year >= o.since);
+// an object with "until" (build/objects.py UNTIL) was gone by later chapters: it leaves the maps of stops after that
+// year, unless that stop names it (a focus step or a key object), then it is drawn dimmed, as a ruin
+let NAMED = null, NAMED_STOP = null;
+function stopNamed(){
+  if (NAMED_STOP !== STOP){ NAMED_STOP = STOP; NAMED = new Set();
+    const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') for (const k in v){ const x = v[k];
+      if ((k === 'hl' || k === 'keyObjects') && Array.isArray(x)) x.forEach(i => { if (typeof i === 'string') NAMED.add(i); }); else if (x && typeof x === 'object') walk(x); } };
+    walk(STOP); }
+  return NAMED;
+}
+const gone = o => o.until != null && !!STOP && STOP.year > o.until;
+const onMap = o => (!o.since || (STOP && STOP.year >= o.since)) && (!gone(o) || stopNamed().has(o.id));
 function drawObjects(){
   gLines.selectAll('*').remove(); gPts.selectAll('*').remove();
   // rivers and lakes: wide invisible hit path over the real line
@@ -395,7 +419,7 @@ function drawObjects(){
   // area labels (regions, seas, peoples, rivers) underneath, so city and site dots always win the tap
   const top = t => (t === 'city' || t === 'site') ? 1 : 0;
   const pts = OBJS.filter(o => o.pt && onMap(o)).map(o => ({o, pt:o.pt})).sort((a,b) => top(a.o.type) - top(b.o.type));
-  const g = gPts.selectAll('g.obj').data(pts, d => d.o.id).join('g').attr('class', d => `obj t-${d.o.type} r-${d.o.rank}`);
+  const g = gPts.selectAll('g.obj').data(pts, d => d.o.id).join('g').attr('class', d => `obj t-${d.o.type} r-${d.o.rank}` + (gone(d.o) ? ' ruin' : ''));
   const inner = g.append('g').attr('class','inner');
   const pointy = t => t === 'city' || t === 'site';
   inner.append('circle').attr('class','hit tap').attr('r', d => top(d.o.type) ? 15 : 12).on('click', (e, d) => { e.stopPropagation(); openObj(d.o.id); });
@@ -941,10 +965,11 @@ const STEP = {
     (x.arrows || []).forEach(a => arrow(gFx, a.path, 'army side-' + a.side + (a.cert === 'disputed' ? ' unsure' : ''), ms * 0.6));
     const mark = () => {
       const g = gFxTop.append('g').attr('class','fxm battle' + (x.cert === 'disputed' ? ' unsure' : '')).datum({pt:x.at});
+      if (ms) g.classed('pop', true).append('circle').attr('class','shock').attr('r', 10);
       g.append('circle').attr('class','pulse').attr('r', 14); g.append('circle').attr('class','core').attr('r', 7);
       g.append('path').attr('class','swords nogeo').attr('d','M-4 -4 4 4 M4 -4 -4 4');
       g.append('text').attr('class','blab').attr('x', 11).attr('y', 4).text(x.label + CERTTXT(x.cert));
-      scaleMarks(); if (ms){ g.style('opacity', 0); fade(g, 1, ms * 0.4); }
+      scaleMarks(); if (ms){ const t = g.select('text.blab'); t.style('opacity', 0); fade(t, 1, ms * 0.4); }   // the marker pops (CSS), its label fades in
     };
     if (ms) at(PLAY.clock + ms * 0.6, mark); else mark();
   },

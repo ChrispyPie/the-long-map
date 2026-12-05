@@ -479,3 +479,39 @@ later('bethshean', 1517, "A small town in the Jordan valley. Estori ha-Parhi, ex
 later('jerusalem', 1517, "A small Mamluk town without walls; a synagogue destroyed in 1474 was allowed again by the sultan. Obadiah of Bertinoro found about 70 Jewish households in 1488. The Ottomans took the city in 1516; Suleiman built its present walls (1537–1541), and Jews prayed at the Western Wall.",["mujiraldin","bertinoro","walls1541","peters1985"],people="Muslims, Christians and Jews")
 later('tiberias', 1517, "Largely in ruins until Joseph Nasi and Doña Gracia obtained it from Suleiman; its walls were rebuilt around 1564 for Jewish settlement.",["josephhakohen","roth1948"],people="Jews and Arabs")
 later('constantinople', 1517, "Istanbul, capital of the Ottoman Empire since 1453. Exiles from Spain founded new congregations and Hebrew presses here; Jewish doctors served at the sultans' court.",["lewis1984","ray2013"],people="Turks, Greeks, Armenians, Jews")
+# ---------- how long a place lasted ----------
+# until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
+# later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
+# chapter names it (a focus or key object of that stop), it is drawn dimmed, as a ruin. Only clear, well-known ends
+# are listed (sources already on each fact box); places that lived on in a smaller form are left on every map.
+UNTIL = {
+    "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
+    "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
+    "ugarit": -1185,        # destroyed c. 1185 BC and never rebuilt (Yon)
+    "emar": -1185,          # destroyed c. 1185 BC
+    "izbetsartah": -1000,   # the Iron I village was abandoned around 1000 BC
+    "qeiyafa": -970,        # a short-lived town of the early 10th century BC
+    "choghazanbil": -640,    # sacked by Ashurbanipal c. 640 BC
+    "dursharrukin": -705,   # Sargon's new capital, left unfinished and abandoned after his death in 705 BC
+    "kalhu": -612,          # sacked with the fall of Assyria, 614-612 BC
+    "ekron": -604,          # destroyed by Nebuchadnezzar in 604 BC, not rebuilt as a city
+    "ajrud": -750,          # Kuntillet Ajrud: a way station of c. 800 BC
+    "persepolis": -330,     # burned by Alexander in 330 BC
+    "jotapata": 67,         # taken and razed by Vespasian in AD 67
+    "gamla": 67,            # taken by the Romans in AD 67 and never resettled
+    "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
+    "herodium": 135,        # last held by the Bar Kokhba rebels
+    "bethar": 135,          # fell in AD 135
+    # peoples whose name had left the map (their label would be an anachronism later)
+    "mycenaeans": -1100,    # the palace societies of Greece were gone by c. 1100 BC
+    "seapeoples": -1150,    # last named in the reign of Ramesses III (c. 1180s-1150s BC)
+    "shasu": -1100,         # the Egyptian term fades from the texts after the 20th dynasty
+    "canaanites": -1000,    # the Late Bronze Canaanite city-state world ended in Iron I
+    "arameans": -732,       # the last great Aramean kingdom, Damascus, fell to Assyria in 732 BC
+    "israelk": -722,        # the northern kingdom fell to Assyria in 722 BC
+    "philistines": -604,    # Ashkelon and Ekron destroyed by Nebuchadnezzar in 604 BC; the Philistines vanish as a people
+    "ammon": -582,          # Ammon and Moab subdued by Nebuchadnezzar in 582 BC (Josephus, Ant. 10.181)
+    "moab": -582,
+}
+for _id, _y in UNTIL.items():
+    next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
