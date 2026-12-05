@@ -52,7 +52,7 @@ const ROOT = path.join(__dirname, '..');
     s = await st(); ok(`${nm} at zoom 160: level ${s.lv}, ${s.n} tiles`, s.n >= 1 && s.n <= 40 && s.lv === 8);
   }
   // the open desert of Arabia has no deep tiles: the best level there shows and nothing is blank
-  await p.evaluate(([c, k]) => __app.fly(c, k), [[41.0, 25.5], 100]); await p.waitForTimeout(1500);
+  await p.evaluate(([c, k]) => __app.fly(c, k), [[46.5, 22.0], 100]); await p.waitForTimeout(1500);
   s = await st(); ok(`Arabian desert at zoom 100: level ${s.lv} (no deep tiles away from the story lands), ${s.n} tiles`, s.n >= 1 && s.lv <= 4);
   await p.waitForTimeout(2600);
   ok('old tiles are gone once the new ones show', await p.evaluate(() => !document.querySelector('image.relief.old')));

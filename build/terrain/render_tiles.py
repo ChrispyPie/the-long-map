@@ -54,7 +54,7 @@ def mask(n, i, j, N):
 
 def tile(args):
     n, i, j = args
-    p = f'{ROOT}/images/terrain/{n}/{i}_{j}.webp'
+    p = f'{ROOT}/images/terrain{PY.SUFFIX}/{n}/{i}_{j}.webp'
     lon, lat = PY.tile_lonlat(n, i, j, PAD); N = lon.shape[0]
     E = mosaic(PY.LEVELS[n][0], lon, lat)
     mpp = np.hypot(np.gradient(lon, axis=1) * np.cos(np.radians(lat)) * 111320, np.gradient(lat, axis=1) * 110540)
@@ -79,13 +79,13 @@ def tile(args):
 
 def init():
     global RINGS
-    RINGS = json.load(open(f'{WORK}/rings_raw.json'))
+    RINGS = json.load(open(f'{WORK}/rings_raw{PY.SUFFIX}.json'))
 
 if __name__ == '__main__':
     lv = [int(a) for a in sys.argv[1:]] or list(PY.LEVELS)
     jobs = [(n, i, j) for n in lv for i, j in sorted(PY.tiles(n))]
     if os.environ.get('ONLY_NEW'):                            # ONLY_NEW=1: keep tiles already baked, render only added ones
-        jobs = [(n, i, j) for n, i, j in jobs if not os.path.exists(f'{ROOT}/images/terrain/{n}/{i}_{j}.webp')]
+        jobs = [(n, i, j) for n, i, j in jobs if not os.path.exists(f'{ROOT}/images/terrain{PY.SUFFIX}/{n}/{i}_{j}.webp')]
     sizes = {}
     with Pool(int(os.environ.get('JOBS', os.cpu_count() or 4)), initializer=init) as pool:
         for k, (n, s) in enumerate(pool.imap_unordered(tile, jobs, chunksize=2)):
@@ -95,9 +95,9 @@ if __name__ == '__main__':
     # manifest: every level's grid + tile list (as [i, j] pairs) and the lon/lat boxes it covers
     cfg = {'attribution': 'Relief: Terrain Tiles (AWS Open Data; SRTM, GMTED2010, ETOPO1) \u00b7 coast: Natural Earth',
            'grid': {'X0': PY.X0, 'Y0': PY.Y0, 'S0': PY.S0, 'P': PY.P, 'bleed': 1, 'parallels': list(PY.PAR), 'rotate': [PY.ROT, 0]},
-           'src': 'images/terrain/{n}/{i}_{j}.webp',
+           'src': 'images/terrain' + PY.SUFFIX + '/{n}/{i}_{j}.webp',
            'levels': [{'n': n, 'dem': PY.LEVELS[n][0], 'boxes': PY.LEVELS[n][1],
-                       'tiles': [[i, j] for i, j in sorted(PY.tiles(n)) if os.path.exists(f'{ROOT}/images/terrain/{n}/{i}_{j}.webp')]}
+                       'tiles': [[i, j] for i, j in sorted(PY.tiles(n)) if os.path.exists(f'{ROOT}/images/terrain{PY.SUFFIX}/{n}/{i}_{j}.webp')]}
                       for n in PY.LEVELS]}
     s = json.dumps(cfg, separators=(',', ':'))
-    open(f'{ROOT}/data/terrain.json', 'w').write(s + '\n'); print('manifest', len(s), 'B')
+    open(f'{ROOT}/data/terrain{PY.SUFFIX}.json', 'w').write(s + '\n'); print('manifest', len(s), 'B')
