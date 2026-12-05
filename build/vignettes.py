@@ -433,6 +433,32 @@ VIGNETTES = {
             {'line': 'The land is not emptied', 'src': 'images/vignettes/c13-galilee.webp', 'alt': 'Hills of Galilee by a lake at golden evening light, a stone village and families walking on a path', 'caption': 'Galilee (impression)'},
         ],
     },
+    "jews-200": {
+        "intro": [
+            {'line': 'The Long Map. The Story of the Jews. The Mishnah.', 'src': 'images/vignettes/c14-title.webp', 'alt': 'An old bearded teacher seated among students in a stone courtyard, a hill town behind, students writing and holding scrolls', 'caption': 'Rabbi and his students (impression)'},
+            {'line': 'Jerusalem is a Roman colony, and Jews', 'src': 'images/vignettes/c13-hadrian.webp', 'alt': 'A Roman ploughman with oxen marking out lines in front of a ruined city and an empty stone platform', 'caption': 'Aelia Capitolina (impression)'},
+            {'line': 'This chapter covers more than', 'src': 'images/vignettes/c14-dura-plate.webp', 'alt': 'Sepia archival photograph of a painted synagogue wall with panels of biblical scenes around a niche', 'caption': 'The west wall of the Dura-Europos synagogue, painted c. AD 244 · Yale University Art Gallery, CC0', 'photo': True},
+        ],
+        "play": [
+            {'line': 'After the war, Galilee', 'src': 'images/vignettes/c13-galilee.webp', 'alt': 'Hills of Galilee by a lake at golden evening light, a stone village and families walking on a path', 'caption': 'Galilee (impression)'},
+            {'line': "At Beit She'arim, a great", 'src': 'images/vignettes/c14-shearim-plate.webp', 'alt': 'Sepia photograph of a long rock-cut catacomb corridor with stone sarcophagi', 'caption': "Catacomb 20 at Beit She'arim · photo Davidbena, CC BY-SA 4.0", 'photo': True},
+            {'line': 'The best remembered patriarch', 'src': 'images/vignettes/c14-title.webp', 'alt': 'An old bearded teacher seated among students in a stone courtyard, a hill town behind, students writing and holding scrolls', 'caption': 'Rabbi and his students (impression)'},
+            {'line': 'In the year two hundred and twelve', 'src': 'images/vignettes/c14-title.webp', 'alt': 'An old bearded teacher seated among students in a stone courtyard, a hill town behind, students writing and holding scrolls', 'caption': 'Rabbi and his students (impression)'},
+            {'line': 'East of the Euphrates', 'src': 'images/vignettes/c14-babylonia.webp', 'alt': 'A mud-brick town by a palm-lined canal with reed boats, bearded men seated in rows debating in a courtyard', 'caption': 'A school in Babylonia (impression)'},
+            {'line': 'At Sura, Rav', 'src': 'images/vignettes/c14-babylonia.webp', 'alt': 'A mud-brick town by a palm-lined canal with reed boats, bearded men seated in rows debating in a courtyard', 'caption': 'A school in Babylonia (impression)'},
+            {'line': 'On the Euphrates, in the frontier', 'src': 'images/vignettes/c14-dura-plate.webp', 'alt': 'Sepia archival photograph of a painted synagogue wall with panels of biblical scenes around a niche', 'caption': 'The west wall of the Dura-Europos synagogue, painted c. AD 244 · Yale University Art Gallery, CC0', 'photo': True},
+            {'line': 'In the fourth century, the emperor Constantine', 'src': 'images/vignettes/c14-constantine.webp', 'alt': 'Pilgrims with staffs walking toward a great church under scaffolding in a Roman city', 'caption': 'Pilgrims come to Jerusalem (impression)'},
+            {'line': 'In the year three hundred and sixty three', 'src': 'images/vignettes/c14-julian.webp', 'alt': 'Workers fleeing as fire and smoke burst from old stone foundations on a great platform', 'caption': 'Fire at the foundations, AD 363 (impression)', 'fx': 'dust'},
+            {'line': 'Christian emperors still treat', 'src': 'images/vignettes/c14-galilee.webp', 'alt': 'Families arriving at a small stone synagogue in a Galilean village above a lake', 'caption': 'A synagogue in Galilee (impression)'},
+            {'line': 'In Galilee, around the year four hundred', 'src': 'images/vignettes/c14-title.webp', 'alt': 'An old bearded teacher seated among students in a stone courtyard, a hill town behind, students writing and holding scrolls', 'caption': 'Rabbi and his students (impression)'},
+            {'line': 'In Babylonia the work goes on', 'src': 'images/vignettes/c14-babylonia.webp', 'alt': 'A mud-brick town by a palm-lined canal with reed boats, bearded men seated in rows debating in a courtyard', 'caption': 'A school in Babylonia (impression)'},
+            {'line': 'In the land, at Hamat Tiberias', 'src': 'images/vignettes/c14-hamat-plate.webp', 'alt': 'Sepia photograph of an ancient mosaic floor with part of a zodiac wheel', 'caption': 'Zodiac mosaic of the Hamat Tiberias synagogue, 4th century · photo Itai, public domain', 'photo': True},
+            {'line': 'At Beit Alpha', 'src': 'images/vignettes/c14-alfa-plate.webp', 'alt': 'Sepia photograph of a synagogue mosaic floor with a large zodiac wheel', 'caption': 'The zodiac floor of the Beit Alpha synagogue, 6th century · photo Betty Nudler, CC BY 2.0', 'photo': True},
+            {'line': 'In the early seventh century', 'src': 'images/vignettes/c14-persians.webp', 'alt': 'Armoured horsemen with red pennants riding up a hillside toward the walls of Jerusalem, smoke rising', 'caption': 'The Persians at Jerusalem, AD 614 (impression)', 'fx': 'dust'},
+            {'line': 'The Persian hold does not last', 'src': 'images/vignettes/c14-heraclius.webp', 'alt': 'A Byzantine emperor in a dark robe carrying a reliquary box at the head of a procession of clergy and soldiers through a city gate', 'caption': 'Heraclius brings back the Cross (impression)'},
+            {'line': 'Far to the south', 'src': 'images/vignettes/c14-arabia.webp', 'alt': 'Desert dunes and rocky hills at dawn, a distant line of riders on camels', 'caption': 'Arabia (impression)'},
+        ],
+    },
     "jews-37": {
         "intro": [
             {"line": "The Long Map. The Story of the Jews. Herod the King.", "src": "images/vignettes/c11-title.webp", "alt": "A huge stone platform under construction on a hill, with scaffolding, ramps, a wooden crane and a tall rectangular sanctuary rising in the middle", "caption": "Herod's Temple mount being built (impression)", "fx": "dust"},
