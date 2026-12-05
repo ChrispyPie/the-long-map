@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, '..');
   const cap = b => b.steps.find(x => x.type === 'caption');
   const YS = ['1207', '1150', '1000', '930', '722', '701', '586', '538', '167', '63', '37', '70'];
   for (const [n, y] of YS.map((y, i) => [i + 1, y])){
-    const d = J(`data/stories/jews/${y}bc.json`), I = d.transitionIn.beats;
+    const d = J(`data/stories/jews/${y}${n >= 12 ? 'ad' : 'bc'}.json`), I = d.transitionIn.beats;
     ok(`Ch${n} opening film: no choice, no 'explore' or 'press Play' line`, I.every(b => !b.choice && !/explore|press play|stay with the story/i.test(cap(b).text)));
     ok(`Ch${n} opening film's last line is a lead-in, recorded`, /begin/.test(cap(I[I.length - 1]).text) && cap(I[I.length - 1]).cert === 'frame' && I[I.length - 1].audio);
   }
