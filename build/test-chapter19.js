@@ -23,7 +23,7 @@ const ROOT = path.join(__dirname, '..');
   ok('8 events, each claim sourced and labelled', data.events.length === 8 && data.events.every(e => (e.claims || []).length && e.claims.every(c => Array.isArray(c[2]) && c[2].length && ['attested', 'disputed', 'tradition'].includes(c[1]))));
   const vig = all.filter(b => b.vignette);
   ok('vignettes on ' + vig.length + ' lines, files present', vig.length >= 15 && vig.every(b => fs.existsSync(path.join(ROOT, b.vignette.src))));
-  ok('8 opener lines, 26 Play lines', IN.length === 8 && PL.length === 26);
+  ok('8 opener lines, 24 Play lines', IN.length === 8 && PL.length === 24);
   const sizes = all.map(b => b.audio && fs.existsSync(path.join(ROOT, b.audio)) ? fs.statSync(path.join(ROOT, b.audio)).size : -1);
   ok('every line has its recording (' + Math.round(sizes.reduce((a, s) => a + s, 0) / 1024) + ' kB)', sizes.every(s => s > 4000 && s < 80000));
   ok('audioMs measured for every line', all.every(b => b.audioMs > 2000 && b.audioMs < 20000));
