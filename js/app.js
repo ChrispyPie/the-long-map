@@ -69,6 +69,7 @@ function viewBox(){
 function regionsCheck(){
   const v = viewBox(); if (!v) return;
   (WORLD.regions || []).forEach(r => { if (r.load !== 'start' && !REGION[r.id] && !inBox(v, near().bbox)) loadRegion(r.id); });
+  const W = WEST.bbox; if (!WEST_ST && !ATLAS && K >= WEST.k && v[0] < W[2] && v[2] > W[0] && v[1] < W[3] && v[3] > W[1]) loadWest();
 }
 const near = () => (WORLD.regions || []).find(r => r.load === 'start') || {bbox: [-12, 2, 88, 58]};
 // a region's coast without the straight cuts where its data was clipped (its own bbox, the Near East box)
@@ -92,6 +93,35 @@ async function loadRegion(id){
     g.selectAll('path').attr('d', pathL || path);
     REGION[id] = 'ok'; document.body.dataset.regions = Object.keys(REGION).filter(k => REGION[k] === 'ok').join(' ');
   } catch (e){ REGION[id] = null; console.warn('region', id, e); }
+}
+// Iberia and Italy up close: the base layer only has Natural Earth 50m there, which shows straight cuts (and no Tagus
+// estuary) at deep zoom. data/world/west.topo.json (Natural Earth 10m, ~17 KB gzipped; build/world/west.sh) loads only
+// when the view is in that box and zoomed in; the base land and coast are then clipped out of the box. The relief tiles
+// there are baked with the same 10m coast, so they match before and after.
+const WEST = {bbox: [-12, 34, 16, 46], url: 'data/world/west.topo.json', k: 2.5};
+let WEST_ST = null;
+function boxRing(B){
+  const [a, c, e, d] = B, pts = [], N = 48;
+  for (let i = 0; i <= N; i++) pts.push([a + (e - a) * i / N, c]);
+  for (let i = 1; i <= N / 2; i++) pts.push([e, c + (d - c) * i / (N / 2)]);
+  for (let i = 1; i <= N; i++) pts.push([e - (e - a) * i / N, d]);
+  for (let i = 1; i < N / 2; i++) pts.push([a, d - (d - c) * i / (N / 2)]);
+  return pts;
+}
+async function loadWest(){
+  WEST_ST = 'loading';
+  try {
+    const t = await getJSON(WEST.url), land = rewindAll(d3.feature(t, t.objects.land));
+    const P0 = PL || projection, ring = 'M' + boxRing(WEST.bbox).map(q => P0(q).map(v => v.toFixed(2)).join(',')).join('L') + 'Z';
+    svg.select('defs').append('clipPath').attr('id', 'westout').attr('clipPathUnits', 'userSpaceOnUse')
+      .append('path').attr('clip-rule', 'evenodd').attr('d', 'M-1e6,-1e6H1e6V1e6H-1e6Z' + ring);
+    gLand.selectAll(':scope > path.land, :scope > path.coast').attr('clip-path', 'url(#westout)');
+    const g = gLand.insert('g', ':scope > path.lake').attr('class', 'region r-west');
+    g.append('path').datum(land).attr('class', 'land');
+    g.append('path').datum(coastOf(land, [WEST.bbox])).attr('class', 'coast');
+    g.selectAll('path').attr('d', pathL || path);
+    WEST_ST = 'ok'; document.body.dataset.west = 'ok';
+  } catch (e){ WEST_ST = null; console.warn('west coast', e); }
 }
 const RIVERS = {}, LAKES = {};
 
