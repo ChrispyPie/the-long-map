@@ -23,7 +23,8 @@ LEVELS = {
     4: (8, [[24, 24, 52, 42.5],                       # Egypt (to Thebes/Aswan), Levant, Mesopotamia, Anatolia
            [47, 27, 55.5, 36.5],                     # Elam, Media, Fars: Susa, Ecbatana, Persepolis, Pasargadae
            [8, 37, 19, 46],                          # Italy: Rome (Pompey's triumph, Titus, the Jewish community)
-           [36, 20, 44, 26]]),                       # the Hejaz: Medina, Mecca, Khaybar (the 7th century)
+           [36, 20, 44, 26],                         # the Hejaz: Medina, Mecca, Khaybar (the 7th century)
+           [6.5, 48.5, 9.5, 50.5]]),                 # the Rhineland: Mainz, Worms, Speyer (1096)
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
            [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
@@ -32,7 +33,8 @@ LEVELS = {
            [47.6, 34.0, 49.2, 35.4],                 # Ecbatana (Hamadan)
            [10.8, 40.8, 15.2, 43.0],                 # Latium / central Italy: Rome
            [38.6, 23.8, 40.4, 26.0],                 # Medina, Khaybar
-           [39.4, 21.0, 40.4, 21.9]]),               # Mecca
+           [39.4, 21.0, 40.4, 21.9],                 # Mecca
+           [7.3, 48.9, 9.0, 50.3]]),                 # the Rhineland
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
             [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
@@ -45,7 +47,9 @@ LEVELS = {
             [35.7, 35.9, 36.6, 36.5],                 # Antioch
             [11.9, 41.5, 13.1, 42.3],                 # Rome and its coast (Ostia)
             [40.4, 34.5, 41.0, 35.0],                 # Dura-Europos (the synagogue)
-            [43.1, 33.2, 43.5, 33.6]]),               # Nehardea
+            [43.1, 33.2, 43.5, 33.6],                 # Nehardea
+            [7.8, 49.1, 8.7, 50.15],                  # Mainz, Worms, Speyer
+            [28.6, 40.8, 29.3, 41.3]]),               # Constantinople / Istanbul
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa
@@ -73,7 +77,9 @@ LEVELS = {
             [40.60, 34.65, 40.90, 34.85],             # Dura-Europos
             [44.30, 32.95, 44.70, 33.45],             # Ctesiphon, Baghdad
             [44.30, 31.75, 44.60, 32.00],             # Sura
-            [43.20, 33.32, 43.45, 33.52]]),           # Nehardea
+            [43.20, 33.32, 43.45, 33.52],             # Nehardea
+            [8.10, 49.20, 8.55, 50.10],               # the Rhine from Speyer to Mainz
+            [28.80, 40.90, 29.15, 41.15]]),           # Constantinople / Istanbul
     8: (12, [[34.6, 31.0, 35.75, 32.7],                # the hill country, Jerusalem to Samaria, Lachish, the Dead Sea
             [30.95, 29.72, 31.45, 30.15],             # Giza and Memphis
             [31.50, 30.55, 32.15, 31.20],             # eastern Delta, Goshen, Pi-Ramesses, Tanis
@@ -103,7 +109,12 @@ LEVELS = {
             [35.75, 32.60, 36.10, 32.95],             # the Yarmuk gorge and Jabiya side (AD 636)
             [40.68, 34.70, 40.80, 34.80],             # Dura-Europos
             [44.52, 33.04, 44.64, 33.14],             # Ctesiphon
-            [44.40, 31.83, 44.50, 31.93]]),           # Sura
+            [44.40, 31.83, 44.50, 31.93],             # Sura
+            [8.15, 49.93, 8.35, 50.05],               # Mainz
+            [8.30, 49.58, 8.42, 49.68],               # Worms
+            [8.38, 49.27, 8.50, 49.36],               # Speyer
+            [28.88, 40.98, 29.06, 41.10],             # Constantinople / Istanbul
+            [34.98, 32.85, 35.12, 33.00]]),           # Acre (Hattin, Ain Jalut, Safed are in the Galilee and hill-country boxes; Cairo in Giza)
 }
 
 # A second map "world" with its own projection and grid (data/world.json "worlds"): TLM_WORLD=americas switches every

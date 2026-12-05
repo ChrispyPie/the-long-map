@@ -231,7 +231,7 @@ BURN = [
    vis=[fo(P["jerusalem"],12,["jerusalem"])],
    claims=[["Herod's retaining walls of the Temple platform, among them the Western Wall, still stand.",A,["netzer2006","roller1998"]]]),
  B("In Rome, Vespasian and Titus hold a triumph. An arch later built for Titus still shows soldiers carrying the lampstand and the table from the Temple.", A, ["josephuswar7","archtitus"],
-   vis=[yr(71), fo([31.0,34.2],1.8,["alexandria","jerusalem"])],
+   vis=[yr(71), fo([24.0,37.0],0.6,["rome","jerusalem"])],
    claims=[["Vespasian and Titus celebrated a triumph in AD 71, displaying the Temple spoils.",A,["josephuswar7"]],
            ["The Arch of Titus, set up after AD 81, shows the menorah carried in the triumph.",A,["archtitus"]]]),
  B("Coins are struck across the empire with the words Judaea Capta, Judaea taken: a palm tree, and a woman seated in mourning beneath it.", A, ["meshorer2001","goodman2007"],
