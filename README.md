@@ -47,7 +47,11 @@ without making the first visit heavier.
 - Shaded relief: a tile pyramid in the same projection (`build/terrain/README.md`). Coarse levels cover the whole
   world map, deep levels only where the story is told (down to ~40 m per pixel over Judah), loaded tile by tile for
   what is on screen. A new region gets detail by adding its box to `build/terrain/pyramid.py` and re-rendering.
-- The Americas need their own projection (and relief grid); the plan is a second map "world" in `world.json` that a
-  stop switches to, not stretching this one.
+- The Americas have their own map world (`world.json` "worlds.americas"): conic conformal, parallels 8/42, rotated
+  to 80°W; coast, lakes and rivers in `data/world/americas.topo.json` (Natural Earth 50m, `build/world/americas.sh`);
+  relief tiles in `images/terrain-americas/` with `data/terrain-americas.json` (`TLM_WORLD=americas` for the scripts
+  in `build/terrain/`: levels 0–3 over the whole hemisphere, level 4 at New York/Newport, Recife, Curaçao, Jamaica).
+  For now it is a plain map at `index.html?world=americas` (no story stops there yet); the normal page never loads
+  any of it. Next step when a chapter needs it: a stop field that switches the map to that world.
 
-Tests: `node build/test-terrain.js URL`, `node build/test-world.js URL`.
+Tests: `node build/test-terrain.js URL`, `node build/test-world.js URL`, `node build/test-americas.js URL`.
