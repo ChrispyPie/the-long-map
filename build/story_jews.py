@@ -14,6 +14,7 @@ import narration_jews_135 as NAR135
 import narration_jews_200 as NAR200
 import narration_jews_638 as NAR638
 import narration_jews_1099 as NAR1099
+import narration_jews_1517 as NAR1517
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -57,10 +58,12 @@ STORY = {
    "years":"AD 634–1098","summary":"Arab Muslim armies take the land, and Jerusalem surrenders by treaty. Jews may live in the city again, as protected but lower dhimmis. The Dome of the Rock rises on the mount, the geonim lead from Baghdad, Masoretes in Tiberias point the Bible, and the Cairo Geniza keeps the letters of a Mediterranean world, until the Seljuk Turks come."},
   {"year":1099,"label":"1099","title":"The Crusaders take Jerusalem","era":"data/eras/1099ad.json","file":"data/stories/jews/1099ad.json",
    "years":"1095–1291","summary":"Crusading bands destroy Jewish communities in the Rhineland, and in 1099 the Franks take Jerusalem, killing Muslims and Jews. Jews are barred from the city of the Latin kingdom. Maimonides sails to Acre, Saladin retakes Jerusalem in 1187 and Jews return, Nahmanides finds a ruined city in 1267, and in 1291 Acre falls to the Mamluks."},
-  {"year":1517,"label":"1517","title":"The Ottomans arrive",
-   "summary":"Coming soon. The Mamluk centuries, and the Ottoman conquest of the land.",
-   "soon":{"title":"The Ottomans arrive","text":"Next chapter coming soon. In 1291 the last Crusader city fell, and the land is ruled from Cairo by the Mamluk sultans. How Jews live under them, and how a new empire from the north takes the land in 1516 and 1517, is where the next chapter begins.",
-     "hl":["jerusalem"],"focus":{"c":[33.5,31.5],"k":3.5}}},
+  {"year":1517,"label":"1517","title":"The Ottomans arrive","era":"data/eras/1517ad.json","file":"data/stories/jews/1517ad.json",
+   "years":"1291–c. 1600","summary":"Under the Mamluks Jerusalem is a small town. Spain expels its Jews in 1492, and many find refuge in the Ottoman Empire, which takes the land in 1516–1517. Suleiman builds Jerusalem's walls, Jews pray at the Western Wall, and in Safed Joseph Karo and Isaac Luria shape Jewish law and mysticism."},
+  {"year":1665,"label":"1665","title":"A false messiah",
+   "summary":"Coming soon. Sabbatai Zevi, and the hope that swept the Jewish world.",
+   "soon":{"title":"A false messiah","text":"Next chapter coming soon. In 1665 a young rabbi from Smyrna, Sabbatai Zevi, is proclaimed the Messiah, and Jews from Amsterdam to Yemen prepare to go to the Land of Israel. What happens next is where the next chapter begins.",
+     "hl":["jerusalem"],"focus":{"c":[30.0,37.0],"k":2}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -1143,3 +1146,68 @@ STOP1099 = {
 }
 STOP1099["quick"] = {"title":"Chapter 16 in brief", "ambient":"desert", "beats":NAR1099.clean(NAR1099.QUICK)}
 STOP1099["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1099]}
+
+STOP1517 = {
+ "story":"jews","year":1517,"label":"1517","title":"The Ottomans arrive",
+ "keyObjects":["jerusalem","bethshean","granada","lisbon","salonica","constantinople","marjdabiq","safed","tiberias"],
+ "transitionIn":{"text":"1517. The Ottoman sultan Selim I has destroyed the Mamluk state, and the land belongs to an empire ruled from Istanbul. The chapter runs from the fall of Acre in 1291 to about 1600.",
+   "title":"1517: The Ottomans arrive","ambient":"desert","beats":NAR1517.clean(NAR1517.INTRO_BEATS)},
+ "transitionOut":{"to":1665,"text":"Next: a false messiah."},
+ "events":[
+  {"id":"mamluk","kicker":"1291–1516","title":"The Mamluk centuries","date":"1291–1516","cert":A,
+   "text":"The Mamluk sultans ruled the land from Cairo. Jerusalem was a small unwalled town of pilgrims and scholars. Jews came a few at a time: Estori ha-Parhi, expelled from France, wrote the first Hebrew geography of the land in 1322. In 1474 a crowd tore down Jerusalem's synagogue; the sultan allowed it again.",
+   "why":"Mujir al-Din, a Muslim judge of Jerusalem, told the synagogue dispute in detail in 1495.",
+   "claims":[["The synagogue of Jerusalem was destroyed in 1474 and allowed again by the sultan.",A,["mujiraldin"]]],
+   "src":["holt1986","estori","mujiraldin","peters1985"],"objects":["jerusalem","bethshean"],"focus":{"c":[35.3,32.0],"k":8},"hl":["jerusalem","bethshean"]},
+  {"id":"bertinoro","kicker":"1488","title":"Obadiah of Bertinoro","date":"1488","cert":A,
+   "text":"The Italian rabbi Obadiah of Bertinoro, author of a famous commentary on the Mishnah, came to Jerusalem in 1488. His letters describe about seventy Jewish households, many of them poor widows, and how he rebuilt the community.",
+   "why":"His letters are among the best views of Jerusalem's Jews before the Ottomans.",
+   "claims":[["Bertinoro found about seventy Jewish households in Jerusalem.",A,["bertinoro"]]],
+   "src":["bertinoro"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":11},"hl":["jerusalem"]},
+  {"id":"expulsion","kicker":"1492","title":"The expulsion from Spain","date":"31 March 1492","cert":A,
+   "text":"After a century of riots, forced conversions and the Inquisition (from 1478), Ferdinand and Isabella ordered the Jews of their kingdoms to be baptised or leave within four months. Isaac Abravanel pleaded in vain. Many went to Portugal, where they were forcibly converted in 1497; others went to Italy, North Africa and the Ottoman lands.",
+   "why":"The number who left is disputed; estimates vary widely.",
+   "claims":[["The Alhambra Decree expelled the Jews from Spain in 1492.",A,["alhambradecree","beinart2002"]],
+             ["The number of exiles is disputed.",D,["beinart2002"]]],
+   "src":["alhambradecree","beinart2002","ray2013"],"objects":["granada","lisbon"],"focus":{"c":[-5.5,39.0],"k":4},"hl":["granada","lisbon"]},
+  {"id":"sephardim","kicker":"After 1492","title":"Sephardim in the Ottoman Empire","date":"16th century","cert":A,
+   "text":"Exiles from Spain and Portugal built large communities in Salonica and Istanbul, kept their Spanish language, and printed Hebrew books. Jewish doctors like Moses Hamon served the sultans. A later story has the sultan joke that Ferdinand made his own land poor and the sultan's rich.",
+   "why":"The welcome is well documented; the sultan's joke is later tradition.",
+   "claims":[["Sephardi exiles settled widely in the Ottoman Empire.",A,["ray2013","lewis1984"]],
+             ["The sultan's saying is tradition.",T,["lewis1984","capsali"]]],
+   "src":["ray2013","lewis1984","capsali"],"objects":["salonica","constantinople"],"focus":{"c":[26.0,40.8],"k":5},"hl":["salonica","constantinople"]},
+  {"id":"ottomans","kicker":"1516–1517","title":"The Ottoman conquest","date":"1516–1517","cert":A,
+   "text":"Sultan Selim I defeated the Mamluks at Marj Dabiq in August 1516; Jerusalem surrendered that winter, and Cairo fell in January 1517. The land would be Ottoman for four hundred years.",
+   "why":"Ottoman rule lasted until the First World War.",
+   "claims":[["The Ottomans conquered the Mamluk state in 1516–1517.",A,["finkel2005","holt1986"]]],
+   "src":["finkel2005","holt1986"],"objects":["marjdabiq","jerusalem","damascus"],"focus":{"c":[36.0,34.0],"k":3},"hl":["marjdabiq","jerusalem"]},
+  {"id":"walls","kicker":"1537–1541","title":"Suleiman's walls, and the Western Wall","date":"1537–1541","cert":A,
+   "text":"Suleiman the Magnificent rebuilt the walls of Jerusalem; their gates carry his inscriptions. The Ottoman tax registers show the Jewish households of the city growing. In this century the western wall of the Temple mount became the Jews' place of prayer.",
+   "why":"The tale that Suleiman himself gave the Wall to the Jews is a later tradition.",
+   "claims":[["Suleiman rebuilt the walls, 1537–1541.",A,["walls1541"]],
+             ["Suleiman granting the Wall is tradition.",T,["peters1985"]]],
+   "src":["walls1541","cohenlewis1978","peters1985"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":11},"hl":["jerusalem"]},
+  {"id":"safed","kicker":"16th century","title":"Safed","date":"c. 1530–1600","cert":A,
+   "text":"Safed grew into a town of weavers and scholars. Jacob Berab tried to revive rabbinic ordination (1538); Joseph Karo wrote the Shulchan Aruch (printed 1565); Solomon Alkabetz wrote Lekha Dodi; Isaac Luria taught a new kabbalah (1570–1572). A Hebrew press opened in 1577.",
+   "why":"Safed's law code and its mysticism shaped Jewish practice and prayer everywhere.",
+   "claims":[["Karo, Alkabetz and Luria worked in Safed.",A,["shulchanaruch","scholem1941","fine2003"]]],
+   "src":["david1999","shulchanaruch","scholem1941","fine2003","cohenlewis1978"],"objects":["safed"],"focus":{"c":[35.496,32.965],"k":10},"hl":["safed"]},
+  {"id":"tiberias1564","kicker":"c. 1560–1564","title":"Doña Gracia, Joseph Nasi and Tiberias","date":"c. 1560–1564","cert":A,
+   "text":"Doña Gracia Mendes, a converso banker who escaped the Inquisition and returned to Judaism in Istanbul, and her nephew Joseph Nasi obtained Tiberias from Suleiman. Its walls were rebuilt around 1564 to settle Jews there, but the plan faded.",
+   "why":"Some call it an early attempt at Jewish resettlement; how far it was meant so is debated.",
+   "claims":[["Joseph Nasi rebuilt Tiberias' walls around 1564.",A,["josephhakohen","roth1948"]],
+             ["The plan's aims are debated.",D,["roth1948","david1999"]]],
+   "src":["josephhakohen","roth1948","david1999"],"objects":["tiberias","constantinople"],"focus":{"c":[35.54,32.79],"k":10},"hl":["tiberias"]},
+ ],
+ "explore":{
+  "key":["jerusalem","bethshean","granada","lisbon","salonica","constantinople","marjdabiq","safed","tiberias"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1665, "title":"From the Mamluks to Safed",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR1517.clean(NAR1517.PLAY)}
+}
+STOP1517["quick"] = {"title":"Chapter 17 in brief", "ambient":"desert", "beats":NAR1517.clean(NAR1517.QUICK)}
+STOP1517["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1517]}
