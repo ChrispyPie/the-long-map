@@ -286,6 +286,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   /* marching dots: once a route is drawn, light dots walk along it in its direction while the film plays */
   .arrow .march { display:none; fill:none; stroke:#fff6dc; stroke-opacity:.85; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:0.1 13; vector-effect:non-scaling-stroke; pointer-events:none; }
   body.playing .arrow .march { display:inline; animation:march 1.1s linear infinite; }
+  #map .old .march { display:none; }   /* older routes rest */
   @keyframes march { to { stroke-dashoffset:-13.1; } }
   @media (prefers-reduced-motion: reduce){ body.playing .arrow .march { animation:none; display:none; } }
   .arrow.unsure .casing { stroke-dasharray:9 3; }
@@ -303,6 +304,14 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .battle.pop .core, .battle.pop .swords { transform-box:fill-box; transform-origin:center; animation:bpop .55s cubic-bezier(.3,1.7,.5,1) both; }
   .battle .shock { fill:none; stroke:#b3261e; stroke-width:2.2; opacity:0; transform-box:fill-box; transform-origin:center; pointer-events:none; }
   .battle.pop .shock { animation:bshock .9s ease-out .05s both; }
+  /* sieges smoulder: an ember glow that flickers and smoke puffs drifting up-wind (STEP.battle, only while a film plays) */
+  .battle .ember { pointer-events:none; transform-box:fill-box; transform-origin:center; animation:ember 1.7s ease-in-out infinite alternate; }
+  .battle .smoke { fill:#5a4a3c; opacity:0; pointer-events:none; transform-box:fill-box; transform-origin:center; animation:bsmoke 3.6s ease-out infinite; }
+  .battle.old .ember, .battle.old .smoke { display:none; }   /* only the newest battle smoulders */
+  .battle .smoke.s1 { animation-delay:1.2s; } .battle .smoke.s2 { animation-delay:2.4s; }
+  @keyframes ember { 0% { opacity:.55; transform:scale(.9); } 40% { opacity:.9; transform:scale(1.05); } 70% { opacity:.65; } 100% { opacity:.85; transform:scale(1); } }
+  @keyframes bsmoke { 0% { transform:translate(0,0) scale(.5); opacity:0; } 15% { opacity:.45; } 100% { transform:translate(9px,-34px) scale(2.2); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .battle .ember { animation:none; opacity:.7; } .battle .smoke { display:none; } }
   @keyframes bpop { from { transform:scale(.2); } to { transform:scale(1); } }
   @keyframes bshock { from { transform:scale(.6); opacity:.75; } to { transform:scale(3.4); opacity:0; } }
 
