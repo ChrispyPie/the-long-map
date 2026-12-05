@@ -393,7 +393,18 @@ function placeObjects(){
   });
 }
 // an object with "since" is drawn only from that stop's map on (e.g. sites added with c. 1150 BC)
-const onMap = o => !o.since || (STOP && STOP.year >= o.since);
+// an object with "until" (build/objects.py UNTIL) was gone by later chapters: it leaves the maps of stops after that
+// year, unless that stop names it (a focus step or a key object), then it is drawn dimmed, as a ruin
+let NAMED = null, NAMED_STOP = null;
+function stopNamed(){
+  if (NAMED_STOP !== STOP){ NAMED_STOP = STOP; NAMED = new Set();
+    const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') for (const k in v){ const x = v[k];
+      if ((k === 'hl' || k === 'keyObjects') && Array.isArray(x)) x.forEach(i => { if (typeof i === 'string') NAMED.add(i); }); else if (x && typeof x === 'object') walk(x); } };
+    walk(STOP); }
+  return NAMED;
+}
+const gone = o => o.until != null && !!STOP && STOP.year > o.until;
+const onMap = o => (!o.since || (STOP && STOP.year >= o.since)) && (!gone(o) || stopNamed().has(o.id));
 function drawObjects(){
   gLines.selectAll('*').remove(); gPts.selectAll('*').remove();
   // rivers and lakes: wide invisible hit path over the real line
@@ -408,7 +419,7 @@ function drawObjects(){
   // area labels (regions, seas, peoples, rivers) underneath, so city and site dots always win the tap
   const top = t => (t === 'city' || t === 'site') ? 1 : 0;
   const pts = OBJS.filter(o => o.pt && onMap(o)).map(o => ({o, pt:o.pt})).sort((a,b) => top(a.o.type) - top(b.o.type));
-  const g = gPts.selectAll('g.obj').data(pts, d => d.o.id).join('g').attr('class', d => `obj t-${d.o.type} r-${d.o.rank}`);
+  const g = gPts.selectAll('g.obj').data(pts, d => d.o.id).join('g').attr('class', d => `obj t-${d.o.type} r-${d.o.rank}` + (gone(d.o) ? ' ruin' : ''));
   const inner = g.append('g').attr('class','inner');
   const pointy = t => t === 'city' || t === 'site';
   inner.append('circle').attr('class','hit tap').attr('r', d => top(d.o.type) ? 15 : 12).on('click', (e, d) => { e.stopPropagation(); openObj(d.o.id); });

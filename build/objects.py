@@ -430,3 +430,30 @@ later('jerusalem', 135, "After AD 70 a Roman legion camped among the ruins. Arou
 later('masada', 135, "Herod's palace-fortress, the last rebel stronghold of the first revolt. Flavius Silva took it in AD 73 or 74 after building a siege wall, camps and a great ramp, all still visible. Josephus says the defenders died by their own hands; that is his account. Excavated by Yigael Yadin in 1963–65.", ["josephuswar7","magness2019","yadin1966"],
       facts=[("The year of the fall, 73 or 74, is debated.",D,["cotton1989"]),("The mass suicide is told only by Josephus.",D,["cohen1982"])])
 later('herodium', 135, "Herod's hill-fortress surrendered to Lucilius Bassus after AD 70. In the Bar Kokhba revolt it was again a rebel base; letters name it, and rebels dug tunnels inside the hill.", ["josephuswar7","bkletters","netzer2010"])
+
+# ---------- how long a place lasted ----------
+# until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
+# later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
+# chapter names it (a focus or key object of that stop), it is drawn dimmed, as a ruin. Only clear, well-known ends
+# are listed (sources already on each fact box); places that lived on in a smaller form are left on every map.
+UNTIL = {
+    "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
+    "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
+    "ugarit": -1185,        # destroyed c. 1185 BC and never rebuilt (Yon)
+    "emar": -1185,          # destroyed c. 1185 BC
+    "izbetsartah": -1000,   # the Iron I village was abandoned around 1000 BC
+    "qeiyafa": -970,        # a short-lived town of the early 10th century BC
+    "choghazanbil": -640,    # sacked by Ashurbanipal c. 640 BC
+    "dursharrukin": -705,   # Sargon's new capital, left unfinished and abandoned after his death in 705 BC
+    "kalhu": -612,          # sacked with the fall of Assyria, 614-612 BC
+    "ekron": -604,          # destroyed by Nebuchadnezzar in 604 BC, not rebuilt as a city
+    "ajrud": -750,          # Kuntillet Ajrud: a way station of c. 800 BC
+    "persepolis": -330,     # burned by Alexander in 330 BC
+    "jotapata": 67,         # taken and razed by Vespasian in AD 67
+    "gamla": 67,            # taken by the Romans in AD 67 and never resettled
+    "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
+    "herodium": 135,        # last held by the Bar Kokhba rebels
+    "bethar": 135,          # fell in AD 135
+}
+for _id, _y in UNTIL.items():
+    next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
