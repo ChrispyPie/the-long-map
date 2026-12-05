@@ -314,7 +314,12 @@ f1099 += [{"type":"Feature","properties":{"zone":"judah","certainty":"people","k
          {"type":"Feature","properties":{"zone":"babylon","certainty":"unsure","part":"Iraq under the Abbasid caliphs and Seljuk sultans (approximate)"},"geometry":{"type":"Polygon","coordinates":[N638.BABYLONIA]}}]
 era1099 = {"year":1099,"label":"1099","zones":{"type":"FeatureCollection","features":f1099},"zoneObjects":dict(era638["zoneObjects"]),
          "labelAt":dict(era638["labelAt"]),"zoneLabels":dict(era638["zoneLabels"], judah="FATIMID AGAIN (1098)", babylon="CALIPHATE (IRAQ)"),"note":NOTE}
-stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135; stop200 = story_jews.STOP200; stop638 = story_jews.STOP638; stop1099 = story_jews.STOP1099
+# 1517 stop: the map as the Chapter 16 Play left it (Mamluk rule)
+f1517 = [dict(f) for f in era1099["zones"]["features"] if f["properties"]["zone"] != "judah"]
+f1517 += [{"type":"Feature","properties":{"zone":"judah","certainty":"people","kingdom":True,"part":"Under the Mamluk sultans of Cairo (end of Chapter 16)"},"geometry":{"type":"Polygon","coordinates":[N638.PROVINCE]}}]
+era1517 = {"year":1517,"label":"1517","zones":{"type":"FeatureCollection","features":f1517},"zoneObjects":dict(era1099["zoneObjects"]),
+         "labelAt":dict(era1099["labelAt"]),"zoneLabels":dict(era1099["zoneLabels"], judah="MAMLUK RULE"),"note":NOTE}
+stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135; stop200 = story_jews.STOP200; stop638 = story_jews.STOP638; stop1099 = story_jews.STOP1099; stop1517 = story_jews.STOP1517
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
 check_stop(stop1000, era1000, "jews-1000")
@@ -331,6 +336,7 @@ check_stop(stop135, era135, "jews-135")
 check_stop(stop200, era200, "jews-200")
 check_stop(stop638, era638, "jews-638")
 check_stop(stop1099, era1099, "jews-1099")
+check_stop(stop1517, era1517, "jews-1517")
 def w(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p,"w"), ensure_ascii=False, separators=(",",":"))
@@ -353,6 +359,7 @@ w("data/eras/135ad.json", era135)
 w("data/eras/200ad.json", era200)
 w("data/eras/638ad.json", era638)
 w("data/eras/1099ad.json", era1099)
+w("data/eras/1517ad.json", era1517)
 w("data/stories/jews/story.json", story_jews.STORY)
 w("data/stories/jews/1207bc.json", stop)
 w("data/stories/jews/1150bc.json", stop1150)
@@ -370,7 +377,8 @@ w("data/stories/jews/135ad.json", stop135)
 w("data/stories/jews/200ad.json", stop200)
 w("data/stories/jews/638ad.json", stop638)
 w("data/stories/jews/1099ad.json", stop1099)
-for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099):
+w("data/stories/jews/1517ad.json", stop1517)
+for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099, stop1517):
     play, tin = st["play"], st["transitionIn"]
     print(st["label"], "events", len(st["events"]), "play beats", len(play["beats"]), "words", play["words"], "voice min", round(sum(b.get("audioMs", b["duration"])+b["pauseAfter"] for b in play["beats"])/60000, 1),
           "opening beats", len(tin["beats"]) if isinstance(tin, dict) else 0, "explore keys", len(st["explore"]["key"]))

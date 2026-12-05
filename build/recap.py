@@ -115,23 +115,28 @@ CH14 = [B("Without the Temple, the sages write down the Mishnah, and later the t
 CH15 = [B("Arab armies take Jerusalem, and Jews may live in the city again. The Dome of the Rock rises on the mount, and the Bible is pointed in Tiberias.",
           A, ["theophanes", "gil1992", "domeinscription", "yeivin1980"], vis=[fo([35.235, 31.777], 8)])]
 
+CH16 = [B("Crusaders attack the Jews of the Rhineland and take Jerusalem in the year ten ninety nine. Saladin takes it back, and Jews return.",
+          A, ["hebrewchronicles", "gestafrancorum", "ibnathir", "prawer1988"], vis=[fo([35.235, 31.777], 8)],
+          display="Crusaders attack the Jews of the Rhineland and take Jerusalem in 1099. Saladin takes it back, and Jews return.")]
+
 # from Chapter 10 on the recap must stay under about 200 s, so a few early detail lines are left out (chapter, line)
 TRIM = {9: {(3, 0), (4, 0), (5, 2), (6, 2)}, 10: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2)},
         11: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1)},
         12: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1), (1, 1)},
         13: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1), (1, 1), (3, 1), (8, 1)},
         14: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1), (1, 1), (3, 1), (8, 1)},
-        15: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1), (1, 1), (3, 1), (8, 1), (2, 1)}}
+        15: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1), (1, 1), (3, 1), (8, 1), (2, 1)},
+        16: {(0, 1), (3, 0), (4, 0), (5, 2), (6, 1), (6, 2), (7, 1), (1, 1), (3, 1), (8, 1), (2, 1), (5, 1)}}
 def recap(n_done):
     """the recap before chapter n_done + 1"""
     drop = TRIM.get(n_done, set())
-    blocks = [CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9, CH10, CH11, CH12, CH13, CH14, CH15][:n_done]
+    blocks = [CH1, CH2, CH3, CH4, CH5, CH6, CH7, CH8, CH9, CH10, CH11, CH12, CH13, CH14, CH15, CH16][:n_done]
     beats = [OPEN()] + [b for c, blk in enumerate(blocks) for i, b in enumerate(blk) if (c, i) not in drop]
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:
