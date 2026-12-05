@@ -11,6 +11,7 @@ import narration_jews_63 as NAR63
 import narration_jews_37 as NAR37
 import narration_jews_70 as NAR70
 import narration_jews_135 as NAR135
+import narration_jews_200 as NAR200
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -48,11 +49,12 @@ STORY = {
    "years":"AD 6–70","summary":"Judaea becomes a Roman province. Pilate governs, Caligula's statue is stopped, Agrippa I reigns briefly, and in AD 66 a great revolt breaks out. Vespasian takes Galilee, the city tears itself apart, and in AD 70 Titus burns the Temple and destroys Jerusalem."},
   {"year":135,"label":"AD 135","title":"Bar Kokhba revolt ends","era":"data/eras/135ad.json","file":"data/stories/jews/135ad.json",
    "years":"c. AD 72–135","summary":"Masada falls, the Temple tax goes to Jupiter, and sages at Yavneh begin a Judaism without a Temple. The diaspora rises under Trajan, Hadrian founds Aelia Capitolina, and the revolt of Simon bar Kosiba, Bar Kokhba, ends at Bethar. The province is renamed Syria Palaestina."},
-  {"year":200,"label":"AD 200","title":"The Mishnah",
-   "summary":"Coming soon. In Galilee the sages gather the oral law, and under Rabbi Judah the Prince it is written down as the Mishnah.",
-   "soon":{"title":"The Mishnah","text":"Next chapter coming soon. Jerusalem is closed to Jews and the province has a new name, but Jewish life goes on, above all in Galilee. How the sages' teaching becomes a book, the Mishnah, is where the next chapter begins.",
-     "hl":["sepphoris","tiberias"],"focus":{"c":[35.4,32.8],"k":7}}},
-  {"year":638,"label":"AD 638","title":"Arab conquest of Jerusalem"},
+  {"year":200,"label":"AD 200","title":"The Mishnah","era":"data/eras/200ad.json","file":"data/stories/jews/200ad.json",
+   "years":"c. AD 136–630","summary":"In Galilee the sages regather, and Rabbi Judah the Prince completes the Mishnah. Schools rise in Babylonia under the Sasanians, Dura's synagogue is painted, the empire turns Christian, and the two Talmuds are compiled. Synagogue floors show the zodiac; in 614 Persians take Jerusalem."},
+  {"year":638,"label":"AD 638","title":"Arab conquest of Jerusalem",
+   "summary":"Coming soon. Arab Muslim armies take Jerusalem, and the land and the Jews of the east come under the caliphs.",
+   "soon":{"title":"Arab conquest of Jerusalem","text":"Next chapter coming soon. The Persian war is over and Heraclius has brought the Cross back to Jerusalem. Far to the south, a new faith and a new army are rising in Arabia. How they take Jerusalem is where the next chapter begins.",
+     "hl":["jerusalem"],"focus":{"c":[37.5,30.5],"k":2.6}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -932,3 +934,72 @@ STOP135 = {
 }
 STOP135["quick"] = {"title":"Chapter 13 in brief", "ambient":"desert", "beats":NAR135.clean(NAR135.QUICK)}
 STOP135["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[135]}
+
+STOP200 = {
+ "story":"jews","year":200,"label":"AD 200","title":"The Mishnah",
+ "keyObjects":["usha","beitshearim","sepphoris","tiberias","jerusalem","dura","nehardea","sura","pumbedita","ctesiphon","sardis","beitalpha"],
+ "transitionIn":{"text":"About AD 200. In Galilee, Rabbi Judah the Prince and his circle complete the Mishnah. The chapter runs from the years after the Bar Kokhba war to the Persian capture of Jerusalem in 614.",
+   "title":"AD 200: The Mishnah","ambient":"desert","beats":NAR200.clean(NAR200.INTRO_BEATS)},
+ "transitionOut":{"to":638,"text":"Next: the Arab conquest of Jerusalem."},
+ "events":[
+  {"id":"mishnah","kicker":"A law in a book","title":"The Mishnah","date":"c. AD 200","cert":A,
+   "text":"In Galilee, Rabbi Judah the Prince and his circle gathered the rulings and disputes of the sages into the Mishnah: six orders in Hebrew, on farming, feasts, marriage, damages, the Temple and purity. It keeps the losing opinions beside the winning ones, under the names of the teachers.",
+   "why":"The Mishnah became the base of all later rabbinic study. The exact date, and how the text was fixed and handed on, are debated.",
+   "claims":[["The Mishnah was completed around AD 200 in the circle of Judah the Prince.",A,["mishnah","stemberger1996"]],
+             ["How and when it was fixed in writing is debated.",D,["stemberger1996"]]],
+   "src":["mishnah","stemberger1996","levine1989"],"objects":["sepphoris","beitshearim"],"focus":{"c":[35.28,32.75],"k":10},"hl":["sepphoris","beitshearim"]},
+  {"id":"patriarch","kicker":"A prince under Rome","title":"The patriarchs","date":"c. AD 150–429","cert":A,
+   "text":"For nearly three centuries the Jews of the land had a leader Rome accepted: the nasi, or patriarch, who lived in Galilee, sent envoys to the diaspora and collected a tax from it. Origen compared his power to a king's. In 415 the patriarch Gamaliel was demoted, and by 429 the office was gone.",
+   "why":"Rabbinic texts, Christian writers and Roman laws all speak of the patriarchs. How much real power they had, and when it began, is debated.",
+   "claims":[["The patriarchs led the Jews of the land under Rome until the early fifth century.",A,["goodblatt1994","cth168"]],
+             ["The scope of their power is debated.",D,["goodblatt1994","schwartz2001"]]],
+   "src":["origenafricanus","goodblatt1994","cth168","levine1989","schwartz2001"],"objects":["tiberias","sepphoris","usha"],"focus":{"c":[35.35,32.75],"k":9},"hl":["tiberias","sepphoris","usha"]},
+  {"id":"academies","kicker":"Under Persian kings","title":"The schools of Babylonia","date":"3rd–6th centuries AD","cert":A,
+   "text":"In Babylonia, home to Jews since the exile, Rav taught at Sura and Samuel at Nehardea in the third century, under the new Sasanian kings. After Nehardea was destroyed, Pumbedita took its place. An exilarch led the community. Their discussions became the Babylonian Talmud.",
+   "why":"The sages are known from the Talmud itself; the history of the schools comes largely from Sherira Gaon's letter of 987, written long after.",
+   "claims":[["Rav and Samuel led the sages of Babylonia in the third century.",A,["bavli","gafni1990"]],
+             ["The founding of the schools is told in Sherira's later chronicle.",T,["sherira"]]],
+   "src":["bavli","sherira","gafni1990"],"objects":["sura","pumbedita","nehardea","ctesiphon"],"focus":{"c":[44.0,32.7],"k":6},"hl":["sura","pumbedita","nehardea"]},
+  {"id":"dura","kicker":"A painted house","title":"The Dura-Europos synagogue","date":"AD 244/245–256","cert":A,
+   "text":"In a frontier town on the Euphrates, Jews rebuilt their synagogue in 244/245 and covered its walls with paintings of biblical stories: Moses and the Exodus, Ezekiel among the dry bones, Esther and Mordecai. Around 256 the Sasanians took the town; the synagogue had been filled with earth to strengthen the wall. It was found in 1932.",
+   "why":"The paintings show that Jews of this age used figurative art in a house of prayer. They are the oldest large cycle of biblical painting that survives.",
+   "claims":[["The synagogue was renovated in 244/245 and painted with biblical scenes.",A,["kraeling1956"]],
+             ["Dura fell to the Sasanians around 256.",A,["kraeling1956"]]],
+   "src":["kraeling1956","fine2005"],"objects":["dura"],"focus":{"c":[40.73,34.747],"k":9},"hl":["dura"]},
+  {"id":"julian","kicker":"AD 363","title":"Julian and the Temple","date":"AD 363","cert":A,
+   "text":"Constantine made Jerusalem a Christian city of churches and pilgrims. In 363 the emperor Julian, who had turned back to the old gods, ordered the Temple rebuilt. Ammianus says balls of fire burst from the foundations and the work stopped. Julian died in Persia that June.",
+   "why":"Ammianus was a contemporary and a pagan who admired Julian. Some historians link the fire to an earthquake in May 363.",
+   "claims":[["Julian ordered the Temple rebuilt in 363; the work stopped.",A,["ammianus23"]],
+             ["An earthquake has been proposed as the cause.",D,["russell1980"]]],
+   "src":["ammianus23","russell1980","eusebiusvc","bordeaux","wilken1992"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":10},"hl":["jerusalem"]},
+  {"id":"talmuds","kicker":"West and east","title":"Two Talmuds","date":"c. AD 400 and 500–600","cert":A,
+   "text":"The sages' discussions of the Mishnah were gathered twice: in Galilee around 400, as the Jerusalem Talmud, made mostly in Tiberias; and in Babylonia, as the much larger Babylonian Talmud, closed by tradition around 500 under Rav Ashi and Ravina.",
+   "why":"The Babylonian Talmud became the main text of later Jewish learning. Many scholars think its anonymous layers were edited after 500.",
+   "claims":[["The Jerusalem Talmud was compiled in Galilee around 400.",A,["yerushalmi","stemberger1996"]],
+             ["The Babylonian Talmud's final editing may be later than 500.",D,["halivni2013"]]],
+   "src":["yerushalmi","bavli","sherira","stemberger1996","halivni2013"],"objects":["tiberias","sura","pumbedita"],"focus":{"c":[39.5,32.8],"k":2.8},"hl":["tiberias","sura","pumbedita"]},
+  {"id":"floors","kicker":"Houses of prayer","title":"Synagogue floors","date":"4th–6th centuries AD","cert":A,
+   "text":"Across the land, Jews built synagogues with mosaic floors. At Hamat Tiberias and Sepphoris the zodiac surrounds the sun. At Beit Alpha, the craftsmen Marianos and Hanina laid the binding of Isaac, the zodiac and the Ark of the Law, in the reign of an emperor Justin. At Sardis a great hall became a synagogue.",
+   "why":"Roman law forbade new synagogues, yet many were built or rebuilt. What the zodiac meant to the worshippers is debated.",
+   "claims":[["Zodiac mosaics appear in several synagogues in the land.",A,["fine2005","hachlili2009"]],
+             ["Their meaning is debated.",D,["fine2005","hachlili2009"]]],
+   "src":["sukenik1932","hachlili2009","fine2005","weiss2005","magness2005","levine2005"],"objects":["beitalpha","sepphoris","tiberias","sardis"],"focus":{"c":[35.4,32.6],"k":8},"hl":["beitalpha","sepphoris","tiberias"]},
+  {"id":"persia614","kicker":"AD 614","title":"The Persians take Jerusalem","date":"AD 614–630","cert":A,
+   "text":"In the last great war between Rome and Persia, a Persian army took Jerusalem in 614 after a short siege. Many were killed, churches were damaged and the True Cross was carried off. Christian writers accuse Jews of siding with the Persians. Around 630 Heraclius brought the Cross back.",
+   "why":"The capture is certain. The Christian accounts are hostile and their death tolls are not usable; how far Jews took part is disputed.",
+   "claims":[["The Persians took Jerusalem in 614.",A,["sebeos","strategius"]],
+             ["Jewish involvement is disputed.",D,["horowitz1998","sivan2008"]]],
+   "src":["sebeos","strategius","theophanes","horowitz1998","sivan2008"],"objects":["jerusalem","ctesiphon"],"focus":{"c":[35.235,31.778],"k":9},"hl":["jerusalem"]},
+ ],
+ "explore":{
+  "key":["usha","beitshearim","sepphoris","tiberias","jerusalem","dura","nehardea","sura","pumbedita","ctesiphon","sardis","beitalpha"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":638, "title":"From Galilee to the Persian war",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR200.clean(NAR200.PLAY)}
+}
+STOP200["quick"] = {"title":"Chapter 14 in brief", "ambient":"desert", "beats":NAR200.clean(NAR200.QUICK)}
+STOP200["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[200]}

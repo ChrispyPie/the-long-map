@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, '..');
   ok('Chapter 1 has no recap', !J('data/stories/jews/1207bc.json').recap);
   let prev = 0;
   const lens = {};
-  for (const [n, y] of [[2, '1150'], [3, '1000'], [4, '930'], [5, '722'], [6, '701'], [7, '586'], [8, '538'], [9, '167'], [10, '63'], [11, '37'], [12, '70'], [13, '135']]){
+  for (const [n, y] of [[2, '1150'], [3, '1000'], [4, '930'], [5, '722'], [6, '701'], [7, '586'], [8, '538'], [9, '167'], [10, '63'], [11, '37'], [12, '70'], [13, '135'], [14, '200']]){
     const R = (J(`data/stories/jews/${y}${n >= 12 ? 'ad' : 'bc'}.json`).recap || {}).beats || [];
     const ms = R.reduce((s, b) => s + b.audioMs + b.pauseAfter, 0); lens[n] = ms;
     ok(`Ch${n} recap: ${R.length} lines, ${Math.round(ms / 1000)} s of voice`, R.length >= 2 && (ms > prev || n >= 10) && ms > 14000 && ms < 200000); prev = ms;
