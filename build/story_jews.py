@@ -17,6 +17,7 @@ import narration_jews_1099 as NAR1099
 import narration_jews_1517 as NAR1517
 import narration_jews_1665 as NAR1665
 import narration_jews_1882 as NAR1882
+import narration_jews_1917 as NAR1917
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -66,9 +67,11 @@ STORY = {
    "years":"1648–1840","summary":"After the massacres of 1648, Sabbatai Zevi is hailed as Messiah across the Jewish world, then converts to Islam in 1666. Small groups keep going up to the land: Judah the Pious and the Hurva, Tiberias rebuilt under Zahir al-Umar, the Hasidim and the Perushim. Napoleon fails at Acre, Egypt rules for a decade, and the Damascus libel of 1840 brings Jews in Europe to speak up."},
   {"year":1882,"label":"1882","title":"The first aliyah","era":"data/eras/1882ad.json","file":"data/stories/jews/1882ad.json",
    "years":"1881–1914","summary":"After the pogroms of 1881, young Jews from Russia and Romania found farming villages like Rishon LeZion and Zikhron Ya'akov, saved by Baron Rothschild. Ben-Yehuda revives spoken Hebrew, Herzl calls the Basel congress of 1897, and a second wave of pioneers founds Tel Aviv and the first kibbutz, while Arab opposition grows."},
-  {"year":1917,"label":"1917","title":"The Balfour Declaration",
-   "summary":"Coming soon. A British promise in the middle of a world war.",
-   "soon":{"title":"The Balfour Declaration","text":"Next chapter coming soon. In November 1917 Britain declares that it views with favour a national home for the Jewish people in Palestine, as its armies take the land from the Ottomans. What happens next is where the next chapter begins.",
+  {"year":1917,"label":"1917","title":"The Balfour Declaration","era":"data/eras/1917ad.json","file":"data/stories/jews/1917ad.json",
+   "years":"1914–1937","summary":"In the First World War Jews spy and fight for Britain, and in 1917 Britain promises a Jewish national home in Palestine and takes Jerusalem. The Mandate follows in 1920–1922, a third wave of pioneers arrives, riots in 1920, 1921 and 1929 (Hebron) mark a deepening conflict, and in 1937 the Peel Commission proposes to divide the land."},
+  {"year":1939,"label":"1939","title":"The White Paper",
+   "summary":"Coming soon. Britain limits Jewish immigration as war comes to Europe.",
+   "soon":{"title":"The White Paper","text":"Next chapter coming soon. In May 1939 Britain sharply limits Jewish immigration and land purchase in Palestine, just as the Jews of Europe face their gravest danger. What happens next is where the next chapter begins.",
      "hl":["jerusalem"],"focus":{"c":[35.0,31.8],"k":5}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
@@ -1337,3 +1340,64 @@ STOP1882 = {
 }
 STOP1882["quick"] = {"title":"Chapter 19 in brief", "ambient":"desert", "beats":NAR1882.clean(NAR1882.QUICK)}
 STOP1882["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1882]}
+
+STOP1917 = {
+ "story":"jews","year":1917,"label":"1917","title":"The Balfour Declaration",
+ "keyObjects":["jerusalem","zikhron","gallipoli","sanremo","telhai","joppa","hebron","haifa","telaviv"],
+ "transitionIn":{"text":"1917. In the middle of a world war, Britain promises a national home for the Jewish people in Palestine, and takes Jerusalem. The chapter runs from 1914 to the Peel plan of 1937.",
+   "title":"1917: The Balfour Declaration","ambient":"desert","beats":NAR1917.clean(NAR1917.INTRO_BEATS)},
+ "transitionOut":{"to":1939,"text":"Next: the White Paper."},
+ "events":[
+  {"id":'war',"kicker":'1914–1917',"title":'The war, Nili and the Legion',"date":'1914–1918',"cert":A,
+   "text":"When the Ottoman Empire joined the war, thousands of Jews with foreign passports were deported or left, and in April 1917 the Jews of Jaffa and Tel Aviv were expelled. Some Jews served Britain: the Zion Mule Corps at Gallipoli (1915), the Jewish battalions of the Royal Fusiliers, and the Nili spy ring of Aaron and Sarah Aaronsohn in Zikhron Ya'akov.",
+   "why":'Nili was controversial among Jews at the time, for fear of Ottoman reprisals.',
+   "claims":[["Ottoman expulsions of 1914–1917.",A,["segev2000","shapira2012"]],["The Zion Mule Corps and the Jewish battalions.",A,["jabotinsky1945"]],["The Nili ring.",A,["engle1959"]]],
+   "src":['segev2000', 'shapira2012', 'jabotinsky1945', 'engle1959'],"objects":['zikhron', 'gallipoli', 'telaviv'],"focus":{"c":[34.95, 32.4],"k":6},"hl":['zikhron', 'telaviv']},
+  {"id":'balfour',"kicker":'2 Nov 1917',"title":'The Balfour Declaration',"date":'1917',"cert":A,
+   "text":"Britain's Foreign Secretary wrote to Lord Rothschild that the government 'view with favour the establishment in Palestine of a national home for the Jewish people', provided nothing harmed 'the civil and religious rights of existing non-Jewish communities'. Jews celebrated it; Arab leaders opposed it from the start.",
+   "why":'It became part of the League of Nations Mandate in 1922.',
+   "claims":[["The text of the Declaration.",A,["balfour1917","stein1961"]],["Arab opposition from the start.",A,["porath1974"]]],
+   "src":['balfour1917', 'stein1961', 'schneer2010', 'porath1974'],"objects":['jerusalem'],"focus":{"c":[35.1, 31.9],"k":5},"hl":['jerusalem']},
+  {"id":'promises',"kicker":'1915–1916',"title":'Other British promises',"date":'1915–1916',"cert":D,
+   "text":"Letters from Sir Henry McMahon to Sharif Hussein of Mecca promised support for Arab independence, with exceptions. The secret Sykes-Picot agreement with France divided the region. Whether the McMahon letters included Palestine has been argued over ever since; Britain said they did not.",
+   "why":'Arab nationalists saw the Balfour Declaration as a broken promise.',
+   "claims":[["The McMahon-Hussein letters and Sykes-Picot.",A,["kedourie1976","schneer2010"]],["Whether Palestine was included.",D,["kedourie1976","schneer2010"]]],
+   "src":['kedourie1976', 'schneer2010'],"objects":['damascus', 'jerusalem'],"focus":{"c":[38.0, 30.0],"k":2.4},"hl":['damascus']},
+  {"id":'allenby',"kicker":'Dec 1917',"title":'Allenby in Jerusalem',"date":'1917',"cert":A,
+   "text":'British and Commonwealth troops took Beersheba and Gaza in autumn 1917, and Jerusalem surrendered on 9 December. Two days later General Allenby entered the Old City on foot through the Jaffa Gate.',
+   "why":'Four centuries of Ottoman rule in Jerusalem ended.',
+   "claims":[["The capture of Jerusalem in December 1917.",A,["grainger2006","segev2000"]]],
+   "src":['grainger2006', 'segev2000'],"objects":['jerusalem', 'beersheba', 'gaza'],"focus":{"c":[34.9, 31.6],"k":6},"hl":['jerusalem']},
+  {"id":'mandate',"kicker":'1920–1922',"title":'San Remo and the Mandate',"date":'1920–1922',"cert":A,
+   "text":'At San Remo in April 1920 the Allies gave Britain the mandate for Palestine; the League of Nations approved it in July 1922, with the Balfour Declaration in its text. The land east of the Jordan became the emirate of Transjordan, where the national home clauses did not apply.',
+   "why":'The first British census, in 1922, counted about 84,000 Jews among about 752,000 people.',
+   "claims":[["San Remo and the Mandate.",A,["sanremo1920","mandate1922"]],["Transjordan set apart.",A,["mandate1922"]],["The 1922 census.",A,["barron1923"]]],
+   "src":['sanremo1920', 'mandate1922', 'barron1923'],"objects":['sanremo', 'jerusalem'],"focus":{"c":[20.0, 38.0],"k":1.6},"hl":['sanremo']},
+  {"id":'riots',"kicker":'1920–1921',"title":'Tel Hai and the first riots',"date":'1920–1921',"cert":A,
+   "text":'Joseph Trumpeldor and seven others were killed at Tel Hai in March 1920. Riots in Jerusalem at Nebi Musa (April 1920) and in Jaffa (May 1921) killed Jews and Arabs; the Haycraft inquiry counted 47 Jews and 48 Arabs dead in 1921, most Arabs killed by police and troops.',
+   "why":'The Jewish community began to build its own defence, the Haganah (1920).',
+   "claims":[["Tel Hai and the riots of 1920–1921.",A,["segev2000","porath1974","haycraft1921"]],["The Haganah was founded in 1920.",A,["shapira2012"]]],
+   "src":['segev2000', 'porath1974', 'haycraft1921', 'shapira2012'],"objects":['telhai', 'joppa', 'jerusalem'],"focus":{"c":[35.2, 32.4],"k":5},"hl":['telhai', 'joppa']},
+  {"id":'hebron1929',"kicker":'Aug 1929',"title":'1929 and Hebron',"date":'1929',"cert":A,
+   "text":'A dispute over Jewish prayer at the Western Wall led to riots across the land in August 1929. In Hebron 67 Jews were killed; Arab families sheltered many others. The Shaw Commission counted 133 Jews and 116 Arabs killed that week, most Arabs by police and troops.',
+   "why":"Hillel Cohen calls 1929 'year zero' of the Arab-Jewish conflict.",
+   "claims":[["The riots of 1929 and the Hebron massacre.",A,["shaw1930","segev2000","cohen2015"]],["Arab rescuers in Hebron.",A,["segev2000","cohen2015"]]],
+   "src":['shaw1930', 'segev2000', 'cohen2015'],"objects":['hebron', 'jerusalem', 'safed'],"focus":{"c":[35.2, 31.8],"k":6},"hl":['hebron']},
+  {"id":'peel',"kicker":'1936–1937',"title":'The Arab revolt and the Peel plan',"date":'1936–1937',"cert":A,
+   "text":'Jewish refugees from Nazi Germany arrived in growing numbers. In 1936 the Arab Higher Committee called a general strike, which became a revolt. In July 1937 the Peel Commission proposed partition: a small Jewish state, an Arab state joined to Transjordan, and a British zone around Jerusalem.',
+   "why":'The Zionist Congress agreed to negotiate after a bitter debate; the Arab Higher Committee rejected the plan.',
+   "claims":[["The Arab revolt and the Peel proposal.",A,["peel1937","segev2000"]],["The responses to the plan.",A,["shapira2012","porath1974"]]],
+   "src":['peel1937', 'segev2000', 'shapira2012'],"objects":['jerusalem', 'haifa', 'joppa'],"focus":{"c":[35.1, 32.2],"k":5},"hl":['jerusalem', 'haifa']},
+ ],
+ "explore":{
+  "key":["jerusalem","zikhron","gallipoli","sanremo","telhai","joppa","hebron","haifa","telaviv"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1939, "title":"From the Balfour Declaration to the Peel plan",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR1917.clean(NAR1917.PLAY)}
+}
+STOP1917["quick"] = {"title":"Chapter 20 in brief", "ambient":"desert", "beats":NAR1917.clean(NAR1917.QUICK)}
+STOP1917["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1917]}
