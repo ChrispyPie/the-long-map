@@ -491,6 +491,16 @@ UNTIL = {
     "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
     "herodium": 135,        # last held by the Bar Kokhba rebels
     "bethar": 135,          # fell in AD 135
+    # peoples whose name had left the map (their label would be an anachronism later)
+    "mycenaeans": -1100,    # the palace societies of Greece were gone by c. 1100 BC
+    "seapeoples": -1150,    # last named in the reign of Ramesses III (c. 1180s-1150s BC)
+    "shasu": -1100,         # the Egyptian term fades from the texts after the 20th dynasty
+    "canaanites": -1000,    # the Late Bronze Canaanite city-state world ended in Iron I
+    "arameans": -732,       # the last great Aramean kingdom, Damascus, fell to Assyria in 732 BC
+    "israelk": -722,        # the northern kingdom fell to Assyria in 722 BC
+    "philistines": -604,    # Ashkelon and Ekron destroyed by Nebuchadnezzar in 604 BC; the Philistines vanish as a people
+    "ammon": -582,          # Ammon and Moab subdued by Nebuchadnezzar in 582 BC (Josephus, Ant. 10.181)
+    "moab": -582,
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
