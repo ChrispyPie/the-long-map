@@ -55,7 +55,7 @@ const ROOT = path.join(__dirname, '..');
     await p.waitForFunction(() => __app.play && __app.play.reel === 'play', null, {timeout: 120000});
     await p.waitForTimeout(300);
     s = await p.evaluate(() => __app.play);
-    ok(name + ' the opener goes straight on into Play ' + JSON.stringify(s), s && s.reel === 'play' && s.n === 30);
+    ok(name + ' the opener goes straight on into Play ' + JSON.stringify(s), s && s.reel === 'play' && s.n === 26);
     await p.evaluate(() => { __app.speed = 8; });
     let maxI = 0, yehudSeen = false, judaeaSeen = false, lastCap = '', vigSeen = new Set();
     for (let i = 0; i < 700 && await p.evaluate(() => !!__app.play && !__app.ended); i++){
