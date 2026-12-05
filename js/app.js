@@ -135,7 +135,8 @@ function fit(){
   projection.fitExtent([[6,6],[w-6,h-6]], VIEW);
   if (!PL && w > 20 && h > 20){ PL = d3.geoConicConformal().parallels(projection.parallels()).rotate(projection.rotate()).scale(projection.scale()).translate(projection.translate()); pathL = d3.geoPath(PL); }
   if (PL){ const sg = projection.scale() / PL.scale(), [pt0, pt1] = projection.translate(), [lt0, lt1] = PL.translate();
-  gLand.attr('transform', sg === 1 && pt0 === lt0 && pt1 === lt1 ? null : `translate(${pt0 - sg * lt0},${pt1 - sg * lt1}) scale(${sg})`); }
+  const xf = sg === 1 && pt0 === lt0 && pt1 === lt1 ? null : `translate(${pt0 - sg * lt0},${pt1 - sg * lt1}) scale(${sg})`;
+  gLand.attr('transform', xf); }
   svg.attr('viewBox', `0 0 ${w} ${h}`);
   // pan as far as the world map goes (data/world.json "bounds"); zoom out until it fits the screen
   const [W, S, E, N] = WORLD.bounds, a = projection([W, N]), b = projection([E, N]), c = projection([W, S]), d = projection([E, S]), m = projection([(W + E) / 2, S]);
@@ -223,6 +224,7 @@ let LAND_DRAWN = false;
 function redraw(){
   // land paths only once (later fits move them with gLand's transform); zones, routes and effects every time
   if (!LAND_DRAWN && pathL){ gLand.selectAll('path:not(.nogeo)').attr('d', pathL); LAND_DRAWN = true; }
+  if (landClip.datum()) landClip.attr('d', path);   // redrawn, not moved: a moved clip is not always repainted
   [gZones, gFx, gLines].forEach(g => g.selectAll('path:not(.nogeo)').attr('d', path));
   scaleMarks();
 }
@@ -321,7 +323,11 @@ function scaleBar(){
   txt.textContent = (km >= 1 ? km.toLocaleString('en') + ' km' : Math.round(km * 1000) + ' m') + ' · ' + mis + ' mi';
 }
 svg.call(zoom).on('dblclick.zoom', null);
-svg.append('defs').html('<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6"/></filter>');
+svg.append('defs').html('<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0.6"/></filter>' +
+  '<clipPath id="landclip" clipPathUnits="userSpaceOnUse"><path class="lclip"/></clipPath>');
+// the area shapes (zones) stop at the coast: their outlines are drawn by hand and often reach a little into the sea.
+// The clip is the Near East land in the frozen land projection (PL), moved with the land layer (fit)
+const landClip = svg.select('#landclip path');
 
 async function getJSON(u){ if (!cache[u]) cache[u] = fetch(u).then(r => { if (!r.ok) throw new Error(u+' '+r.status); return r.json(); }); return cache[u]; }
 
@@ -2231,6 +2237,7 @@ async function atlasOpen(w){
   if (tcfg && tcfg.grid && near1(tcfg.grid.parallels, projection.parallels()) && near1(tcfg.grid.rotate, projection.rotate())) addRelief(tcfg);
   const baseLand = rewindAll(d3.feature(base, o.land));
   gLand.append('path').datum(baseLand).attr('class','land');
+  landClip.datum(baseLand);
   const lakes = smoothGeo(rewindAll(d3.feature(base, o.lakes))).features;
   gLand.selectAll('path.lake').data(lakes).join('path').attr('class','lake');
   lakes.forEach(f => (LAKES[f.properties.name] = LAKES[f.properties.name] || []).push(f));
