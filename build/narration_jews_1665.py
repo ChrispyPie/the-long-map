@@ -182,5 +182,5 @@ QUICK_KEYS = [_k(t) for t in ["In sixteen forty eight", "In sixteen sixty five, 
     "In the next decades"]]
 QUICK, QUICK_FROM = _quick.build(__import__(__name__), "Chapter 18 in brief", QUICK_KEYS,
     ("Chapter Eighteen, in two minutes.", [fo(MED,1.3)]),
-    )
+    steps_map={_k("In eighteen forty, in Damascus"): [_k("In eighteen thirty one"), _k("Moses Montefiore")]})
 QUICK[-1]["pauseAfter"] = 2000
