@@ -959,12 +959,13 @@ function arrow(layer, coords, cls, ms, label){
   const g = layer.append('g').attr('class', 'arrow ' + cls);
   const casing = g.append('path').attr('class','casing');     // a soft light edge so the route reads on any relief
   const line = g.append('path').attr('class','shaft');
+  const march = g.append('path').attr('class','march');   // marching dots along a finished route (CSS, only while a film plays)
   const tip = g.append('g').attr('class','tip'); tip.append('path').attr('class','nogeo').attr('d','M-11 -7 L3 0 L-11 7 L-8 0 z');
   const head = ms ? g.append('g').attr('class','tip head').datum({a: coords[0], b: coords[1]}) : null;   // a glow that leads the line while it is drawn
   if (head) head.append('circle').attr('class','nogeo').attr('r', 7);
   const place = (el, d) => { const a = projection(d.a), b = projection(d.b); el.attr('transform', `translate(${b[0]},${b[1]}) rotate(${Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI}) scale(${1/K})`); };
   const set = f => { const c = partial(coords, Math.max(0.001, f)), geo = {type:'Feature', geometry:{type:'LineString', coordinates:c}};
-    casing.datum(geo).attr('d', path); line.datum(geo).attr('d', path); const d = {a:c[c.length-2], b:c[c.length-1]}; tip.datum(d); place(tip, d);
+    casing.datum(geo).attr('d', path); line.datum(geo).attr('d', path); if (f >= 1) march.datum(geo).attr('d', path); const d = {a:c[c.length-2], b:c[c.length-1]}; tip.datum(d); place(tip, d);
     if (head){ head.datum(d); place(head, d); head.style('opacity', f >= 1 ? 0 : 1); } };
   let lab = null;
   if (label){ lab = gFxTop.append('g').attr('class','fxm fxlab ' + cls).datum({pt: coords[Math.floor(coords.length/2)]}); lab.append('text').attr('y', -7).text(label); }
