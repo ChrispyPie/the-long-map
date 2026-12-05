@@ -13,6 +13,7 @@ import narration_jews_70 as NAR70
 import narration_jews_135 as NAR135
 import narration_jews_200 as NAR200
 import narration_jews_638 as NAR638
+import narration_jews_1099 as NAR1099
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -54,10 +55,12 @@ STORY = {
    "years":"c. AD 136–630","summary":"In Galilee the sages regather, and Rabbi Judah the Prince completes the Mishnah. Schools rise in Babylonia under the Sasanians, Dura's synagogue is painted, the empire turns Christian, and the two Talmuds are compiled. Synagogue floors show the zodiac; in 614 Persians take Jerusalem."},
   {"year":638,"label":"AD 638","title":"Umar in Jerusalem","era":"data/eras/638ad.json","file":"data/stories/jews/638ad.json",
    "years":"AD 634–1098","summary":"Arab Muslim armies take the land, and Jerusalem surrenders by treaty. Jews may live in the city again, as protected but lower dhimmis. The Dome of the Rock rises on the mount, the geonim lead from Baghdad, Masoretes in Tiberias point the Bible, and the Cairo Geniza keeps the letters of a Mediterranean world, until the Seljuk Turks come."},
-  {"year":1099,"label":"1099","title":"The Crusaders take Jerusalem",
-   "summary":"Coming soon. The armies of the First Crusade reach Jerusalem.",
-   "soon":{"title":"The Crusaders take Jerusalem","text":"Next chapter coming soon. In 1098 the Fatimids took Jerusalem back from the Seljuk Turks. Now a Frankish army, called to a holy war in Europe, is marching on the city. What happens at its walls is where the next chapter begins.",
-     "hl":["jerusalem"],"focus":{"c":[35.235,31.777],"k":7}}},
+  {"year":1099,"label":"1099","title":"The Crusaders take Jerusalem","era":"data/eras/1099ad.json","file":"data/stories/jews/1099ad.json",
+   "years":"1095–1291","summary":"Crusading bands destroy Jewish communities in the Rhineland, and in 1099 the Franks take Jerusalem, killing Muslims and Jews. Jews are barred from the city of the Latin kingdom. Maimonides sails to Acre, Saladin retakes Jerusalem in 1187 and Jews return, Nahmanides finds a ruined city in 1267, and in 1291 Acre falls to the Mamluks."},
+  {"year":1517,"label":"1517","title":"The Ottomans arrive",
+   "summary":"Coming soon. The Mamluk centuries, and the Ottoman conquest of the land.",
+   "soon":{"title":"The Ottomans arrive","text":"Next chapter coming soon. In 1291 the last Crusader city fell, and the land is ruled from Cairo by the Mamluk sultans. How Jews live under them, and how a new empire from the north takes the land in 1516 and 1517, is where the next chapter begins.",
+     "hl":["jerusalem"],"focus":{"c":[33.5,31.5],"k":3.5}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -1075,3 +1078,68 @@ STOP638 = {
 }
 STOP638["quick"] = {"title":"Chapter 15 in brief", "ambient":"desert", "beats":NAR638.clean(NAR638.QUICK)}
 STOP638["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[638]}
+
+STOP1099 = {
+ "story":"jews","year":1099,"label":"1099","title":"The Crusaders take Jerusalem",
+ "keyObjects":["mainz","worms","speyer","jerusalem","akko","ashkelon","tyre","hattin","fustat"],
+ "transitionIn":{"text":"July 1099. The armies of the First Crusade storm Jerusalem. The chapter runs from the call to crusade in 1095 to the fall of Acre in 1291.",
+   "title":"1099: The Crusaders take Jerusalem","ambient":"desert","beats":NAR1099.clean(NAR1099.INTRO_BEATS)},
+ "transitionOut":{"to":1517,"text":"Next: the Mamluks, and the Ottomans."},
+ "events":[
+  {"id":"rhineland","kicker":"Spring 1096","title":"The Rhineland","date":"May–June 1096","cert":A,
+   "text":"Bands of crusaders on their way east attacked the Jewish communities of the Rhineland. At Speyer the bishop protected most Jews; at Worms and Mainz the communities were destroyed. Jews were offered baptism or death; many chose death, some killing their own families first. In 1097 Henry IV let the forcibly baptised return to Judaism.",
+   "why":"The Hebrew chronicles of 1096 made these martyrs a lasting memory, recited in prayer. Latin writers like Albert of Aachen confirm the attacks.",
+   "claims":[["Crusaders destroyed the Jewish communities of Worms and Mainz in 1096.",A,["hebrewchronicles","albertaachen","chazan1987"]]],
+   "src":["hebrewchronicles","albertaachen","chazan1987"],"objects":["mainz","worms","speyer"],"focus":{"c":[8.35,49.7],"k":9},"hl":["mainz","worms","speyer"]},
+  {"id":"fall1099","kicker":"15 July 1099","title":"Jerusalem falls","date":"June–July 1099","cert":A,
+   "text":"After a siege of about five weeks, the crusaders broke into Jerusalem, held by a Fatimid garrison with Jewish help. Christian and Muslim writers describe a massacre of Muslims. Ibn al-Qalanisi reports that the synagogue was burned with Jews inside. Geniza letters tell of Jewish captives and Torah scrolls ransomed by the Jews of Ascalon and Egypt.",
+   "why":"The fall is certain; the chroniclers' death tolls are not reliable, and how many Jews died is unknown.",
+   "claims":[["Jerusalem fell to the crusaders on 15 July 1099.",A,["gestafrancorum","ibnathir"]],
+             ["Death tolls in the chronicles are disputed.",D,["asbridge2004"]]],
+   "src":["gestafrancorum","ibnqalanisi","ibnathir","goitein1952","asbridge2004"],"objects":["jerusalem","ashkelon"],"focus":{"c":[35.235,31.778],"k":10},"hl":["jerusalem"]},
+  {"id":"latinkingdom","kicker":"1099–1187","title":"A Frankish kingdom","date":"1099–1187","cert":A,
+   "text":"The Franks founded the Kingdom of Jerusalem. Jews and Muslims were barred from living in the holy city. Jews lived on in Tyre, Acre, Ascalon and Galilee as dyers, glassmakers, merchants and doctors. Around 1170 Benjamin of Tudela found a few Jewish dyers by the Tower of David.",
+   "why":"Prawer's study gathers the scattered evidence; Benjamin's numbers differ between manuscripts.",
+   "claims":[["Jews were barred from living in Crusader Jerusalem.",A,["prawer1988"]],
+             ["Benjamin of Tudela's figures vary between manuscripts.",D,["prawer1988"]]],
+   "src":["prawer1988","benjamintudela"],"objects":["jerusalem","akko","tyre","ashkelon"],"focus":{"c":[35.1,32.4],"k":7},"hl":["akko","tyre","jerusalem"]},
+  {"id":"secondcrusade","kicker":"1146–1147","title":"The Second Crusade","date":"1146–1147","cert":A,
+   "text":"When a second crusade was preached, a monk named Radulf stirred up attacks on Jews in the Rhineland. Bernard of Clairvaux, the crusade's great preacher, came to stop him. Ephraim of Bonn recorded the danger and the rescue.",
+   "why":"Bernard's intervention is remembered in Jewish and Christian sources alike.",
+   "claims":[["Bernard of Clairvaux opposed the attacks on Jews in 1146.",A,["ephraimbonn","chazan1987"]]],
+   "src":["ephraimbonn","chazan1987"],"objects":["mainz","worms"],"focus":{"c":[8.35,49.7],"k":8},"hl":["mainz"]},
+  {"id":"maimonides","kicker":"1138–1204","title":"Maimonides","date":"1165 in the land","cert":A,
+   "text":"Moses ben Maimon was born in Córdoba. His family fled the Almohads, and in 1165 he sailed to Acre, visited Jerusalem and Hebron, and settled in Fustat, where he served as court doctor and led the Jews of Egypt. He wrote the Mishneh Torah, a code of all Jewish law, and the Guide for the Perplexed.",
+   "why":"His works shaped Jewish law and thought ever after; many of his own letters survive in the Cairo Geniza.",
+   "claims":[["Maimonides came to Acre in 1165 and settled in Fustat.",A,["kraemer2008"]]],
+   "src":["kraemer2008","goitein1967"],"objects":["akko","jerusalem","hebron","fustat"],"focus":{"c":[33.5,31.2],"k":4},"hl":["akko","fustat"]},
+  {"id":"saladin","kicker":"1187","title":"Hattin, and Saladin in Jerusalem","date":"July–October 1187","cert":A,
+   "text":"Saladin destroyed the army of the Kingdom of Jerusalem at Hattin in July 1187 and took Jerusalem by surrender in October. Jews could live in the city again; the poet al-Harizi later praised Saladin for calling them back, and found communities from Ascalon, North Africa and France.",
+   "why":"Saladin's taking of the city, without a general massacre, was remembered in contrast to 1099.",
+   "claims":[["Saladin took Jerusalem in October 1187.",A,["ibnathir","lyons1982"]],
+             ["Jews resettled in Jerusalem after 1187.",A,["prawer1988","harizi"]]],
+   "src":["ibnathir","lyons1982","harizi","prawer1988"],"objects":["hattin","jerusalem"],"focus":{"c":[35.35,32.3],"k":7},"hl":["hattin","jerusalem"]},
+  {"id":"nahmanides","kicker":"1267","title":"Nahmanides in Jerusalem","date":"1267","cert":A,
+   "text":"Rabbis from France and England settled in the land around 1211 (later memory says three hundred). In 1267 Nahmanides, the leading rabbi of Catalonia, reached Jerusalem after the Mongol raids. He wrote to his son that the city was desolate, with hardly any Jews, and set up a synagogue in a ruined house.",
+   "why":"His letter is a rare eyewitness view of Jerusalem in that decade.",
+   "claims":[["Nahmanides set up a synagogue in Jerusalem in 1267.",A,["nahmanides1267"]],
+             ["The 'three hundred rabbis' is a later number.",T,["prawer1988"]]],
+   "src":["nahmanides1267","prawer1988"],"objects":["jerusalem","akko"],"focus":{"c":[35.235,31.778],"k":10},"hl":["jerusalem"]},
+  {"id":"acre1291","kicker":"1291","title":"The fall of Acre","date":"1291","cert":A,
+   "text":"The Mamluk sultans of Egypt, slave soldiers who had become rulers, took the Frankish towns one by one. In 1291 Acre fell, ending the Crusader states in the land. For more than two centuries the land was ruled from Cairo.",
+   "why":"After 1291 the Mamluks razed much of the coast so that the Franks could not return.",
+   "claims":[["The Mamluks took Acre in 1291.",A,["holt1986"]]],
+   "src":["holt1986"],"objects":["akko","fustat"],"focus":{"c":[35.08,32.93],"k":9},"hl":["akko"]},
+ ],
+ "explore":{
+  "key":["mainz","worms","speyer","jerusalem","akko","ashkelon","tyre","hattin","fustat"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1517, "title":"From the Rhineland to the fall of Acre",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR1099.clean(NAR1099.PLAY)}
+}
+STOP1099["quick"] = {"title":"Chapter 16 in brief", "ambient":"desert", "beats":NAR1099.clean(NAR1099.QUICK)}
+STOP1099["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1099]}

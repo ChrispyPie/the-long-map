@@ -488,6 +488,34 @@ VIGNETTES = {
             {'line': 'Now a Frankish army', 'src': 'images/vignettes/c15-franks.webp', 'alt': 'A long column of knights with red-cross shields marching on a hill road toward a walled city', 'caption': 'A Frankish army on the march (impression)'},
         ],
     },
+    "jews-1099": {
+        "intro": [
+            {'line': 'The Long Map. The Story of the Jews. The Crusaders take Jerusalem.', 'src': 'images/vignettes/c16-title.webp', 'alt': 'Knights with ladders and a wooden siege tower against the walls of a burning city at sunset', 'caption': 'The siege of Jerusalem, 1099 (impression)'},
+            {'line': 'It is the summer of the year', 'src': 'images/vignettes/c16-title.webp', 'alt': 'Knights with ladders and a wooden siege tower against the walls of a burning city at sunset', 'caption': 'The siege of Jerusalem, 1099 (impression)'},
+            {'line': 'Muslims and Jews in the city', 'src': 'images/vignettes/c16-rhineland.webp', 'alt': 'Families with bundles hurrying along a river street of half-timbered houses toward a Romanesque cathedral at dusk', 'caption': "Jews of a Rhineland town seek the bishop's protection, 1096 (impression)"},
+            {'line': 'This chapter covers almost', 'src': 'images/vignettes/c16-acre.webp', 'alt': 'A small sailing ship with a lateen sail approaching a walled harbour city', 'caption': 'Arriving at Acre (impression)'},
+            {'line': 'Our witnesses are', 'src': 'images/vignettes/c15-geniza-plate.webp', 'alt': 'Sepia archival photograph of a long room with tables and boxes heaped with old manuscript fragments', 'caption': 'Sorting Cairo Geniza fragments in Cambridge, c. 1898 · public domain', 'photo': True},
+        ],
+        "play": [
+            {'line': 'In the year ten ninety five', 'src': 'images/vignettes/c15-franks.webp', 'alt': 'A long column of knights with red-cross shields marching on a hill road toward a walled city', 'caption': 'A Frankish army on the march (impression)'},
+            {'line': 'In the spring of ten ninety six', 'src': 'images/vignettes/c16-rhineland.webp', 'alt': 'Families with bundles hurrying along a river street of half-timbered houses toward a Romanesque cathedral at dusk', 'caption': "Jews of a Rhineland town seek the bishop's protection, 1096 (impression)"},
+            {'line': 'At Speyer the bishop', 'src': 'images/vignettes/c16-worms-plate.webp', 'alt': 'Sepia photograph of a vaulted medieval synagogue hall with tall windows and wooden benches', 'caption': 'The old synagogue of Worms (first built 1034), photographed in 1921 · public domain', 'photo': True},
+            {'line': 'Others are baptised by force', 'src': 'images/vignettes/c16-worms-plate.webp', 'alt': 'Sepia photograph of a vaulted medieval synagogue hall with tall windows and wooden benches', 'caption': 'The old synagogue of Worms (first built 1034), photographed in 1921 · public domain', 'photo': True},
+            {'line': 'The main armies cross', 'src': 'images/vignettes/c15-franks.webp', 'alt': 'A long column of knights with red-cross shields marching on a hill road toward a walled city', 'caption': 'A Frankish army on the march (impression)'},
+            {'line': 'The Fatimid garrison', 'src': 'images/vignettes/c16-title.webp', 'alt': 'Knights with ladders and a wooden siege tower against the walls of a burning city at sunset', 'caption': 'The siege of Jerusalem, 1099 (impression)'},
+            {'line': 'Letters found in the Cairo Geniza', 'src': 'images/vignettes/c15-geniza-plate.webp', 'alt': 'Sepia archival photograph of a long room with tables and boxes heaped with old manuscript fragments', 'caption': 'Sorting Cairo Geniza fragments in Cambridge, c. 1898 · public domain', 'photo': True},
+            {'line': 'Jews go on living', 'src': 'images/vignettes/c16-dyers.webp', 'alt': 'Dyers lifting blue and red cloth from stone vats below a great citadel', 'caption': 'Jewish dyers in Jerusalem (impression)'},
+            {'line': 'Around the year eleven seventy', 'src': 'images/vignettes/c16-dyers.webp', 'alt': 'Dyers lifting blue and red cloth from stone vats below a great citadel', 'caption': 'Jewish dyers in Jerusalem (impression)'},
+            {'line': 'Moses son of Maimon', 'src': 'images/vignettes/c16-acre.webp', 'alt': 'A small sailing ship with a lateen sail approaching a walled harbour city', 'caption': 'Arriving at Acre (impression)'},
+            {'line': 'He visits Jerusalem and Hebron', 'src': 'images/vignettes/c15-fustat.webp', 'alt': 'A riverside market with merchants in turbans, bales and jars, sailing boats on the Nile', 'caption': 'Fustat on the Nile (impression)'},
+            {'line': 'He writes a code', 'src': 'images/vignettes/c16-rambam-plate.webp', 'alt': 'Sepia photograph of a manuscript page in Hebrew script', 'caption': "A page in Maimonides' own hand, from the Cairo Geniza · Cambridge University Library, public domain", 'photo': True},
+            {'line': 'In Egypt and Syria a new ruler', 'src': 'images/vignettes/c16-hattin-plate.webp', 'alt': 'Sepia photograph of a double-topped hill above a grassy field', 'caption': 'The Horns of Hattin · photo Zeromancer44, CC BY-SA 3.0', 'photo': True},
+            {'line': 'In October he takes', 'src': 'images/vignettes/c16-saladin.webp', 'alt': 'A mounted army with yellow banners entering a city gate while townspeople leave with carts', 'caption': 'Jerusalem changes hands, 1187 (impression)'},
+            {'line': 'Jews may live in the city again', 'src': 'images/vignettes/c16-saladin.webp', 'alt': 'A mounted army with yellow banners entering a city gate while townspeople leave with carts', 'caption': 'Jerusalem changes hands, 1187 (impression)'},
+            {'line': 'In the year twelve sixty seven', 'src': 'images/vignettes/c16-nahmanides.webp', 'alt': 'An old rabbi and a few men setting up a wooden cabinet and lamp in a ruined vaulted house', 'caption': "Nahmanides' synagogue in a ruined house (impression)"},
+            {'line': 'He gathers a congregation', 'src': 'images/vignettes/c16-nahmanides.webp', 'alt': 'An old rabbi and a few men setting up a wooden cabinet and lamp in a ruined vaulted house', 'caption': "Nahmanides' synagogue in a ruined house (impression)"},
+        ],
+    },
     "jews-37": {
         "intro": [
             {"line": "The Long Map. The Story of the Jews. Herod the King.", "src": "images/vignettes/c11-title.webp", "alt": "A huge stone platform under construction on a hill, with scaffolding, ramps, a wooden crane and a tall rectangular sanctuary rising in the middle", "caption": "Herod's Temple mount being built (impression)", "fx": "dust"},
@@ -574,5 +602,5 @@ def _auto_quick(prefix, M):
         hit = [v for where in ("intro", "play") for v in reels.get(where, []) if orig.startswith(v["line"])]
         if hit: out.append(dict(hit[0], line=M.speech(b)))
     reels["quick"] = out
-import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70, narration_jews_135 as _n135, narration_jews_200 as _n200, narration_jews_638 as _n638
-_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70); _auto_quick("jews-135", _n135); _auto_quick("jews-200", _n200); _auto_quick("jews-638", _n638)
+import narration_jews_1000 as _n1000, narration_jews_930 as _n930, narration_jews_722 as _n722, narration_jews_701 as _n701, narration_jews_586 as _n586, narration_jews_538 as _n538, narration_jews_167 as _n167, narration_jews_63 as _n63, narration_jews_37 as _n37, narration_jews_70 as _n70, narration_jews_135 as _n135, narration_jews_200 as _n200, narration_jews_638 as _n638, narration_jews_1099 as _n1099
+_auto_quick("jews-1000", _n1000); _auto_quick("jews-930", _n930); _auto_quick("jews-722", _n722); _auto_quick("jews-701", _n701); _auto_quick("jews-586", _n586); _auto_quick("jews-538", _n538); _auto_quick("jews-167", _n167); _auto_quick("jews-63", _n63); _auto_quick("jews-37", _n37); _auto_quick("jews-70", _n70); _auto_quick("jews-135", _n135); _auto_quick("jews-200", _n200); _auto_quick("jews-638", _n638); _auto_quick("jews-1099", _n1099)

@@ -367,6 +367,23 @@ S = {
  "goitein1967": ('scholarship', 'Goitein, S. D. (1967–1993). A Mediterranean Society: The Jewish Communities of the Arab World as Portrayed in the Documents of the Cairo Geniza. 6 vols. Berkeley: University of California Press.', 'https://en.wikipedia.org/wiki/Cairo_Geniza', 'search'),
  "reif2000": ('scholarship', "Reif, S. C. (2000). A Jewish Archive from Old Cairo: The History of Cambridge University's Genizah Collection. Richmond: Curzon.", 'https://en.wikipedia.org/wiki/Cairo_Geniza', 'search'),
  "yahya": ('primary', "Yahya ibn Sa'id al-Antaki (Yahya of Antioch), History, on the decrees of the Fatimid caliph al-Hakim and the destruction of the Church of the Holy Sepulchre in 1009; eleventh century.", 'https://en.wikipedia.org/wiki/Yahya_of_Antioch', 'search'),
+ "chazan1987": ('scholarship', 'Chazan, R. (1987). European Jewry and the First Crusade. Berkeley: University of California Press.', 'https://en.wikipedia.org/wiki/Rhineland_massacres', 'search'),
+ "hebrewchronicles": ('primary', 'The Hebrew chronicles of 1096 (Solomon bar Samson, the Mainz Anonymous, Eliezer bar Nathan), written in the twelfth century. Trans. S. Eidelberg, The Jews and the Crusaders (Madison, 1977).', 'https://en.wikipedia.org/wiki/Rhineland_massacres', 'search'),
+ "albertaachen": ('primary', 'Albert of Aachen, History of the Journey to Jerusalem (Historia Ierosolimitana), books 1 and 6, early twelfth century. Ed. and trans. S. B. Edgington (Oxford, 2007).', 'https://en.wikipedia.org/wiki/Albert_of_Aachen', 'search'),
+ "gestafrancorum": ('primary', 'Gesta Francorum (The Deeds of the Franks), an eyewitness account of the First Crusade, c. 1100. Ed. R. Hill (1962).', 'https://en.wikipedia.org/wiki/Gesta_Francorum', 'search'),
+ "ibnqalanisi": ('primary', "Ibn al-Qalanisi, Continuation of the Chronicle of Damascus (Dhayl ta'rikh Dimashq), on the fall of Jerusalem in 1099; written in Damascus in the twelfth century. Trans. H. A. R. Gibb (1932).", 'https://en.wikipedia.org/wiki/Ibn_al-Qalanisi', 'search'),
+ "ibnathir": ('primary', "Ibn al-Athir, The Complete History (al-Kamil fi'l-ta'rikh), on the Franks' conquest of Jerusalem (1099) and Saladin (1187); early thirteenth century. Trans. D. S. Richards.", 'https://en.wikipedia.org/wiki/Ali_ibn_al-Athir', 'search'),
+ "goitein1952": ('scholarship', "Goitein, S. D. (1952). 'Contemporary Letters on the Capture of Jerusalem by the Crusaders.' Journal of Jewish Studies 3: 162–177 (Geniza letters on ransomed captives and books).", 'https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)', 'search'),
+ "prawer1988": ('scholarship', 'Prawer, J. (1988). The History of the Jews in the Latin Kingdom of Jerusalem. Oxford: Clarendon Press.', 'https://en.wikipedia.org/wiki/Kingdom_of_Jerusalem', 'search'),
+ "asbridge2004": ('scholarship', 'Asbridge, T. (2004). The First Crusade: A New History. London: Free Press.', 'https://en.wikipedia.org/wiki/First_Crusade', 'search'),
+ "rileysmith1986": ('scholarship', 'Riley-Smith, J. (1986). The First Crusade and the Idea of Crusading. London: Athlone.', 'https://en.wikipedia.org/wiki/First_Crusade', 'search'),
+ "benjamintudela": ('primary', "Benjamin of Tudela, Book of Travels (Sefer ha-Massa'ot), c. 1170. Trans. M. N. Adler, The Itinerary of Benjamin of Tudela (London, 1907).", 'https://en.wikipedia.org/wiki/Benjamin_of_Tudela', 'search'),
+ "ephraimbonn": ('primary', 'Ephraim of Bonn, Book of Remembrance (Sefer Zekhirah), on the Second Crusade (1146–1147), late twelfth century. Trans. in Eidelberg (1977).', 'https://en.wikipedia.org/wiki/Ephraim_of_Bonn', 'search'),
+ "kraemer2008": ('scholarship', "Kraemer, J. L. (2008). Maimonides: The Life and World of One of Civilization's Greatest Minds. New York: Doubleday.", 'https://en.wikipedia.org/wiki/Maimonides', 'search'),
+ "harizi": ('primary', 'Judah al-Harizi, Tahkemoni (c. 1220), chapter 28, on his visit to Jerusalem and on Saladin allowing Jews to settle there.', 'https://en.wikipedia.org/wiki/Judah_al-Harizi', 'search'),
+ "nahmanides1267": ('primary', 'Nahmanides (Moses ben Nahman), letter from Jerusalem to his son, 1267, describing the ruined city and the founding of a synagogue.', 'https://en.wikipedia.org/wiki/Nachmanides', 'search'),
+ "lyons1982": ('scholarship', 'Lyons, M. C. and Jackson, D. E. P. (1982). Saladin: The Politics of the Holy War. Cambridge: Cambridge University Press.', 'https://en.wikipedia.org/wiki/Battle_of_Hattin', 'search'),
+ "holt1986": ('scholarship', 'Holt, P. M. (1986). The Age of the Crusades: The Near East from the Eleventh Century to 1517. London: Longman.', 'https://en.wikipedia.org/wiki/Siege_of_Acre_(1291)', 'search'),
 }
 
 def export():
