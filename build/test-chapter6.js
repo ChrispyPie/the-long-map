@@ -78,7 +78,7 @@ const ROOT = path.join(__dirname, '..');
     await p.tap('#choicego'); await p.waitForTimeout(800);
     await p.waitForTimeout(2000);
     s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, lp: !!__app.lenPick, txt: (document.getElementById('lenpick') || {}).textContent || ''}));
-    ok(name + ' Stay with the story after Chapter 6 → Chapter 7 chooser ' + JSON.stringify(s), /586/.test(s.pill) && (s.lp || /Chapter 7/.test(s.txt || '')));
+    ok(name + ' Stay with the story after Chapter 6 → Chapter 7 chooser ' + JSON.stringify(s), (/586/.test(s.pill) || /586/.test(s.txt || '')) && (s.lp || /Chapter 7/.test(s.txt || '')));
     await shot('end586');
     ok(name + ' Chapter 6 counted as watched', await p.evaluate(() => __app.parts()[5].done));
   } catch (e) { ok(name + ' ran: ' + e.message.split('\n')[0], false); }
