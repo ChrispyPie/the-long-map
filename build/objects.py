@@ -488,6 +488,17 @@ later('tiberias', 1665, "Rebuilt from 1740 when Zahir al-Umar invited Rabbi Haim
 later('safed', 1665, "Hasidim settled here in 1777 and Perushim from 1808. Rebels plundered it in 1834 and the earthquake of 1 January 1837 destroyed much of the town.",["yivomendel","benarieh1984","amiran1950"],people="Arabs and Jews")
 later('akko', 1665, "Capital of Zahir al-Umar and then of Jezzar Pasha, who held it against Napoleon's siege in 1799.",["philipp2001"],people="Arabs, Jews, Christians")
 later('damascus', 1665, "In 1840 Jews here were falsely accused of murdering a Capuchin monk; leaders were tortured until Montefiore and Crémieux won their release.",["frankel1997"],people="Arabs, Jews, Christians")
+# ---------- 1882 (Chapter 19): the first aliyah ----------
+o("odessa","city","Odessa",{"at":[30.73,46.48]},2,"A Black Sea port of the Russian empire with a large Jewish community; scene of a pogrom in 1881 and home of Leon Pinsker and the Lovers of Zion committee. Many pioneers sailed from here.",["klier2011","pinsker1882"],people="Russians, Ukrainians, Jews",since=1882)
+o("kishinev","city","Kishinev",{"at":[28.86,47.01]},3,"A town in Bessarabia, in the Russian empire, where a pogrom at Easter 1903 killed dozens of Jews and shocked the world.",["judge1992"],people="Moldovans, Russians, Jews",since=1882)
+o("basel","city","Basel",{"at":[7.59,47.56]},2,"A Swiss city where Theodor Herzl convened the First Zionist Congress, 29–31 August 1897; it adopted the Basel Program.",["baselprogram","vital1982"],people="Swiss",since=1882)
+o("rishon","city","Rishon LeZion",{"at":[34.80,31.96]},3,"'First in Zion', founded in 1882 by Jews from Russia south east of Jaffa; saved by Baron Rothschild, who built its winery.",["vital1975","aaronsohn2000"],people="Jews",since=1882)
+o("petahtikva","city","Petah Tikva",{"at":[34.89,32.09]},3,"'Gate of Hope', started in 1878 by Jews from Jerusalem, abandoned because of malaria, and resettled in 1883.",["vital1975","shapira2012"],people="Jews",since=1882)
+o("zikhron","city","Zikhron Ya'akov",{"at":[34.95,32.57]},3,"Founded on the Carmel in 1882 by Jews from Romania and named by Baron Rothschild after his father, James (Ya'akov).",["aaronsohn2000"],people="Jews",since=1882)
+o("telaviv","city","Tel Aviv",{"at":[34.77,32.08]},2,"Begun in 1909 as Ahuzat Bayit, a garden quarter north of Jaffa whose 66 families drew lots for their plots; named Tel Aviv in 1910.",["azaryahu2007"],people="Jews",since=1882)
+o("degania","city","Degania",{"at":[35.57,32.71]},3,"Founded in 1910 by the Sea of Galilee by a small group who shared all property and work: the first kibbutz.",["near1992"],people="Jews",since=1882)
+later('jerusalem', 1882, "By the late 19th century Jews were the largest group in the city, and new neighbourhoods grew outside the walls. Eliezer Ben-Yehuda revived spoken Hebrew here; Yemenite Jews settled by Silwan from 1882.",["fellman1973","nini1996","shapira2012"],people="Jews, Arabs, Christians")
+later('joppa', 1882, "Jaffa, the port where most pioneers landed. Tel Aviv began on the sands to its north in 1909. The Arab newspaper Filastin was founded here in 1911.",["shapira2012","azaryahu2007","khalidi1997"],people="Arabs and Jews")
 # ---------- how long a place lasted ----------
 # until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
 # later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later

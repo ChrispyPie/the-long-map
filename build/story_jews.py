@@ -16,6 +16,7 @@ import narration_jews_638 as NAR638
 import narration_jews_1099 as NAR1099
 import narration_jews_1517 as NAR1517
 import narration_jews_1665 as NAR1665
+import narration_jews_1882 as NAR1882
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -63,10 +64,12 @@ STORY = {
    "years":"1291–c. 1600","summary":"Under the Mamluks Jerusalem is a small town. Spain expels its Jews in 1492, and many find refuge in the Ottoman Empire, which takes the land in 1516–1517. Suleiman builds Jerusalem's walls, Jews pray at the Western Wall, and in Safed Joseph Karo and Isaac Luria shape Jewish law and mysticism."},
   {"year":1665,"label":"1665","title":"A false messiah","era":"data/eras/1665ad.json","file":"data/stories/jews/1665ad.json",
    "years":"1648–1840","summary":"After the massacres of 1648, Sabbatai Zevi is hailed as Messiah across the Jewish world, then converts to Islam in 1666. Small groups keep going up to the land: Judah the Pious and the Hurva, Tiberias rebuilt under Zahir al-Umar, the Hasidim and the Perushim. Napoleon fails at Acre, Egypt rules for a decade, and the Damascus libel of 1840 brings Jews in Europe to speak up."},
-  {"year":1882,"label":"1882","title":"The first aliyah",
-   "summary":"Coming soon. Young Jews from Russia come to farm the land.",
-   "soon":{"title":"The first aliyah","text":"Next chapter coming soon. In 1882, after pogroms in Russia, young Jews come to the land to farm it, and found villages like Rishon LeZion. What happens next is where the next chapter begins.",
-     "hl":["jerusalem","joppa"],"focus":{"c":[34.9,31.9],"k":6}}},
+  {"year":1882,"label":"1882","title":"The first aliyah","era":"data/eras/1882ad.json","file":"data/stories/jews/1882ad.json",
+   "years":"1881–1914","summary":"After the pogroms of 1881, young Jews from Russia and Romania found farming villages like Rishon LeZion and Zikhron Ya'akov, saved by Baron Rothschild. Ben-Yehuda revives spoken Hebrew, Herzl calls the Basel congress of 1897, and a second wave of pioneers founds Tel Aviv and the first kibbutz, while Arab opposition grows."},
+  {"year":1917,"label":"1917","title":"The Balfour Declaration",
+   "summary":"Coming soon. A British promise in the middle of a world war.",
+   "soon":{"title":"The Balfour Declaration","text":"Next chapter coming soon. In November 1917 Britain declares that it views with favour a national home for the Jewish people in Palestine, as its armies take the land from the Ottomans. What happens next is where the next chapter begins.",
+     "hl":["jerusalem"],"focus":{"c":[35.0,31.8],"k":5}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -1274,3 +1277,63 @@ STOP1665 = {
 }
 STOP1665["quick"] = {"title":"Chapter 18 in brief", "ambient":"desert", "beats":NAR1665.clean(NAR1665.QUICK)}
 STOP1665["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1665]}
+STOP1882 = {
+ "story":"jews","year":1882,"label":"1882","title":"The first aliyah",
+ "keyObjects":["odessa","kishinev","basel","joppa","rishon","petahtikva","zikhron","telaviv","degania"],
+ "transitionIn":{"text":"1882. After the pogroms in Russia, the first Bilu pioneers land at Jaffa. The chapter runs from 1881 to the eve of the First World War.",
+   "title":"1882: The first aliyah","ambient":"desert","beats":NAR1882.clean(NAR1882.INTRO_BEATS)},
+ "transitionOut":{"to":1917,"text":"Next: the Balfour Declaration."},
+ "events":[
+  {"id":'pogroms',"kicker":'1881–1882',"title":'The pogroms and the May Laws',"date":'1881–1882',"cert":A,
+   "text":"After revolutionaries killed Tsar Alexander II in March 1881, mobs attacked Jews in hundreds of towns in the south of the empire. The 'temporary rules' of May 1882 barred Jews from settling in villages. Millions of Jews left Russia over the next decades, most of them for America.",
+   "why":'A few thousand chose the Land of Israel instead.',
+   "claims":[["The pogroms of 1881–1882 and the May Laws.",A,["klier2011"]],["Most emigrants went to America.",A,["shapira2012"]]],
+   "src":['klier2011', 'shapira2012'],"objects":['odessa', 'kishinev'],"focus":{"c":[30.0, 46.5],"k":5},"hl":['odessa']},
+  {"id":'bilu',"kicker":'1882',"title":'Bilu and the first villages',"date":'1882–1883',"cert":A,
+   "text":"Lovers of Zion societies and the Bilu students sent the first pioneers. Rishon LeZion and Zikhron Ya'akov were founded in 1882, Petah Tikva resettled in 1883. Yemenite Jews came to Jerusalem the same year.",
+   "why":"Pinsker's Autoemancipation (1882) gave the movement its argument.",
+   "claims":[["The first villages, 1882–1883.",A,["vital1975","aaronsohn2000"]],["Pinsker\'s Autoemancipation.",A,["pinsker1882"]]],
+   "src":['vital1975', 'aaronsohn2000', 'pinsker1882', 'nini1996'],"objects":['rishon', 'zikhron', 'petahtikva', 'joppa'],"focus":{"c":[34.88, 32.2],"k":7},"hl":['rishon', 'zikhron', 'petahtikva']},
+  {"id":'rothschild',"kicker":'1883–1900',"title":'Baron Rothschild',"date":'1883–1900',"cert":A,
+   "text":'When drought, malaria and debt threatened the villages, Baron Edmond de Rothschild of Paris paid for vineyards, wineries and wells and sent officials to run them. Settlers often resented the officials. In 1900 he handed the villages to the Jewish Colonization Association.',
+   "why":'Without his money most of the first villages would have failed.',
+   "claims":[["Rothschild financed and ran the villages, 1883–1900.",A,["aaronsohn2000"]]],
+   "src":['aaronsohn2000'],"objects":['rishon', 'zikhron'],"focus":{"c":[34.88, 32.25],"k":7},"hl":['rishon', 'zikhron']},
+  {"id":'hebrew',"kicker":'1881–1913',"title":'Hebrew reborn',"date":'1881–1913',"cert":A,
+   "text":"Eliezer Ben-Yehuda, who came to Jerusalem in 1881, spoke only Hebrew at home and began a great dictionary. Schools and villages took Hebrew up, and in 1913 teachers and pupils won the 'language war' to make it the language of the new schools.",
+   "why":'A language of prayer and books became a spoken mother tongue again.',
+   "claims":[["Ben-Yehuda and the revival of spoken Hebrew.",A,["fellman1973"]],["The language dispute of 1913.",A,["fellman1973","shapira2012"]]],
+   "src":['fellman1973', 'shapira2012'],"objects":['jerusalem', 'telaviv'],"focus":{"c":[35.0, 31.9],"k":7},"hl":['jerusalem']},
+  {"id":'basel',"kicker":'1897',"title":'Herzl and the Basel congress',"date":'1896–1897',"cert":A,
+   "text":'Theodor Herzl, a Viennese journalist, published The Jewish State in 1896 and called the First Zionist Congress in Basel in August 1897. It adopted the Basel Program: a home for the Jewish people in Palestine secured by public law.',
+   "why":'How much the Dreyfus affair turned Herzl to Zionism is debated by historians.',
+   "claims":[["The First Zionist Congress and the Basel Program.",A,["baselprogram","vital1982"]],["The Dreyfus affair\'s role in Herzl\'s turn is debated.",D,["kornberg1993"]]],
+   "src":['herzl1896', 'baselprogram', 'vital1982', 'kornberg1993', 'herzldiaries'],"objects":['basel'],"focus":{"c":[7.59, 47.56],"k":7},"hl":['basel']},
+  {"id":'kishinev',"kicker":'1903',"title":'Kishinev and the Uganda plan',"date":'1903–1905',"cert":A,
+   "text":"A pogrom at Easter 1903 in Kishinev killed dozens of Jews. Britain then offered land in East Africa; the plan split the movement and was rejected in 1905, after Herzl's death in 1904.",
+   "why":'The vote meant: only the Land of Israel.',
+   "claims":[["The Kishinev pogrom of 1903.",A,["judge1992"]],["The East Africa offer and its rejection.",A,["vital1982"]]],
+   "src":['judge1992', 'vital1982'],"objects":['kishinev', 'basel'],"focus":{"c":[20.0, 46.0],"k":2},"hl":['kishinev']},
+  {"id":'second',"kicker":'1904–1914',"title":'The second aliyah',"date":'1904–1914',"cert":A,
+   "text":'Young pioneers, many socialists from Russia, came to work the land themselves. Hashomer guarded the villages from 1909; Tel Aviv began on the sands north of Jaffa in 1909; Degania, the first kibbutz, was founded in 1910.',
+   "why":'Many of the later leaders of Israel came in this wave.',
+   "claims":[["Hashomer, Tel Aviv and Degania.",A,["shapira2012","azaryahu2007","near1992"]]],
+   "src":['shapira2012', 'azaryahu2007', 'near1992', 'shafir1989'],"objects":['telaviv', 'degania', 'joppa'],"focus":{"c":[35.1, 32.4],"k":6},"hl":['telaviv', 'degania']},
+  {"id":'arabs',"kicker":'1882–1914',"title":'Arab responses',"date":'1882–1914',"cert":A,
+   "text":'Some land bought from absent owners displaced Arab tenant farmers, and quarrels over land and grazing turned violent. Arab notables petitioned Istanbul, and newspapers such as al-Karmil in Haifa and Filastin in Jaffa campaigned against Zionism.',
+   "why":'The conflict over the land begins here, before the British arrive.',
+   "claims":[["Land disputes and clashes with Arab peasants.",A,["mandel1976","shafir1989"]],["The Arab press against Zionism.",A,["mandel1976","khalidi1997"]]],
+   "src":['mandel1976', 'khalidi1997', 'shafir1989'],"objects":['joppa', 'zikhron'],"focus":{"c":[34.9, 32.3],"k":7},"hl":['joppa']},
+ ],
+ "explore":{
+  "key":["odessa","kishinev","basel","joppa","rishon","petahtikva","zikhron","telaviv","degania"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1917, "title":"From Rishon LeZion to Degania",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR1882.clean(NAR1882.PLAY)}
+}
+STOP1882["quick"] = {"title":"Chapter 19 in brief", "ambient":"desert", "beats":NAR1882.clean(NAR1882.QUICK)}
+STOP1882["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1882]}
