@@ -446,3 +446,30 @@ later('sepphoris', 200, "A mixed city of Jews and pagans, later Christians, call
 later('tiberias', 200, "From the 3rd century the main seat of the sages and the patriarchs in the land. The Jerusalem Talmud was compiled here around AD 400. At nearby Hamat Tiberias a 4th-century synagogue floor shows the zodiac with the sun god at its centre.", ["yerushalmi","levine1989","fine2005"], people="Jews")
 later('sardis', 200, "A great city of Roman Asia. A Jewish community used a huge hall in the bath-gymnasium complex as a synagogue, with donor inscriptions in its floor. Its date is debated: the 4th century or later.", ["magness2005","levine2005"], people="Greeks and Jews")
 later('babylon', 200, "The old city is largely abandoned. In Jewish usage 'Babylonia' now means the land of the canals around it, home to a large Jewish community since the exile, with academies at Sura and Pumbedita.", ["gafni1990"], people="Persians, Aramaeans and Jews")
+
+# ---------- how long a place lasted ----------
+# until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
+# later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
+# chapter names it (a focus or key object of that stop), it is drawn dimmed, as a ruin. Only clear, well-known ends
+# are listed (sources already on each fact box); places that lived on in a smaller form are left on every map.
+UNTIL = {
+    "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
+    "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
+    "ugarit": -1185,        # destroyed c. 1185 BC and never rebuilt (Yon)
+    "emar": -1185,          # destroyed c. 1185 BC
+    "izbetsartah": -1000,   # the Iron I village was abandoned around 1000 BC
+    "qeiyafa": -970,        # a short-lived town of the early 10th century BC
+    "choghazanbil": -640,    # sacked by Ashurbanipal c. 640 BC
+    "dursharrukin": -705,   # Sargon's new capital, left unfinished and abandoned after his death in 705 BC
+    "kalhu": -612,          # sacked with the fall of Assyria, 614-612 BC
+    "ekron": -604,          # destroyed by Nebuchadnezzar in 604 BC, not rebuilt as a city
+    "ajrud": -750,          # Kuntillet Ajrud: a way station of c. 800 BC
+    "persepolis": -330,     # burned by Alexander in 330 BC
+    "jotapata": 67,         # taken and razed by Vespasian in AD 67
+    "gamla": 67,            # taken by the Romans in AD 67 and never resettled
+    "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
+    "herodium": 135,        # last held by the Bar Kokhba rebels
+    "bethar": 135,          # fell in AD 135
+}
+for _id, _y in UNTIL.items():
+    next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
