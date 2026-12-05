@@ -941,10 +941,11 @@ const STEP = {
     (x.arrows || []).forEach(a => arrow(gFx, a.path, 'army side-' + a.side + (a.cert === 'disputed' ? ' unsure' : ''), ms * 0.6));
     const mark = () => {
       const g = gFxTop.append('g').attr('class','fxm battle' + (x.cert === 'disputed' ? ' unsure' : '')).datum({pt:x.at});
+      if (ms) g.classed('pop', true).append('circle').attr('class','shock').attr('r', 10);
       g.append('circle').attr('class','pulse').attr('r', 14); g.append('circle').attr('class','core').attr('r', 7);
       g.append('path').attr('class','swords nogeo').attr('d','M-4 -4 4 4 M4 -4 -4 4');
       g.append('text').attr('class','blab').attr('x', 11).attr('y', 4).text(x.label + CERTTXT(x.cert));
-      scaleMarks(); if (ms){ g.style('opacity', 0); fade(g, 1, ms * 0.4); }
+      scaleMarks(); if (ms){ const t = g.select('text.blab'); t.style('opacity', 0); fade(t, 1, ms * 0.4); }   // the marker pops (CSS), its label fades in
     };
     if (ms) at(PLAY.clock + ms * 0.6, mark); else mark();
   },
