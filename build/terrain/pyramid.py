@@ -43,7 +43,9 @@ LEVELS = {
             [52.3, 29.5, 53.6, 30.6],                 # Persepolis, Pasargadae
             [29.5, 30.8, 30.4, 31.4],                 # Alexandria
             [35.7, 35.9, 36.6, 36.5],                 # Antioch
-            [11.9, 41.5, 13.1, 42.3]]),               # Rome and its coast (Ostia)
+            [11.9, 41.5, 13.1, 42.3],                 # Rome and its coast (Ostia)
+            [40.4, 34.5, 41.0, 35.0],                 # Dura-Europos (the synagogue)
+            [43.1, 33.2, 43.5, 33.6]]),               # Nehardea
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa
@@ -67,7 +69,11 @@ LEVELS = {
             [12.15, 41.65, 12.75, 42.05],             # Rome and Ostia
             [32.35, 30.85, 32.75, 31.20],             # Pelusium (the Delta's eastern gate)
             [39.35, 24.25, 39.85, 24.70],             # Medina
-            [43.55, 33.15, 44.00, 33.50]]),           # Pumbedita (Fallujah), the Babylonian academies
+            [43.55, 33.15, 44.00, 33.50],             # Pumbedita (Fallujah), the Babylonian academies
+            [40.60, 34.65, 40.90, 34.85],             # Dura-Europos
+            [44.30, 32.95, 44.70, 33.45],             # Ctesiphon, Baghdad
+            [44.30, 31.75, 44.60, 32.00],             # Sura
+            [43.20, 33.32, 43.45, 33.52]]),           # Nehardea
     8: (12, [[34.6, 31.0, 35.75, 32.7],                # the hill country, Jerusalem to Samaria, Lachish, the Dead Sea
             [30.95, 29.72, 31.45, 30.15],             # Giza and Memphis
             [31.50, 30.55, 32.15, 31.20],             # eastern Delta, Goshen, Pi-Ramesses, Tanis
@@ -94,7 +100,10 @@ LEVELS = {
             [12.38, 41.82, 12.58, 41.97],             # Rome
             [35.36, 30.24, 35.56, 30.42],             # Petra
             [32.45, 30.98, 32.65, 31.12],             # Pelusium
-            [35.75, 32.60, 36.10, 32.95]]),           # the Yarmuk gorge and Jabiya side (AD 636)
+            [35.75, 32.60, 36.10, 32.95],             # the Yarmuk gorge and Jabiya side (AD 636)
+            [40.68, 34.70, 40.80, 34.80],             # Dura-Europos
+            [44.52, 33.04, 44.64, 33.14],             # Ctesiphon
+            [44.40, 31.83, 44.50, 31.93]]),           # Sura
 }
 
 # A second map "world" with its own projection and grid (data/world.json "worlds"): TLM_WORLD=americas switches every

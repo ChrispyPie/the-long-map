@@ -455,3 +455,29 @@ later('jerusalem', 638, "Surrendered by treaty to the Arab Muslim armies in 637 
       facts=[("The Dome of the Rock's inscription is dated AH 72 (AD 691/692).",A,["domeinscription","grabar2006"]),
              ("The text of 'Umar's covenant' comes from later Arabic histories.",D,["tabari","levyrubin2011"])])
 later('tiberias', 638, "Under Islamic rule, the home of the Masoretes who gave the Hebrew Bible its vowel signs and accents; Aaron ben Asher pointed the Aleppo Codex here around 930. The yeshiva of the Land sat here before moving to Jerusalem.",["yeivin1980","aleppocodex","gil1992"],people="Arabs and Jews")
+# ---------- how long a place lasted ----------
+# until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
+# later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
+# chapter names it (a focus or key object of that stop), it is drawn dimmed, as a ruin. Only clear, well-known ends
+# are listed (sources already on each fact box); places that lived on in a smaller form are left on every map.
+UNTIL = {
+    "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
+    "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
+    "ugarit": -1185,        # destroyed c. 1185 BC and never rebuilt (Yon)
+    "emar": -1185,          # destroyed c. 1185 BC
+    "izbetsartah": -1000,   # the Iron I village was abandoned around 1000 BC
+    "qeiyafa": -970,        # a short-lived town of the early 10th century BC
+    "choghazanbil": -640,    # sacked by Ashurbanipal c. 640 BC
+    "dursharrukin": -705,   # Sargon's new capital, left unfinished and abandoned after his death in 705 BC
+    "kalhu": -612,          # sacked with the fall of Assyria, 614-612 BC
+    "ekron": -604,          # destroyed by Nebuchadnezzar in 604 BC, not rebuilt as a city
+    "ajrud": -750,          # Kuntillet Ajrud: a way station of c. 800 BC
+    "persepolis": -330,     # burned by Alexander in 330 BC
+    "jotapata": 67,         # taken and razed by Vespasian in AD 67
+    "gamla": 67,            # taken by the Romans in AD 67 and never resettled
+    "machaerus": 72,        # taken and destroyed by Lucilius Bassus c. AD 72
+    "herodium": 135,        # last held by the Bar Kokhba rebels
+    "bethar": 135,          # fell in AD 135
+}
+for _id, _y in UNTIL.items():
+    next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
