@@ -931,7 +931,8 @@ function audioWatch(now){
 }
 function tweenYear(to, ms){
   const from = YEAR == null ? STOP.year : YEAR;
-  anim(ms, f => setYear(from + (to - from) * f, from !== to || to !== STOP.year));
+  // 'c.' marks a rounded or running year; modern years (from 1700) are exact, so they never carry it
+  anim(ms, f => setYear(from + (to - from) * f, to < 1700 && (from !== to || to !== STOP.year)));
 }
 // short hops on a regional map: planar lon/lat with a cos(lat) factor is accurate enough
 const gDist = (a, b) => Math.hypot((b[0]-a[0]) * Math.cos((a[1]+b[1]) * Math.PI / 360), b[1]-a[1]);

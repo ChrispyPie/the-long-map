@@ -499,6 +499,12 @@ o("telaviv","city","Tel Aviv",{"at":[34.77,32.08]},2,"Begun in 1909 as Ahuzat Ba
 o("degania","city","Degania",{"at":[35.57,32.71]},3,"Founded in 1910 by the Sea of Galilee by a small group who shared all property and work: the first kibbutz.",["near1992"],people="Jews",since=1882)
 later('jerusalem', 1882, "By the late 19th century Jews were the largest group in the city, and new neighbourhoods grew outside the walls. Eliezer Ben-Yehuda revived spoken Hebrew here; Yemenite Jews settled by Silwan from 1882.",["fellman1973","nini1996","shapira2012"],people="Jews, Arabs, Christians")
 later('joppa', 1882, "Jaffa, the port where most pioneers landed. Tel Aviv began on the sands to its north in 1909. The Arab newspaper Filastin was founded here in 1911.",["shapira2012","azaryahu2007","khalidi1997"],people="Arabs and Jews")
+# ---------- 1917 (Chapter 20): the Balfour Declaration and the Mandate ----------
+o("sanremo","city","San Remo",{"at":[7.78,43.82]},3,"An Italian Riviera town where the Allied Supreme Council met in April 1920 and gave Britain the mandate for Palestine, with the Balfour Declaration written in.",["sanremo1920"],people="Italians",since=1917)
+o("telhai","city","Tel Hai",{"at":[35.58,33.23]},3,"A small Jewish outpost in the far north of Galilee. On 1 March 1920 Joseph Trumpeldor and seven others were killed defending it in a clash with Arab fighters.",["segev2000","shapira2012"],people="Jews",since=1917)
+o("haifa","city","Haifa",{"at":[34.99,32.82]},2,"A port below Mount Carmel that grew fast under the British, with a mixed Arab and Jewish population; the Arab newspaper al-Karmil was published here.",["segev2000","mandel1976"],people="Arabs and Jews",since=1917)
+later('jerusalem', 1917, "Taken by the British in December 1917; General Allenby entered on foot through the Jaffa Gate. Under the Mandate it was the seat of government, and the scene of the riots of 1920 and of the Western Wall dispute of 1929.",["grainger2006","segev2000","shaw1930"],people="Jews, Arabs (Muslim and Christian) and others")
+later('hebron', 1917, "In August 1929, 67 Jews were killed in Hebron; Arab families sheltered many others. The old Jewish community left the city.",["segev2000","cohen2015"],people="Arabs, and Jews until 1929")
 # ---------- how long a place lasted ----------
 # until: the last year the place still stood as a living town or working site. js/app.js drops it from the maps of
 # later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
