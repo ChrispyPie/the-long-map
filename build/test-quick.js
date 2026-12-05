@@ -192,7 +192,7 @@ const ROOT = path.join(__dirname, '..');
   }
   // ---------- Chapters 3-8: quick reels made of each chapter's own lines (build/quick.py), terrain on every chapter ----------
   ok('terrain is a tile pyramid for the whole map (no per-chapter list) ' + (T.levels || []).length, !T.stops && T.grid && (T.levels || []).length >= 6 && T.levels.every(L => L.tiles.length));
-  const CH = [{n: 3, y: '1000', k: 2}, {n: 4, y: '930', k: 3}, {n: 5, y: '722', k: 4}, {n: 6, y: '701', k: 5}, {n: 7, y: '586', k: 6}, {n: 8, y: '538', k: 7}, {n: 9, y: '167', k: 9}, {n: 10, y: '63', k: 10}, {n: 11, y: '37', k: 11}, {n: 12, y: '70', k: 12}, {n: 13, y: '135', k: 13}];
+  const CH = [{n: 3, y: '1000', k: 2}, {n: 4, y: '930', k: 3}, {n: 5, y: '722', k: 4}, {n: 6, y: '701', k: 5}, {n: 7, y: '586', k: 6}, {n: 8, y: '538', k: 7}, {n: 9, y: '167', k: 9}, {n: 10, y: '63', k: 10}, {n: 11, y: '37', k: 11}, {n: 12, y: '70', k: 12}, {n: 13, y: '135', k: 13}, {n: 14, y: '200', k: 14}];
   for (const c of CH){
     const d = J(`data/stories/jews/${c.y}${c.n >= 12 ? "ad" : "bc"}.json`), Qc = (d.quick || {}).beats || [];
     const w = Qc.reduce((s, b) => s + cap(b).text.split(/\s+/).length, 0), m = Qc.reduce((s, b) => s + b.audioMs + b.pauseAfter, 0);
@@ -232,7 +232,7 @@ const ROOT = path.join(__dirname, '..');
         ok(`${name} Ch${c.n} quick ends on the choice`, await p.evaluate(() => __app.ended && !document.getElementById('choice').hidden));
         await p.tap('#choicego'); await p.waitForTimeout(c.n < 12 ? 800 : 2500);
         s = await p.evaluate(() => ({lp: __app.lenPick, txt: document.getElementById('lenpick').textContent, mode: __app.mode, play: !!__app.play}));
-        ok(`${name} Ch${c.n} Stay with the story → ${c.n < 13 ? 'next chapter card' : 'AD 200 coming soon'} ${JSON.stringify([s.lp, s.mode])}`, c.n < 13 ? s.lp && s.txt.includes('Chapter ' + (c.n + 1)) : s.mode === 'soon' && !s.play);
+        ok(`${name} Ch${c.n} Stay with the story → ${c.n < 14 ? 'next chapter card' : 'AD 638 coming soon'} ${JSON.stringify([s.lp, s.mode])}`, c.n < 14 ? s.lp && s.txt.includes('Chapter ' + (c.n + 1)) : s.mode === 'soon' && !s.play);
         if (c.n < 12){ await p.tap('#lpx'); await p.waitForTimeout(300); }
         ok(`${name} Ch${c.n} counted as watched`, await p.evaluate(n => __app.parts()[n - 1].done, c.n));
       }
