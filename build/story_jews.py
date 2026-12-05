@@ -12,6 +12,7 @@ import narration_jews_37 as NAR37
 import narration_jews_70 as NAR70
 import narration_jews_135 as NAR135
 import narration_jews_200 as NAR200
+import narration_jews_638 as NAR638
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -51,10 +52,12 @@ STORY = {
    "years":"c. AD 72–135","summary":"Masada falls, the Temple tax goes to Jupiter, and sages at Yavneh begin a Judaism without a Temple. The diaspora rises under Trajan, Hadrian founds Aelia Capitolina, and the revolt of Simon bar Kosiba, Bar Kokhba, ends at Bethar. The province is renamed Syria Palaestina."},
   {"year":200,"label":"AD 200","title":"The Mishnah","era":"data/eras/200ad.json","file":"data/stories/jews/200ad.json",
    "years":"c. AD 136–630","summary":"In Galilee the sages regather, and Rabbi Judah the Prince completes the Mishnah. Schools rise in Babylonia under the Sasanians, Dura's synagogue is painted, the empire turns Christian, and the two Talmuds are compiled. Synagogue floors show the zodiac; in 614 Persians take Jerusalem."},
-  {"year":638,"label":"AD 638","title":"Arab conquest of Jerusalem",
-   "summary":"Coming soon. Arab Muslim armies take Jerusalem, and the land and the Jews of the east come under the caliphs.",
-   "soon":{"title":"Arab conquest of Jerusalem","text":"Next chapter coming soon. The Persian war is over and Heraclius has brought the Cross back to Jerusalem. Far to the south, a new faith and a new army are rising in Arabia. How they take Jerusalem is where the next chapter begins.",
-     "hl":["jerusalem"],"focus":{"c":[37.5,30.5],"k":2.6}}},
+  {"year":638,"label":"AD 638","title":"Umar in Jerusalem","era":"data/eras/638ad.json","file":"data/stories/jews/638ad.json",
+   "years":"AD 634–1098","summary":"Arab Muslim armies take the land, and Jerusalem surrenders by treaty. Jews may live in the city again, as protected but lower dhimmis. The Dome of the Rock rises on the mount, the geonim lead from Baghdad, Masoretes in Tiberias point the Bible, and the Cairo Geniza keeps the letters of a Mediterranean world, until the Seljuk Turks come."},
+  {"year":1099,"label":"1099","title":"The Crusaders take Jerusalem",
+   "summary":"Coming soon. The armies of the First Crusade reach Jerusalem.",
+   "soon":{"title":"The Crusaders take Jerusalem","text":"Next chapter coming soon. In 1098 the Fatimids took Jerusalem back from the Seljuk Turks. Now a Frankish army, called to a holy war in Europe, is marching on the city. What happens at its walls is where the next chapter begins.",
+     "hl":["jerusalem"],"focus":{"c":[35.235,31.777],"k":7}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -1003,3 +1006,72 @@ STOP200 = {
 }
 STOP200["quick"] = {"title":"Chapter 14 in brief", "ambient":"desert", "beats":NAR200.clean(NAR200.QUICK)}
 STOP200["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[200]}
+
+STOP638 = {
+ "story":"jews","year":638,"label":"AD 638","title":"Umar in Jerusalem",
+ "keyObjects":["jerusalem","ramla","tiberias","damascus","baghdad","sura","pumbedita","fustat","tyre"],
+ "transitionIn":{"text":"AD 637 or 638. Jerusalem surrenders by treaty to the Arab Muslim armies of the caliph Umar. The chapter runs from the Arab conquest to the eve of the Crusade in 1099.",
+   "title":"AD 638: Umar in Jerusalem","ambient":"desert","beats":NAR638.clean(NAR638.INTRO_BEATS)},
+ "transitionOut":{"to":1099,"text":"Next: the Crusaders take Jerusalem."},
+ "events":[
+  {"id":"surrender","kicker":"By treaty, a new rule","title":"The surrender of Jerusalem","date":"AD 637 or 638","cert":A,
+   "text":"After the Arab victory at the Yarmuk in 636, Jerusalem held out under its patriarch Sophronius, then surrendered by agreement. Arabic histories written two centuries later give the terms of a covenant and say the caliph Umar came in person.",
+   "why":"The surrender is certain. The covenant's wording, the exact year and the story of Umar's visit come from later sources.",
+   "claims":[["Jerusalem surrendered to the Arab Muslim armies in 637 or 638.",A,["theophanes","tabari","baladhuri"]],
+             ["The covenant's text and Umar's visit are told in later histories.",D,["gil1992","levyrubin2011"]]],
+   "src":["theophanes","tabari","baladhuri","sophronius","gil1992","kennedy2004"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":10},"hl":["jerusalem"]},
+  {"id":"return","kicker":"A community again","title":"Jews back in Jerusalem","date":"from the 7th century","cert":A,
+   "text":"Under Rome and the Christian empire, Jews had been barred from living in Jerusalem for five centuries. Under the caliphs a Jewish community settled south of the Temple mount, later joined by Karaites. A later Geniza letter says Umar allowed seventy families from Tiberias to come.",
+   "why":"The return is clear from Geniza letters and later sources. The seventy families are how it was remembered.",
+   "claims":[["Jews lived in Jerusalem again under early Islamic rule.",A,["gil1992","mann1920"]],
+             ["The seventy families from Tiberias are a later tradition.",T,["gil1992"]]],
+   "src":["gil1992","mann1920","goitein1967"],"objects":["jerusalem","tiberias"],"focus":{"c":[35.3,32.2],"k":8},"hl":["jerusalem","tiberias"]},
+  {"id":"dhimma","kicker":"Protected, and lower","title":"Dhimma, and the Pact of Umar","date":"from the 7th century","cert":A,
+   "text":"Jews and Christians became dhimmis: people of the book, protected in life, property and worship, paying a poll tax (the jizya) and holding a lower status. The Pact of Umar lists rules on dress, buildings and conduct; many scholars date its classical form to the 8th or 9th century.",
+   "why":"The status is certain. How strictly the rules were applied changed greatly by ruler and place; the Pact's link to Umar I is disputed.",
+   "claims":[["Jews and Christians paid the jizya as protected dhimmis.",A,["quran","cohen1994"]],
+             ["The Pact of Umar's date and attribution are disputed.",D,["levyrubin2011","cohen1994"]]],
+   "src":["quran","cohen1994","levyrubin2011","gil1992"],"objects":["jerusalem","damascus"],"focus":{"c":[36.0,32.5],"k":5},"hl":["jerusalem","damascus"]},
+  {"id":"dome","kicker":"A shrine on the mount","title":"The Dome of the Rock","date":"AD 691/692","cert":A,
+   "text":"The Umayyad caliph Abd al-Malik built the Dome of the Rock over the rock on the Temple mount; its mosaic inscription is dated AH 72 (691/692) and quotes the Qur'an on Jesus. The al-Aqsa mosque was built on the platform's south side in the early 8th century, and rebuilt after earthquakes.",
+   "why":"In Jewish tradition the rock is the foundation stone of the Holy of Holies; in Muslim tradition the site is tied to the Prophet's night journey.",
+   "claims":[["The Dome of the Rock is dated AH 72 (691/692) by its inscription.",A,["domeinscription","grabar2006"]],
+             ["Al-Aqsa was built in the Umayyad period.",A,["elad1995"]]],
+   "src":["domeinscription","grabar2006","elad1995","quran","mishnah"],"objects":["jerusalem"],"focus":{"c":[35.235,31.778],"k":11},"hl":["jerusalem"]},
+  {"id":"geonim","kicker":"Letters from the east","title":"The geonim","date":"7th–11th centuries","cert":A,
+   "text":"The heads of the Babylonian academies of Sura and Pumbedita, the geonim, answered questions sent from Spain to Yemen, and so spread the Babylonian Talmud as law. From the late 9th century they lived in Baghdad. Saadia (died 942) translated the Torah into Arabic; Hai (died 1038) was the last great gaon.",
+   "why":"Most of what we know comes from their own letters and from Sherira Gaon's history of 987.",
+   "claims":[["The geonim's responsa spread the Babylonian Talmud's authority.",A,["brody1998"]],
+             ["Saadia Gaon translated the Torah into Arabic.",A,["malter1921"]]],
+   "src":["brody1998","sherira","malter1921","gafni1990"],"objects":["baghdad","sura","pumbedita"],"focus":{"c":[44.1,33.0],"k":6},"hl":["baghdad","sura","pumbedita"]},
+  {"id":"masoretes","kicker":"Scripture, argued and pointed","title":"Karaites and Masoretes","date":"8th–10th centuries","cert":A,
+   "text":"The Karaites rejected the oral law and read the written Bible alone; later memory names Anan son of David as founder. In Tiberias the Masoretes gave the Hebrew Bible its vowel signs, accents and notes. Around 930 Aaron ben Asher pointed the Aleppo Codex, the most authoritative copy of the text.",
+   "why":"The Hebrew Bible read today follows the Tiberian Masoretic text. Karaism's origins are more complex than one founder.",
+   "claims":[["The Tiberian Masoretes created the Bible's vowel and accent signs.",A,["yeivin1980"]],
+             ["Anan as sole founder of Karaism is a simplification.",D,["rustow2008"]]],
+   "src":["yeivin1980","aleppocodex","rustow2008","gil1992"],"objects":["tiberias","jerusalem","baghdad"],"focus":{"c":[38.5,32.5],"k":2.6},"hl":["tiberias"]},
+  {"id":"geniza","kicker":"Papers, and a shock","title":"The Cairo Geniza, and al-Hakim","date":"AD 969–1021","cert":A,
+   "text":"The Fatimids took Egypt in 969 and founded Cairo beside Fustat. Papers stored in the geniza of Fustat's Ben Ezra synagogue show Jews trading from Spain to India. The caliph al-Hakim (996–1021) ordered churches and synagogues destroyed, including the Holy Sepulchre in 1009, then relented.",
+   "why":"The Geniza, found in modern times, is the richest archive of medieval Jewish life. Yahya of Antioch is the main narrative source for al-Hakim.",
+   "claims":[["The Geniza papers date mostly from the 10th to 13th centuries.",A,["goitein1967","reif2000"]],
+             ["Al-Hakim had the Holy Sepulchre destroyed in 1009.",A,["yahya","gil1992"]]],
+   "src":["goitein1967","reif2000","mann1920","yahya","gil1992"],"objects":["fustat","jerusalem","ramla"],"focus":{"c":[33.2,31.0],"k":4},"hl":["fustat","jerusalem"]},
+  {"id":"seljuks","kicker":"The eve of 1099","title":"The Seljuks","date":"AD 1055–1098","cert":A,
+   "text":"The Seljuk Turks took Baghdad in 1055 and Jerusalem around 1073. Geniza letters tell of hunger, ransoms and fear; the yeshiva of the Land moved from Jerusalem to Tyre. In 1098 the Fatimids retook the city, months before the Crusaders arrived.",
+   "why":"The letters give a view from inside. The Crusade of 1099 is the next chapter.",
+   "claims":[["The Seljuks took Jerusalem around 1073; the Fatimids retook it in 1098.",A,["gil1992"]],
+             ["The yeshiva moved from Jerusalem to Tyre.",A,["gil1992"]]],
+   "src":["gil1992","goitein1967","kennedy2004"],"objects":["jerusalem","tyre","baghdad"],"focus":{"c":[38.5,32.5],"k":2.6},"hl":["jerusalem","tyre"]},
+ ],
+ "explore":{
+  "key":["jerusalem","ramla","tiberias","damascus","baghdad","sura","pumbedita","fustat","tyre"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1099, "title":"From Umar to the eve of the Crusade",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR638.clean(NAR638.PLAY)}
+}
+STOP638["quick"] = {"title":"Chapter 15 in brief", "ambient":"desert", "beats":NAR638.clean(NAR638.QUICK)}
+STOP638["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[638]}
