@@ -71,6 +71,16 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .relief { pointer-events:none; } #tcredit[hidden] { display:none; }
   body.terrain .zone { mix-blend-mode:multiply; } body.terrain .zone.hl { fill-opacity:.38; }
   .obj.ruin .inner { opacity:.6; } .obj.ruin .lab { font-style:italic; }   /* a place already gone by this chapter, named by it (js/app.js gone) */
+  /* first load: a slowly turning compass rose on parchment until the land and the first relief tiles are in */
+  .maploading { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    background:radial-gradient(ellipse at 50% 45%, #f1e6c8 0%, #e3d3a8 60%, #cdb98a 100%); transition:opacity .6s ease; pointer-events:none; }
+  .maploading.done { opacity:0; }
+  .maploading span { font-family:var(--serif); font-style:italic; color:#6b5532; font-size:15px; letter-spacing:.04em; animation:mlfade 1.6s ease-in-out infinite alternate; }
+  .ml-rose { width:72px; height:72px; animation:mlturn 6s linear infinite; filter:drop-shadow(0 1px 1px rgba(80,55,20,.25)); }
+  .ml-ring { fill:none; stroke:#8a6a3a; stroke-width:1.4; stroke-dasharray:2 4; } .ml-ring2 { fill:none; stroke:#a8875a; stroke-width:.8; }
+  .ml-pt { fill:#8a5a24; } .ml-pt2 { fill:#b8955f; } .ml-hub { fill:#f3e7c6; stroke:#7a5614; stroke-width:1; }
+  @keyframes mlturn { to { transform:rotate(360deg); } } @keyframes mlfade { from { opacity:.55; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce){ .ml-rose, .maploading span { animation:none; } }
   .zone { cursor:pointer; vector-effect:non-scaling-stroke; fill:#a8946c; stroke:#6e5c3a; }   /* a zone without its own colour: warm grey, never SVG's default black */
   /* area shapes stop at the coast (js/app.js landClip): hand-drawn outlines often reach a little into the sea */
   #map path.zone, #map path.israel, #map path.halo { clip-path:url(#landclip); }
@@ -889,6 +899,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
 <div class="mapcol">
 <div class="viewport" id="vp" tabindex="0" aria-label="Map of the Near East, from Greece to Persia. Plus and minus zoom, arrow keys pan.">
   <svg id="map" role="img" aria-hidden="true"></svg>
+  <div class="maploading" id="maploading" aria-hidden="true"><svg class="ml-rose" viewBox="-50 -50 100 100"><circle r="38" class="ml-ring"/><circle r="30" class="ml-ring2"/><path class="ml-pt" d="M0,-44 L6,-6 L0,0 L-6,-6Z M0,44 L-6,6 L0,0 L6,6Z"/><path class="ml-pt2" d="M44,0 L6,6 L0,0 L6,-6Z M-44,0 L-6,-6 L0,0 L-6,6Z"/><circle r="3" class="ml-hub"/></svg><span>Unrolling the map…</span></div>
   <div class="vpshade" aria-hidden="true"></div>
   <div class="cyear" id="cyear" aria-hidden="true"></div>
   <div class="legend" id="legend">
