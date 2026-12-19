@@ -69,7 +69,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     ok(name + ' tapping the expanded book collapses it; all rows visible without scrolling', glance);
     // Intro / About expands in place
     await p.click('#bkpage .cxabout > .cxhead');
-    ok(name + ' Intro / About expands with intro text and About button', await p.evaluate(() => { const b = document.querySelector('#bkpage .cxab'); return !!b && b.querySelector('p').textContent.length > 20 && !!b.querySelector('[data-act="about"]') && !document.getElementById('bkwrap').hidden; }));
+    ok(name + ' Intro / About: intro text + one clean Play button, no checkboxes, no About button', await p.evaluate(() => { const b = document.querySelector('#bkpage .cxab'); const bs = b ? [...b.querySelectorAll('button')] : []; return !!b && b.querySelector('p').textContent.length > 20 && bs.length === 1 && bs[0].textContent.trim() === '▶ Play' && bs[0].matches('.play.cxplay[data-act="about"]') && !b.querySelector('input') && !/About The Long Map/.test(b.textContent) && !document.getElementById('bkwrap').hidden; }));
     await p.click('#bkpage .cxabout > .cxhead');
     // 4b. tapping Book Two expands its chapters underneath; drawer stays open, URL and map unchanged
     const url0 = await p.evaluate(() => location.href);
@@ -85,6 +85,10 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     await p.click('#bkpage li.cxch.open [data-act="cplay"]');
     const len = await p.evaluate(() => [...document.querySelectorAll('#bkpage li.cxch.open .cxlen button')].map(b => b.querySelector('b').textContent));
     ok(name + ' Play reveals Short / Long version (' + len.join(' / ') + ')', len.length === 2 && /Short version/.test(len[0]) && /Long version/.test(len[1]));
+    const opt = await p.evaluate(() => { const li = document.querySelector('#bkpage li.cxch.open'), L = li.querySelector('.cxlen'), O = li.querySelector('.cxopts'); if (!O) return null; const pg = document.getElementById('bkpage').getBoundingClientRect(); const labs = [...O.querySelectorAll('label')]; return { si: !!O.querySelector('input[data-skipintro]'), rc: !!O.querySelector('input[data-recaps]'), txt: labs.map(l => l.textContent.trim()), below: O.getBoundingClientRect().top >= L.getBoundingClientRect().bottom - 1, fit: labs.every(l => { const r = l.getBoundingClientRect(); return r.left >= pg.left - 1 && r.right <= pg.right + 1 && l.scrollWidth <= l.clientWidth + 1; }), docOv: document.documentElement.scrollWidth <= innerWidth }; });
+    ok(name + ' Play also shows Skip intros + Story so far checkboxes below, no overflow', !!opt && opt.si && opt.rc && /Skip chapter intros/.test(opt.txt[0]) && /The story so far/.test(opt.txt[1]) && opt.below && opt.fit && opt.docOv);
+    const tg = await p.evaluate(() => { const c = document.querySelector('#bkpage li.cxch.open .cxopts input[data-skipintro]'); const was = c.checked; c.click(); const now = localStorage.getItem('tlm.skipintro'); c.click(); return { ok: now === (was ? 'off' : 'on'), back: localStorage.getItem('tlm.skipintro') === (was ? 'on' : 'off') }; });
+    ok(name + ' Skip intros checkbox in Play picker toggles the saved setting', tg.ok && tg.back);
     await p.click('#bkpage .cxrow[data-key="persians:1"]');
     await Promise.all([
       p.waitForNavigation({ waitUntil: 'networkidle' }),
