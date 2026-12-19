@@ -22,6 +22,8 @@ import narration_jews_1939 as NAR1939
 import narration_jews_1948 as NAR1948
 import narration_jews_1950 as NAR1950
 import narration_jews_1967 as NAR1967
+import narration_jews_1973 as NAR1973
+import narration_jews_1982 as NAR1982
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -81,12 +83,14 @@ STORY = {
    "years":"1950–1966","summary":"The Law of Return doubles Israel's population with Holocaust survivors and ancient communities from Yemen, Iraq, and North Africa. Through austerity, German reparations, the 1956 Sinai campaign, the Eichmann trial, and the National Water Carrier, a fragile outpost becomes a state."},
   {"year":1967,"label":"1967","title":"The Six-Day War","era":"data/eras/1967ad.json","file":"data/stories/jews/1967ad.json",
    "years":"1967–1970","summary":"After Egypt expels UN peacekeepers and closes the Straits of Tiran, Israel launches Operation Focus and defeats Egypt, Jordan, and Syria in six days. Paratroopers reach the Western Wall, and the map of the Middle East is redrawn."},
-  {"year":1973,"label":"1973","title":"Yom Kippur and peace with Egypt",
-   "summary":"Coming soon. The 1973 surprise attack on Yom Kippur, Sadat's journey to Jerusalem, and the Camp David peace treaty.",
-   "soon":{"title":"Yom Kippur and peace with Egypt",
-           "text":"Next chapter coming soon. On Yom Kippur in October 1973, Egypt and Syria launch a surprise attack across the Suez Canal and the Golan Heights. Six years later, Israel and Egypt sign the first Arab–Israeli peace treaty at Camp David.",
-           "hl":["jerusalem","suez","golan","cairo"],
-           "focus":{"c":[34.5,30.8],"k":4.5}}}]
+  {"year":1973,"label":"1973","title":"Yom Kippur and Peace with Egypt","era":"data/eras/1973ad.json","file":"data/stories/jews/1973ad.json",
+   "years":"1973–1979","summary":"On Yom Kippur 1973 Egypt and Syria launch a two-front surprise attack. After desperate battles on the Golan and across the Suez Canal, the trauma reshapes Israeli politics and opens the road to Anwar Sadat's visit to Jerusalem, Camp David, and the 1979 Egypt–Israel Peace Treaty."},
+  {"year":1982,"label":"1982","title":"Lebanon, Aliyah Waves, and Oslo","era":"data/eras/1982ad.json","file":"data/stories/jews/1982ad.json",
+   "years":"1982–2000","summary":"Israel fights in Lebanon, rescues Ethiopian Jews in Operations Moses and Solomon, absorbs one million post-Soviet immigrants, faces the First Intifada and Gulf War Scuds, signs the Oslo Accords and peace with Jordan, and mourns Yitzhak Rabin before Camp David 2000 breaks down."},
+  {"year":2000,"label":"2000","title":"Second Intifada and Abraham Accords",
+   "summary":"Coming soon. The Second Intifada, Gaza, high-tech growth, and the 2020 Abraham Accords.",
+   "soon":{"title":"Second Intifada and Abraham Accords","text":"Next chapter coming soon. After Camp David collapses in 2000, the Second Intifada erupts, Israel withdraws from Gaza in 2005, and in 2020 signs the historic Abraham Accords with Arab states.",
+     "hl":["jerusalem","telaviv","gaza"],"focus":{"c":[35.0,31.8],"k":5}}}]
 }
 STOP = {
  "story":"jews","year":-1207,"label":"1207 BC","title":"Israel is named",
@@ -1645,3 +1649,125 @@ STOP1967 = {
 }
 STOP1967["quick"] = {"title":"Chapter 24 in brief","ambient":"desert","beats":NAR1967.clean(NAR1967.QUICK)}
 STOP1967["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1967]}
+
+STOP1973 = {
+ "story":"jews","year":1973,"label":"1973","title":"Yom Kippur and Peace with Egypt",
+ "keyObjects":["suez","golan","jerusalem","telaviv","cairo","damascus","entebbe","yamit"],
+ "transitionIn":{"text":"6 October 1973. Egypt and Syria strike Israel on Yom Kippur, triggering a desperate two-front war that leads within six years to the first Arab–Israeli peace treaty.",
+   "title":"1973: Yom Kippur and Peace with Egypt","ambient":"desert","beats":NAR1973.clean(NAR1973.INTRO_BEATS)},
+ "transitionOut":{"to":1982,"text":"Next: Lebanon, the Ethiopian and Soviet aliyah waves, the First Intifada, and the Oslo Accords."},
+ "events":[
+  {"id":"barlev73","kicker":"6 October 1973","title":"The Surprise Attack on Yom Kippur","date":"1973","cert":A,
+   "text":"At 14:00 on Yom Kippur, Egypt breached Israel's Bar-Lev Line with water cannons and crossed the Suez Canal with 80,000 troops, while ~1,400 Syrian tanks attacked the Golan Heights. Soviet SAM and anti-tank missiles inflicted heavy early Israeli losses.",
+   "why":"Shattered Israeli overconfidence ('the Concept') and triggered the most desperate survival battle since 1948.",
+   "claims":[["Coordinated Egyptian–Syrian surprise attack on 6 October 1973.",A,["rabinovich2004","barlev"]]],
+   "src":["rabinovich2004","barlev","yomkippur"],"objects":["suez","golan"],"focus":{"c":[34.5,31.2],"k":5},"hl":["suez","golan"]},
+  {"id":"valleyoftears","kicker":"6–9 October 1973","title":"The Valley of Tears (Golan Heights)","date":"1973","cert":A,
+   "text":"Heavily outnumbered on the northern Golan, Israel's 7th Armoured Brigade held off waves of Syrian tanks for four days until down to a handful of operational vehicles, preventing a breakthrough into the Galilee.",
+   "why":"Saved northern Israel and enabled the IDF counter-offensive toward Damascus.",
+   "claims":[["Battle of the Valley of Tears, 6–9 October 1973.",A,["valleyoftears","rabinovich2004"]]],
+   "src":["valleyoftears","rabinovich2004"],"objects":["golan","kinneret","damascus"],"focus":{"c":[35.75,33.00],"k":6},"hl":["golan"]},
+  {"id":"chinesefarm","kicker":"15–25 October 1973","title":"Crossing the Suez Canal","date":"1973","cert":A,
+   "text":"Resupplied by the US Operation Nickel Grass airlift, Israeli forces defeated Egypt's 14 October tank offensive, fought through the Chinese Farm, crossed to the west bank of the Suez Canal, and encircled Egypt's Third Army before a UN ceasefire on 25 October.",
+   "why":"Reversed the military tide in Sinai and set the diplomatic stage for disengagement talks.",
+   "claims":[["Operation Nickel Grass, Chinese Farm, and IDF Suez Canal crossing.",A,["chinesefarm","rabinovich2004"]]],
+   "src":["chinesefarm","rabinovich2004","yomkippur"],"objects":["suez","cairo"],"focus":{"c":[32.55,30.20],"k":6},"hl":["suez"]},
+  {"id":"agranat","kicker":"1974–1977","title":"The Agranat Commission & Political Shift","date":"1974–1977","cert":D,
+   "text":"Over 2,600 Israeli soldiers died (along with an estimated 8,000–15,000 Egyptian and Syrian troops). The Agranat Commission faulted military intelligence; public protests led Golda Meir to resign (1974), and in 1977 Menachem Begin's Likud ended 29 years of Labor rule.",
+   "why":"Reshaped Israel's political landscape and military oversight permanently.",
+   "claims":[["Casualty figures (Arab total range disputed).",D,["rabinovich2004","yomkippur"]],["Agranat Commission and 1977 Likud victory.",A,["agranat","shapira2012"]]],
+   "src":["agranat","rabinovich2004","shapira2012"],"objects":["jerusalem","telaviv"],"focus":{"c":[35.0,31.9],"k":6},"hl":["jerusalem"]},
+  {"id":"entebbe","kicker":"4 July 1976","title":"The Entebbe Raid (Operation Thunderbolt)","date":"1976","cert":A,
+   "text":"After Palestinian and German hijackers diverted an Air France jet to Entebbe, Uganda, and separated Jewish and Israeli passengers, Israeli commandos flew 4,000 km and rescued 102 hostages in 90 minutes. Commander Yonatan Netanyahu was killed.",
+   "why":"Became one of the most celebrated counter-terrorism rescue operations in modern history.",
+   "claims":[["Entebbe rescue mission on 4 July 1976.",A,["entebbe"]]],
+   "src":["entebbe"],"objects":["entebbe","telaviv"],"focus":{"c":[33.0,15.0],"k":3},"hl":["entebbe","telaviv"]},
+  {"id":"sadat1977","kicker":"19–20 November 1977","title":"Anwar Sadat Visits Jerusalem","date":"1977","cert":A,
+   "text":"Breaking decades of Arab refusal to recognise Israel, Egyptian president Anwar Sadat flew to Ben-Gurion Airport and addressed the Knesset in Jerusalem, calling for a permanent peace.",
+   "why":"Broke the psychological barrier between Israel and the largest Arab state.",
+   "claims":[["Sadat's visit and address to the Knesset, November 1977.",A,["sadat1977","shlaim2000"]]],
+   "src":["sadat1977","shlaim2000"],"objects":["jerusalem","cairo"],"focus":{"c":[33.5,31.0],"k":5},"hl":["jerusalem","cairo"]},
+  {"id":"campdavid","kicker":"September 1978","title":"The Camp David Accords","date":"1978","cert":A,
+   "text":"US President Jimmy Carter hosted Menachem Begin and Anwar Sadat for 13 days of intense talks at Camp David, producing a framework for Egyptian–Israeli peace and a separate framework for Palestinian autonomy talks.",
+   "why":"Created the diplomatic blueprint for the first Arab–Israeli peace treaty.",
+   "claims":[["Camp David Accords signed 17 September 1978.",A,["campdavid1978"]]],
+   "src":["campdavid1978","shlaim2000"],"objects":["jerusalem","cairo","gaza"],"focus":{"c":[33.5,31.0],"k":5},"hl":["jerusalem","cairo"]},
+  {"id":"peacetreaty","kicker":"26 March 1979","title":"The Egypt–Israel Peace Treaty","date":"1979","cert":A,
+   "text":"Begin, Sadat, and Carter signed the Peace Treaty at the White House. Israel returned the entire Sinai Peninsula—dismantling settlements such as Yamit—in exchange for full diplomatic relations and open waterways. Though Sadat was assassinated in 1981, the peace endured.",
+   "why":"Secured Israel's southern frontier and proved negotiated peace with an Arab neighbour was possible.",
+   "claims":[["1979 Egypt–Israel Peace Treaty, Sinai withdrawal, and 1981 assassination of Sadat.",A,["peacetreaty1979","sadat1977"]]],
+   "src":["peacetreaty1979","sadat1977","shlaim2000"],"objects":["yamit","suez","sharm","cairo","jerusalem"],"focus":{"c":[33.5,30.2],"k":5},"hl":["yamit","cairo","jerusalem"]},
+ ],
+ "explore":{
+  "key":["suez","golan","jerusalem","telaviv","cairo","damascus","entebbe","yamit"],
+  "text":"Open each key place on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1982,"title":"From the Yom Kippur War to Peace with Egypt",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"israel":"israel","sinai":"sinai","gaza":"gaza","west_bank":"west_bank","golan":"golan","egypt":"egypt","jordan":"jordan","syria":"syria","lebanon":"lebanon"},
+  "ambient":"desert",
+  "beats":NAR1973.clean(NAR1973.PLAY)}
+}
+STOP1973["quick"] = {"title":"Chapter 25 in brief","ambient":"desert","beats":NAR1973.clean(NAR1973.QUICK)}
+STOP1973["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1973]}
+
+STOP1982 = {
+ "story":"jews","year":1982,"label":"1982","title":"Lebanon, Aliyah Waves, and Oslo",
+ "keyObjects":["beirut","addisababa","moscow","gaza","telaviv","jerusalem","arava","amman"],
+ "transitionIn":{"text":"June 1982. From war in Lebanon to the Ethiopian and Soviet aliyah waves, the First Intifada, the Oslo Accords, peace with Jordan, and Camp David 2000.",
+   "title":"1982: Lebanon, Aliyah Waves, and Oslo","ambient":"desert","beats":NAR1982.clean(NAR1982.INTRO_BEATS)},
+ "transitionOut":{"to":2000,"text":"Next: the Second Intifada, Gaza, and the Abraham Accords."},
+ "events":[
+  {"id":"lebanon82","kicker":"6 June 1982","title":"Operation Peace for Galilee (First Lebanon War)","date":"1982","cert":A,
+   "text":"Following years of PLO cross-border raids from southern Lebanon and the attempted assassination of Israel's ambassador in London, the IDF invaded Lebanon, pushed to West Beirut, destroyed Syrian SAM batteries in the Bekaa Valley, and forced the PLO to evacuate to Tunisia.",
+   "why":"Ended the PLO armed base in Lebanon but drew Israel into an 18-year entanglement in southern Lebanon.",
+   "claims":[["IDF invasion of Lebanon (6 June 1982) and PLO evacuation to Tunis.",A,["lebanon1982"]]],
+   "src":["lebanon1982","shapira2012"],"objects":["beirut","haifa","damascus"],"focus":{"c":[35.55,33.40],"k":6},"hl":["beirut","haifa"]},
+  {"id":"kahan83","kicker":"Sept 1982 – Feb 1983","title":"Sabra, Shatila & the Kahan Commission","date":"1982–1983","cert":D,
+   "text":"After Lebanon's Christian president-elect Bashir Gemayel was assassinated, Phalangist militiamen entered the Sabra and Shatila refugee camps while IDF troops held the perimeter, killing hundreds to over 3,000 civilians (estimates disputed). After 400,000 Israelis protested, Israel's Kahan Commission found Defense Minister Ariel Sharon indirectly responsible.",
+   "why":"A defining test of Israeli democratic accountability and civil-military ethics.",
+   "claims":[["Sabra & Shatila casualty estimates range from ~460–800 to 2,000–3,500; Kahan Commission found indirect Israeli responsibility.",D,["kahan1983","lebanon1982"]]],
+   "src":["kahan1983","lebanon1982"],"objects":["beirut","telaviv"],"focus":{"c":[35.50,33.85],"k":6},"hl":["beirut","telaviv"]},
+  {"id":"ethiopia_aliyah","kicker":"1984–1991","title":"Operations Moses & Solomon (Ethiopian Aliyah)","date":"1984–1991","cert":A,
+   "text":"In Operation Moses (1984–85), Israel covertly airlifted ~8,000 Ethiopian Jews via Sudan. In Operation Solomon (24–25 May 1991), Israeli planes evacuated 14,325 Ethiopian Jews from Addis Ababa in 36 hours as rebel forces closed in.",
+   "why":"Reunited an ancient African Jewish community (Beta Israel) with the State of Israel.",
+   "claims":[["Operation Moses (~8,000) and Operation Solomon (14,325 in 36 hours).",A,["moses1984","solomon1991"]]],
+   "src":["solomon1991","moses1984"],"objects":["addisababa","telaviv"],"focus":{"c":[36.0,18.0],"k":3},"hl":["addisababa","telaviv"]},
+  {"id":"soviet_aliyah","kicker":"1989–2000","title":"The Million-Strong Post-Soviet Aliyah","date":"1989–2000","cert":A,
+   "text":"As Soviet emigration restrictions fell and the USSR dissolved, roughly one million Jews and family members immigrated to Israel, swelling the population by nearly 20% and bringing tens of thousands of engineers, doctors, and scientists.",
+   "why":"Transformed Israel's demographics, culture, and high-tech economy.",
+   "claims":[["~1 million post-Soviet immigrants arrived in Israel between 1989 and 2000.",A,["soviet_aliyah"]]],
+   "src":["soviet_aliyah","shapira2012"],"objects":["moscow","telaviv","haifa"],"focus":{"c":[36.0,42.0],"k":2},"hl":["moscow","telaviv"]},
+  {"id":"intifada1","kicker":"1987–1993","title":"The First Intifada & 1991 Gulf War Scuds","date":"1987–1993","cert":D,
+   "text":"Beginning in Gaza in December 1987, the First Intifada brought six years of Palestinian protests, strikes, and clashes (~160–200 Israelis and ~1,100–1,300 Palestinians killed by Israeli forces, plus internal killings). In Jan–Feb 1991, Iraq fired 39 Scud missiles at Tel Aviv and Haifa; Israel did not retaliate.",
+   "why":"Demonstrated the limits of military occupation and nudged both sides toward diplomacy.",
+   "claims":[["First Intifada (1987–1993) casualty figures and Iraqi Scud strikes (1991).",D,["intifada1","gulfwar1991"]]],
+   "src":["intifada1","gulfwar1991"],"objects":["gaza","jerusalem","telaviv","baghdad"],"focus":{"c":[35.5,31.8],"k":5},"hl":["gaza","telaviv","baghdad"]},
+  {"id":"oslo1993","kicker":"13 September 1993","title":"The Oslo Accords","date":"1993","cert":A,
+   "text":"Following secret talks in Norway, Prime Minister Yitzhak Rabin and PLO Chairman Yasser Arafat signed the Declaration of Principles at the White House, establishing mutual recognition and creating the Palestinian Authority in Gaza and parts of the West Bank.",
+   "why":"First direct mutual recognition agreement between Israel and the PLO.",
+   "claims":[["Oslo I Declaration of Principles signed 13 September 1993.",A,["oslo1993"]]],
+   "src":["oslo1993","shlaim2000"],"objects":["jerusalem","gaza","telaviv"],"focus":{"c":[35.1,31.7],"k":6},"hl":["jerusalem","gaza"]},
+  {"id":"jordan1994","kicker":"26 October 1994","title":"The Israel–Jordan Peace Treaty","date":"1994","cert":A,
+   "text":"Prime Minister Yitzhak Rabin and King Hussein signed a full peace treaty in the Arava Valley, normalizing diplomatic relations, demarcating the border, and establishing water-sharing cooperation.",
+   "why":"Secured Israel's longest border and created the second lasting Arab–Israeli peace treaty.",
+   "claims":[["Israel–Jordan Peace Treaty signed in the Arava Valley, 26 October 1994.",A,["jordan1994"]]],
+   "src":["jordan1994"],"objects":["arava","amman","jerusalem"],"focus":{"c":[35.4,30.8],"k":5},"hl":["arava","amman","jerusalem"]},
+  {"id":"rabin1995","kicker":"1995–2000","title":"Rabin's Assassination & Camp David 2000","date":"1995–2000","cert":D,
+   "text":"Amid deadly bus bombings by Hamas/PIJ and the 1994 Hebron massacre, a Jewish extremist assassinated Yitzhak Rabin at a Tel Aviv peace rally on 4 November 1995. Israel withdrew from southern Lebanon in May 2000, but the July 2000 Camp David Summit ended without a deal, with blame still debated.",
+   "why":"Shattered the Oslo peace coalition and left final-status issues unresolved on the eve of the Second Intifada.",
+   "claims":[["Assassination of Yitzhak Rabin (4 Nov 1995); causes of the Camp David 2000 breakdown remain disputed.",D,["rabin1995","campdavid2000"]]],
+   "src":["rabin1995","campdavid2000"],"objects":["telaviv","jerusalem","beirut"],"focus":{"c":[35.1,31.8],"k":6},"hl":["telaviv","jerusalem"]},
+ ],
+ "explore":{
+  "key":["beirut","addisababa","moscow","gaza","telaviv","jerusalem","arava","amman"],
+  "text":"Open each key place on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":2000,"title":"Lebanon, Aliyah Waves, and Oslo",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"israel":"israel","golan":"golan","west_bank":"west_bank","gaza":"gaza","egypt":"egypt","lebanon":"lebanon","syria":"syria","jordan":"jordan"},
+  "ambient":"desert",
+  "beats":NAR1982.clean(NAR1982.PLAY)}
+}
+STOP1982["quick"] = {"title":"Chapter 26 in brief","ambient":"desert","beats":NAR1982.clean(NAR1982.QUICK)}
+STOP1982["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1982]}

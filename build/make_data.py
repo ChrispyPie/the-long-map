@@ -349,6 +349,9 @@ era1948 = json.load(open(os.path.join(os.path.dirname(__file__), "era_1948.json"
 era1950 = json.load(open("data/eras/1950ad.json"))
 era1967 = json.load(open("data/eras/1967ad.json"))
 stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135; stop200 = story_jews.STOP200; stop638 = story_jews.STOP638; stop1099 = story_jews.STOP1099; stop1517 = story_jews.STOP1517; stop1665 = story_jews.STOP1665; stop1882 = story_jews.STOP1882; stop1917 = story_jews.STOP1917; stop1939 = story_jews.STOP1939; stop1948 = story_jews.STOP1948; stop1950 = story_jews.STOP1950; stop1967 = story_jews.STOP1967
+era1973 = json.load(open("data/eras/1973ad.json"))
+era1982 = json.load(open("data/eras/1982ad.json"))
+stop1973 = story_jews.STOP1973; stop1982 = story_jews.STOP1982
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
 check_stop(stop1000, era1000, "jews-1000")
@@ -373,6 +376,8 @@ check_stop(stop1939, era1939, "jews-1939")
 check_stop(stop1948, era1948, "jews-1948")
 check_stop(stop1950, era1950, "jews-1950")
 check_stop(stop1967, era1967, "jews-1967")
+check_stop(stop1973, era1973, "jews-1973")
+check_stop(stop1982, era1982, "jews-1982")
 def w(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p,"w"), ensure_ascii=False, separators=(",",":"))
@@ -426,7 +431,9 @@ w("data/stories/jews/1939ad.json", stop1939)
 w("data/stories/jews/1948ad.json", stop1948)
 w("data/stories/jews/1950ad.json", stop1950)
 w("data/stories/jews/1967ad.json", stop1967)
-for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099, stop1517, stop1665, stop1882, stop1917, stop1939, stop1948, stop1950, stop1967):
+w("data/stories/jews/1973ad.json", stop1973)
+w("data/stories/jews/1982ad.json", stop1982)
+for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099, stop1517, stop1665, stop1882, stop1917, stop1939, stop1948, stop1950, stop1967, stop1973, stop1982):
     play, tin = st["play"], st["transitionIn"]
     print(st["label"], "events", len(st["events"]), "play beats", len(play["beats"]), "words", play["words"], "voice min", round(sum(b.get("audioMs", b["duration"])+b["pauseAfter"] for b in play["beats"])/60000, 1),
           "opening beats", len(tin["beats"]) if isinstance(tin, dict) else 0, "explore keys", len(st["explore"]["key"]))

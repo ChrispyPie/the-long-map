@@ -417,4 +417,67 @@ INFO = {
  'un242': {'description': 'UN Security Council Resolution 242 (22 November 1967), calling for Israeli withdrawal from territories occupied in the conflict and mutual recognition of secure boundaries.', 'links': [('Wikipedia: UN Resolution 242', 'https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_242')], 'images': []},
  'khartoum1967': {'description': 'The 1 September 1967 Arab League summit resolution in Khartoum.', 'links': [('Wikipedia: Khartoum Resolution', 'https://en.wikipedia.org/wiki/Khartoum_Resolution')], 'images': []},
  'attrition': {'description': 'Study of the 1967–1970 Israeli–Egyptian War of Attrition along the Suez Canal.', 'links': [('Wikipedia: War of Attrition', 'https://en.wikipedia.org/wiki/War_of_Attrition')], 'images': []},
+ # Chapter 25 (1973-1979)
+ 'yomkippur': {
+  'description': 'Overview and operational map of the October 1973 Yom Kippur War across the Sinai and Golan fronts.',
+  'links': [('Wikipedia: Yom Kippur War', 'https://en.wikipedia.org/wiki/Yom_Kippur_War')],
+  'images': [{'url': 'images/sources/yomkippur_map.webp', 'alt': 'Map of the Sinai and Golan fronts in the Yom Kippur War, October 1973', 'caption': 'Sinai and Golan fronts during the Yom Kippur War, October 1973', 'credit': 'Raul654 / Wikimedia Commons', 'license': 'CC BY-SA 2.5', 'page': 'https://commons.wikimedia.org/wiki/File:Yom_Kippur_War_map.svg'}]
+ },
+ 'entebbe': {
+  'description': 'Historical accounts of Operation Thunderbolt (4 July 1976), the Israeli commando rescue of 102 hostages at Entebbe Airport in Uganda.',
+  'links': [('Wikipedia: Entebbe raid', 'https://en.wikipedia.org/wiki/Entebbe_raid')],
+  'images': [{'url': 'images/sources/entebbe.webp', 'alt': 'Israeli commandos returning from Operation Thunderbolt (Entebbe raid), July 1976', 'caption': 'Operation Thunderbolt (Entebbe raid), July 1976', 'credit': "IDF Spokesperson's Unit / Wikimedia Commons", 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:Operation_Thunderbolt._IV.jpg'}]
+ },
+ 'campdavid1978': {
+  'description': 'The 1978 Camp David Accords negotiated by Menachem Begin, Anwar Sadat, and Jimmy Carter.',
+  'links': [('Avalon Project: Camp David Accords', 'https://avalon.law.yale.edu/20th_century/campdav.asp'), ('Wikipedia: Camp David Accords', 'https://en.wikipedia.org/wiki/Camp_David_Accords')],
+  'images': [{'url': 'images/sources/campdavid1978.webp', 'alt': 'Menachem Begin, Jimmy Carter, and Anwar Sadat at Camp David, September 1978', 'caption': 'Menachem Begin, Jimmy Carter, and Anwar Sadat at Camp David, September 1978', 'credit': 'US National Archives (NARA) / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:Close_up_of_Menahem_Begin,_Jimmy_Carter_and_Anwar_Sadat_at_Camp_David.,_09-07-1978_-_NARA_-_181133.tif'}]
+ },
+ 'peacetreaty1979': {
+  'description': 'The 26 March 1979 Egypt–Israel Peace Treaty, the first peace treaty between Israel and an Arab country.',
+  'links': [('Avalon Project: Egypt–Israel Peace Treaty', 'https://avalon.law.yale.edu/20th_century/isregypt.asp'), ('Wikipedia: Egypt–Israel peace treaty', 'https://en.wikipedia.org/wiki/Egypt%E2%80%93Israel_peace_treaty')],
+  'images': [{'url': 'images/sources/peacetreaty1979.webp', 'alt': 'Anwar Sadat, Jimmy Carter, and Menachem Begin shaking hands at the White House after signing the Egypt–Israel Peace Treaty, 26 March 1979', 'caption': 'The triple handshake at the White House, 26 March 1979', 'credit': 'Yaakov Saar / Israeli GPO / Wikimedia Commons', 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_THE_TRIPLE_HANDSHAKE_IN_THE_PEACE_TREATY_SIGNING_BETWEEN_ISRAEL_AND_EGYPT.jpg'}]
+ },
+ 'rabinovich2004': {'description': "Abraham Rabinovich's detailed narrative history of the 1973 Yom Kippur War.", 'links': [('Wikipedia: Abraham Rabinovich', 'https://en.wikipedia.org/wiki/Abraham_Rabinovich')], 'images': []},
+ 'barlev': {'description': "History of Israel's Bar-Lev Line along the Suez Canal and its breaching in October 1973.", 'links': [('Wikipedia: Bar Lev Line', 'https://en.wikipedia.org/wiki/Bar_Lev_Line')], 'images': []},
+ 'valleyoftears': {'description': "Avigdor Kahalani's account and military histories of the 7th Brigade's defence of the northern Golan.", 'links': [('Wikipedia: Battle of the Valley of Tears', 'https://en.wikipedia.org/wiki/Battle_of_the_Valley_of_Tears')], 'images': []},
+ 'chinesefarm': {'description': "Accounts of the Battle of the Chinese Farm and Israel's crossing of the Suez Canal.", 'links': [('Wikipedia: Battle of the Chinese Farm', 'https://en.wikipedia.org/wiki/Battle_of_the_Chinese_Farm')], 'images': []},
+ 'agranat': {'description': 'The official Israeli commission of inquiry into the 1973 intelligence and military failures.', 'links': [('Wikipedia: Agranat Commission', 'https://en.wikipedia.org/wiki/Agranat_Commission')], 'images': []},
+ 'sadat1977': {'description': "Egyptian President Anwar Sadat's biography and historic November 1977 peace initiative in Jerusalem.", 'links': [('Wikipedia: Anwar Sadat', 'https://en.wikipedia.org/wiki/Anwar_Sadat')], 'images': []},
+ # Chapter 26 (1982-2000)
+ 'lebanon1982': {
+  'description': 'Histories of the 1982 First Lebanon War (Operation Peace for Galilee) and the PLO evacuation from Beirut.',
+  'links': [('Wikipedia: 1982 Lebanon War', 'https://en.wikipedia.org/wiki/1982_Lebanon_War')],
+  'images': [{'url': 'images/sources/lebanon1982.webp', 'alt': 'Israeli forces in Lebanon during Operation Peace for Galilee, 1982', 'caption': 'Israeli forces during the First Lebanon War (Operation Peace for Galilee), 1982', 'credit': 'Michael Zarfati / Wikimedia Commons', 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:%D7%9B%D7%95%D7%97%D7%95%D7%AA%D7%99%D7%A0%D7%95_%D7%91%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%92%D7%9C%D7%99%D7%9C,_1982.jpg'}]
+ },
+ 'solomon1991': {
+  'description': 'Accounts of Operation Solomon (24–25 May 1991), which airlifted 14,325 Ethiopian Jews from Addis Ababa to Israel in 36 hours.',
+  'links': [('Wikipedia: Operation Solomon', 'https://en.wikipedia.org/wiki/Operation_Solomon')],
+  'images': [{'url': 'images/sources/solomon1991.webp', 'alt': 'Ethiopian Jewish immigrants disembarking from a Hercules transport plane during Operation Solomon, May 1991', 'caption': 'Ethiopian Jewish immigrants arriving in Israel during Operation Solomon, May 1991', 'credit': 'Tsvika Israeli / Israeli GPO / Wikimedia Commons', 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_LINE_OF_ETHIOPIAN_IMMIGRANTS_STREAMING_OUT_OF_THE_HERCULES.jpg'}]
+ },
+ 'soviet_aliyah': {
+  'description': 'Demographic and historical studies of the ~1 million post-Soviet Jewish aliyah to Israel (1989–2000).',
+  'links': [('Wikipedia: 1990s post-Soviet aliyah', 'https://en.wikipedia.org/wiki/1990s_post-Soviet_aliyah')],
+  'images': [{'url': 'images/sources/soviet_aliyah.webp', 'alt': 'Soviet Jewish immigrants arriving at Ben Gurion Airport during the post-Soviet aliyah wave', 'caption': 'Soviet Jewish immigrants arriving at Ben Gurion Airport during the 1990s aliyah wave', 'credit': 'Tsvika Israeli / Israeli GPO / Wikimedia Commons', 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_Soviet_Immigrants_Alight.jpg'}]
+ },
+ 'oslo1993': {
+  'description': 'The 13 September 1993 Oslo I Declaration of Principles signed by Israel and the PLO at the White House.',
+  'links': [('Avalon Project: Oslo I Declaration of Principles', 'https://avalon.law.yale.edu/20th_century/isrplo.asp'), ('Wikipedia: Oslo Accords', 'https://en.wikipedia.org/wiki/Oslo_Accords')],
+  'images': [{'url': 'images/sources/oslo1993.webp', 'alt': 'US President Bill Clinton with Israeli Prime Minister Yitzhak Rabin and PLO Chairman Yasser Arafat at the White House, 13 September 1993', 'caption': 'Yitzhak Rabin, Bill Clinton, and Yasser Arafat at the Oslo Accords signing, 13 September 1993', 'credit': 'Vince Musi / The White House / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:Bill_Clinton,_Yitzhak_Rabin,_Yasser_Arafat_at_the_White_House_1993-09-13.jpg'}]
+ },
+ 'jordan1994': {
+  'description': 'The Israel–Jordan Peace Treaty signed by Yitzhak Rabin and King Hussein on 26 October 1994.',
+  'links': [('Avalon Project: Israel–Jordan Peace Treaty', 'https://avalon.law.yale.edu/20th_century/jordan_treaty.asp'), ('Wikipedia: Israel–Jordan peace treaty', 'https://en.wikipedia.org/wiki/Israel%E2%80%93Jordan_peace_treaty')],
+  'images': [{'url': 'images/sources/jordan1994.webp', 'alt': 'Prime Minister Yitzhak Rabin and King Hussein of Jordan signing the Israel–Jordan Peace Treaty, 26 October 1994', 'caption': 'Yitzhak Rabin and King Hussein signing the Israel–Jordan Peace Treaty, 26 October 1994', 'credit': 'Yaakov Saar / Israeli GPO / Wikimedia Commons', 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_PM_YITZHAK_RABIN_AND_JORDAN%27S_KING_HUSSEIN_SIGN_THE_PEACE_TREATY.jpg'}]
+ },
+ 'rabin1995': {
+  'description': 'Historical accounts of the 4 November 1995 assassination of Prime Minister Yitzhak Rabin in Tel Aviv.',
+  'links': [('Wikipedia: Assassination of Yitzhak Rabin', 'https://en.wikipedia.org/wiki/Assassination_of_Yitzhak_Rabin')],
+  'images': [{'url': 'images/sources/rabin1995.webp', 'alt': 'Mourners and memorial candles in Tel Aviv following the assassination of Prime Minister Yitzhak Rabin, November 1995', 'caption': 'Public mourning after the assassination of Yitzhak Rabin, November 1995', 'credit': 'Dan Hadani Archive (I.P.P.A.) / Wikimedia Commons', 'license': 'CC BY 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Assassination_of_Prime_Minister_Yitzhak_Rabin,_1995_Dan_Hadani_Archive.jpg'}]
+ },
+ 'kahan1983': {'description': 'The 1983 Israeli Kahan Commission report on the Sabra and Shatila massacre.', 'links': [('Wikipedia: Kahan Commission', 'https://en.wikipedia.org/wiki/Kahan_Commission')], 'images': []},
+ 'moses1984': {'description': 'Accounts of Operation Moses (1984–1985), the covert airlift of ~8,000 Ethiopian Jews via Sudan.', 'links': [('Wikipedia: Operation Moses', 'https://en.wikipedia.org/wiki/Operation_Moses')], 'images': []},
+ 'intifada1': {'description': 'Histories of the First Intifada (1987–1993) across Gaza and the West Bank.', 'links': [('Wikipedia: First Intifada', 'https://en.wikipedia.org/wiki/First_Intifada')], 'images': []},
+ 'gulfwar1991': {'description': 'Accounts of the 39 Iraqi Scud missile strikes on Israel during the January–February 1991 Gulf War.', 'links': [('Wikipedia: Iraqi rocket attacks on Israel', 'https://en.wikipedia.org/wiki/Iraqi_rocket_attacks_on_Israel')], 'images': []},
+ 'campdavid2000': {'description': 'Competing accounts of the July 2000 Camp David Summit and why negotiations ended without an agreement.', 'links': [('Wikipedia: 2000 Camp David Summit', 'https://en.wikipedia.org/wiki/2000_Camp_David_Summit')], 'images': []},
 }

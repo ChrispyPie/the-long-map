@@ -556,6 +556,16 @@ o("khartoum","city","Khartoum",{"at":[32.56,15.50]},3,"Capital of Sudan, where t
 later("jerusalem", 1950, "Seat of the Knesset, which passed the Law of Return in 1950, saw fierce protests over German reparations in 1952, and hosted the 1961 trial of Adolf Eichmann.",["lawofreturn","reparations1952","eichmann1961"],people="Jews and Arabs")
 later("jerusalem", 1967, "Following fierce fighting at Ammunition Hill, Israeli paratroopers entered the Old City on 7 June 1967 and reached the Western Wall for the first time in 19 years; Israel unified the city under its jurisdiction.",["ammunitionhill","westernwall1967","oren2002"],people="Jews and Arabs")
 later("gaza", 1967, "Coastal strip held by Egypt from 1948 to 1967 and captured by Israel in June 1967.",["oren2002"],people="Palestinian Arabs")
+# ---------- Modern states & places needed by Chapters 25-26 (1973-2000) ----------
+o("entebbe","city","Entebbe",{"at":[32.44,0.04]},3,"Airport on Lake Victoria in Uganda where Israeli commandos rescued 102 hijacked Air France hostages in Operation Thunderbolt on 4 July 1976.",["entebbe"],people="Ugandans",since=1973)
+o("yamit","city","Yamit",{"at":[34.17,31.28]},3,"Israeli town built in northeastern Sinai in the 1970s and evacuated and dismantled in 1982 under the Egypt–Israel Peace Treaty.",["peacetreaty1979"],people="Jews",since=1973)
+o("addisababa","city","Addis Ababa",{"at":[38.75,9.03]},3,"Capital of Ethiopia, departure point for the 36-hour Operation Solomon airlift of 14,325 Ethiopian Jews to Israel in May 1991.",["solomon1991"],people="Ethiopians and Jews",since=1982)
+o("moscow","city","Moscow",{"at":[37.62,55.75]},3,"Capital of the USSR and Russia; departure hub for the ~1 million post-Soviet Jewish aliyah wave to Israel (1989–2000).",["soviet_aliyah"],people="Russians and Jews",since=1982)
+o("arava","region","Arava Valley",{"at":[35.02,29.59]},3,"Desert border valley between Israel and Jordan where Yitzhak Rabin and King Hussein signed the Israel–Jordan Peace Treaty on 26 October 1994.",["jordan1994"],people="Israelis and Jordanians",since=1982)
+later("jerusalem", 1973, "Scene of the Agranat Commission protests (1974), the 1977 Likud election victory, and President Anwar Sadat's historic address to the Knesset on 20 November 1977.",["agranat","sadat1977"],people="Jews and Arabs")
+later("suez", 1973, "Crossed by Egyptian forces on 6 October 1973 and counter-crossed by Israeli forces on 15–16 October; reopened to Israeli shipping under the 1979 peace treaty.",["barlev","chinesefarm","peacetreaty1979"],people="Egyptians")
+later("beirut", 1982, "Besieged by Israeli forces in 1982, forcing the PLO evacuation to Tunis; site of the Sabra and Shatila massacre (Sept 1982).",["lebanon1982","kahan1983"],people="Lebanese and Palestinians")
+later("telaviv", 1982, "Site of the 400,000-strong 1982 protest, target of 1991 Iraqi Scud missiles, and scene of Yitzhak Rabin's assassination on 4 November 1995.",["kahan1983","gulfwar1991","rabin1995"],people="Jews and Arabs")
 
 UNTIL = {
     "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
