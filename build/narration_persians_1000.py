@@ -192,7 +192,7 @@ RAW = [
       claims=[["Herodotus records that a solar eclipse — astronomically dated to 28 May 585 BC — halted the Median–Lydian battle at the Halys River.", A, ["eclipse585", "iranica_cyaxares"]]]),
     B("For the first time in history, an Iranian-ruled empire stretched from Anatolia to eastern Iran — with the Persians down in Anshan as its highland vassals.", A, ["iranica_media", "briant2002"],
       vis=[fo([45.5, 35.8], 1.8, ["halys", "ecbatana", "anshan", "iranian_plateau"]),
-           border(fade=["assyria"], add=[{"zone": "media", "certainty": "unsure", "part": "Median Empire at its height under Cyaxares (c. 585 BC)", "ring": MEDIAN_EMPIRE_RING}])],
+           border(fade=["assyria"], add=[{"zone": "media", "certainty": "unsure", "part": "Median Empire at its height under Cyaxares (c. 585 BC)", "label": "MEDIAN EMPIRE", "labelAt": [47.5, 34.8], "coords": MEDIAN_EMPIRE_RING}])],
       claims=[["By 585 BC, the Median Empire spanned from the Halys River across northern Mesopotamia and the Iranian Plateau.", A, ["iranica_media", "briant2002"]]]),
     B("The stage is set. In Anshan, a young Persian prince named Cyrus is watching Ecbatana — ready to unite Medes and Persians and reshape the entire ancient world.", A, ["iranica_cyrus", "briant2002"],
       vis=[fo([49.5, 33.0], 2.5, ["anshan", "ecbatana", "susa", "babylon", "sardis"])]),
