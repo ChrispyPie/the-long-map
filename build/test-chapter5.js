@@ -47,7 +47,7 @@ const ROOT = path.join(__dirname, '..');
     await p.goto(url, {waitUntil: 'networkidle'}); await p.waitForTimeout(1500);
     await p.evaluate(() => __app.go(4)); await p.waitForTimeout(1600);
     let s = await p.evaluate(() => ({mode: __app.mode, pill: document.getElementById('pill').textContent, aram: document.querySelectorAll('path.z-aram').length, parts: __app.parts().length}));
-    ok(name + ' timeline to 722 BC: live stop, Chapter 5 ' + JSON.stringify(s), s.mode === 'stop' && /722/.test(s.pill) && s.aram >= 1 && s.parts === 6);
+    ok(name + ' timeline to 722 BC: live stop, Chapter 5 ' + JSON.stringify(s), s.mode === 'stop' && /722/.test(s.pill) && s.aram >= 1 && s.parts === story.stops.filter(x => x.file && !x.soon).length);
     await shot('intro');
     await p.tap('#gostory'); await p.waitForTimeout(300); if (await p.evaluate(() => !!__app.lenPick)) await p.click('#lpfull'); /* Quick or Full */ await p.waitForTimeout(2000);
     s = await p.evaluate(() => ({play: __app.play, voice: __app.voice}));
