@@ -191,7 +191,7 @@ STOP_2700 = {
     "summary": STORY["stops"][0]["summary"],
     "keyObjects": ["susa", "choghazanbil", "anshan", "zagros", "alborz", "damavand", "dasht_e_kavir", "dasht_e_lut", "steppe", "oxus", "bactria", "ecbatana", "nineveh", "caspian", "gulf"],
     "transitionIn": {
-        "text": "Chapter One of Book Two: Story of the Persians. Two thousand years before Cyrus, Elamite cities flourish at Susa and Anshan while Indo-Iranian peoples move south from the steppe onto the Iranian Plateau.",
+        "text": "Chapter One of Book Two: Story of the Persians. Around 2700 BC, nearly two thousand years before the name Persia is first written down, Elamite cities flourish at Susa and Anshan while Indo-Iranian peoples move south from the steppe onto the Iranian Plateau.",
         "title": "The world of c. 2700 BC",
         "ambient": "desert",
         "beats": NAR2700.clean(NAR2700.INTRO_BEATS),
