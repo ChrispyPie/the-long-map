@@ -32,7 +32,10 @@ LEVELS = {
            [6.0, 36.5, 19.0, 46.5],                  # Italy, Sicily, San Remo, Alps
            [-1.5, 48.0, 4.0, 52.2],                  # London & Paris
            [5.0, 46.5, 22.0, 54.0],                  # Central Europe: Basel, Berlin, Vienna, Prague, Warsaw, Krakow
-           [22.0, 45.5, 32.5, 55.5]]),               # Eastern Europe: Vilna, Kishinev, Odessa, Kyiv
+           [22.0, 45.5, 32.5, 55.5],                 # Eastern Europe: Vilna, Kishinev, Odessa, Kyiv
+           [42.5, 12.2, 46.2, 16.5],                 # Yemen: Aden, Sanaa, Bab el-Mandeb (Operation Magic Carpet)
+           [32.0, 8.2, 40.5, 16.5],                  # Ethiopia (Addis Ababa, Gondar) & Sudan (Khartoum, Gedaref)
+           [49.8, 23.5, 56.6, 27.2]]),               # Persian Gulf: Bahrain, Qatar, UAE (Abraham Accords)
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
            [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
@@ -55,7 +58,12 @@ LEVELS = {
            [13.8, 47.8, 17.2, 50.5],                 # Vienna & Prague
            [18.6, 49.6, 22.0, 52.7],                 # Krakow/Auschwitz & Warsaw
            [24.4, 54.3, 26.2, 55.1],                 # Vilna
-           [28.0, 46.0, 31.5, 47.6]]),               # Kishinev & Odessa
+           [28.0, 46.0, 31.5, 47.6],                 # Kishinev & Odessa
+           [43.2, 12.5, 45.6, 15.8],                 # Yemen: Aden & Sanaa
+           [37.0, 8.6, 39.4, 13.0],                  # Ethiopia: Addis Ababa & Gondar
+           [32.2, 13.8, 36.2, 15.8],                 # Sudan: Khartoum & Gedaref
+           [50.2, 24.1, 55.7, 26.5],                 # Persian Gulf: Bahrain, Doha, Abu Dhabi, Dubai
+           [50.5, 32.2, 52.4, 36.0]]),               # Iran: Tehran & Isfahan
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
             [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
@@ -82,7 +90,13 @@ LEVELS = {
             [30.3, 46.2, 31.1, 46.7],                 # Odessa
             [28.5, 46.8, 29.2, 47.2],                 # Kishinev
             [-9.45, 38.55, -8.90, 38.90],             # Lisbon
-            [-3.85, 37.05, -3.35, 37.35]]),           # Granada
+            [-3.85, 37.05, -3.35, 37.35],             # Granada
+            [44.6, 12.55, 45.4, 13.1],                # Aden
+            [38.4, 8.75, 39.1, 9.3],                  # Addis Ababa
+            [54.1, 24.25, 55.55, 25.4],               # Abu Dhabi & Dubai
+            [50.35, 25.1, 51.8, 26.4],                # Bahrain & Doha
+            [51.0, 35.4, 51.8, 35.95],                # Tehran
+            [51.35, 32.4, 52.05, 32.9]]),             # Isfahan
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa

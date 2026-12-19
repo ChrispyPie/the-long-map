@@ -69,7 +69,7 @@ ACT2_AIR_AND_SINAI = [
       vis=[fo(SINAI, 5, ["telaviv", "cairo", "suez"])],
       claims=[["Operation Focus pre-emptive air strike launched at 07:45 on 5 June 1967.", A, ["opfocus", "oren2002"]]]),
     B("In Operation Focus, Israeli pilots catch Egyptian warplanes parked wing to wing on their runways. Within three hours, more than three hundred Egyptian aircraft are destroyed.", A, ["opfocus", "oren2002"],
-      vis=[fo(SINAI, 5, ["cairo", "suez"])],
+      vis=[fo(SINAI, 5, ["cairo", "suez"]), {"type": "battle", "at": P["cairo"], "label": "Operation Focus", "cert": A, "arrows": [{"path": [P["telaviv"], P["cairo"]], "side": "egypt", "label": "Operation Focus (5 June 1967)", "cert": A, "mode": "air"}]}],
       claims=[["Destruction of over 300 Egyptian aircraft in the opening hours of 5 June.", A, ["opfocus"]]]),
     B("When Syria and Jordan open fire later that morning, Israeli jets turn east and north, wiping out their air forces too. Israel wins total command of the skies on day one.", A, ["opfocus", "oren2002"],
       vis=[fo(REGION, 4, ["amman", "damascus", "jerusalem"])],

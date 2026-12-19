@@ -18,7 +18,10 @@ import narration_jews_1517 as NAR1517
 import narration_jews_1665 as NAR1665
 import narration_jews_1882 as NAR1882
 import narration_jews_1917 as NAR1917
-import narration_jews_1939 as NAR1939, narration_jews_1950 as NAR1950, narration_jews_1967 as NAR1967
+import narration_jews_1939 as NAR1939
+import narration_jews_1948 as NAR1948
+import narration_jews_1950 as NAR1950
+import narration_jews_1967 as NAR1967
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -72,10 +75,8 @@ STORY = {
    "years":"1914–1937","summary":"In the First World War Jews spy and fight for Britain, and in 1917 Britain promises a Jewish national home in Palestine and takes Jerusalem. The Mandate follows in 1920–1922, a third wave of pioneers arrives, riots in 1920, 1921 and 1929 (Hebron) mark a deepening conflict, and in 1937 the Peel Commission proposes to divide the land."},
   {"year":1939,"label":"1939","title":"The White Paper and the Shoah","era":"data/eras/1939ad.json","file":"data/stories/jews/1939ad.json",
    "years":"1939–1945","summary":"Britain's May 1939 White Paper restricts Jewish immigration to Palestine just as the Second World War begins. Nazi Germany murders six million European Jews in the Shoah. Refugees risk sea crossings, Jews resist in the ghettos and camps and serve in the Jewish Brigade, and in 1945 survivors gather in displaced persons camps demanding a state."},
-  {"year":1948,"label":"1948","title":"Partition and independence",
-   "summary":"Coming soon. The UN partition vote, the birth of Israel, and the war of 1948.",
-   "soon":{"title":"Partition and independence","text":"Next chapter coming soon. In November 1947 the United Nations votes to partition Palestine into Jewish and Arab states. In May 1948 Israel declares independence, and war follows. What happens next is where the next chapter begins.",
-     "hl":["jerusalem","telaviv"],"focus":{"c":[35.0,31.8],"k":5}}},
+  {"year":1948,"label":"1948","title":"Independence and War","era":"data/eras/1948ad.json","file":"data/stories/jews/1948ad.json",
+   "years":"1947–1949","summary":"The United Nations votes to partition Palestine. Civil war erupts, and on 14 May 1948 David Ben-Gurion proclaims the State of Israel. Five Arab states invade, West Jerusalem is saved by the Burma Road, and the 1949 Rhodes armistices draw the Green Line while hundreds of thousands of Palestinian Arabs and Jews from Arab lands are uprooted."},
   {"year":1950,"label":"1950","title":"Mass Aliyah and Building a State","era":"data/eras/1950ad.json","file":"data/stories/jews/1950ad.json",
    "years":"1950–1966","summary":"The Law of Return doubles Israel's population with Holocaust survivors and ancient communities from Yemen, Iraq, and North Africa. Through austerity, German reparations, the 1956 Sinai campaign, the Eichmann trial, and the National Water Carrier, a fragile outpost becomes a state."},
   {"year":1967,"label":"1967","title":"The Six-Day War","era":"data/eras/1967ad.json","file":"data/stories/jews/1967ad.json",
@@ -1474,6 +1475,67 @@ STOP1939 = {
 STOP1939["quick"] = {"title":"Chapter 21 in brief", "ambient":"desert", "beats":NAR1939.clean(NAR1939.QUICK)}
 STOP1939["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1939]}
 
+STOP1948 = {
+ "story":"jews","year":1948,"label":"1948","title":"Independence and War",
+ "keyObjects":["telaviv","jerusalem","latrun","kfaretzion","haifa","beersheba","eilat","rhodes"],
+ "transitionIn":{"text":"1948. After two thousand years without a state of their own, Jews in Tel Aviv proclaim the State of Israel, and armies from five Arab states invade. The chapter runs from the UN partition vote of November 1947 to the 1949 armistice lines.",
+   "title":"1948: Independence and War","ambient":"desert","beats":NAR1948.clean(NAR1948.INTRO_BEATS)},
+ "transitionOut":{"to":1950,"text":"Next: mass aliyah and building a state."},
+ "events":[
+  {"id":"un181","kicker":"29 November 1947","title":"UN Partition Plan (Resolution 181)","date":"1947","cert":A,
+   "text":"The UN General Assembly voted 33–13 (with 10 abstentions) to divide Mandatory Palestine into a Jewish state and an Arab state, with Jerusalem under international administration. Jewish leaders accepted the plan; Palestinian Arab leaders and neighbouring Arab states rejected it.",
+   "why":"Provided the international legal milestone for Jewish statehood and immediately triggered the 1947–1948 civil war.",
+   "claims":[["UN Resolution 181 vote and terms.",A,["un181"]],["Jewish acceptance and Arab rejection.",A,["morris2008","khalidi1997"]]],
+   "src":["un181","morris2008","khalidi1997"],"objects":["jerusalem","telaviv","haifa"],"focus":{"c":[35.05,31.8],"k":5},"hl":["jerusalem","telaviv"]},
+  {"id":"civilwar","kicker":"Nov 1947 – May 1948","title":"The Civil War and Siege of Jerusalem","date":"1947–1948","cert":A,
+   "text":"While British troops prepared to withdraw, Arab irregulars cut the road to Jerusalem and Jewish convoys fought through Bab el Wad. In April, Haganah offensives under Plan Dalet secured key towns; atrocities struck both sides, including Deir Yassin, the Hadassah medical convoy, and the fall of Kfar Etzion.",
+   "why":"Set the front lines before regular Arab armies intervened and began the first wave of Palestinian displacement.",
+   "claims":[["1947–1948 civil war and Jerusalem siege.",A,["morris2008","civil1947"]],["Deir Yassin, Hadassah convoy and Kfar Etzion.",A,["morris2008","kfaretzion"]]],
+   "src":["morris2008","civil1947","kfaretzion"],"objects":["jerusalem","latrun","kfaretzion"],"focus":{"c":[35.15,31.75],"k":7},"hl":["jerusalem","kfaretzion"]},
+  {"id":"declaration","kicker":"14 May 1948","title":"The Declaration of Independence","date":"1948","cert":A,
+   "text":"Hours before the British Mandate expired, David Ben-Gurion proclaimed the State of Israel at the Tel Aviv Museum. The declaration appealed to Jewish history and UN Resolution 181, promised equal rights to all inhabitants, and offered peace to neighbouring states.",
+   "why":"Re-established Jewish sovereignty in the land of Israel for the first time in nearly two millennia.",
+   "claims":[["Declaration of Independence, 14 May 1948.",A,["decl1948"]],["US and Soviet recognition.",A,["decl1948","morris2008"]]],
+   "src":["decl1948","morris2008"],"objects":["telaviv","israel"],"focus":{"c":[34.77,32.08],"k":7},"hl":["telaviv","israel"]},
+  {"id":"invasion","kicker":"15 May 1948","title":"Invasion by Five Arab States","date":"1948","cert":A,
+   "text":"At dawn on 15 May, Egyptian aircraft bombed Tel Aviv and regular armies from Egypt, Transjordan, Syria, Lebanon, and Iraq entered Palestine. In Jerusalem, Transjordan's Arab Legion took the Old City Jewish Quarter on 28 May, barring Jews from the Western Wall for nineteen years.",
+   "why":"Turned a local civil conflict into a regional war for the survival of the new state.",
+   "claims":[["Five Arab states intervened on 15 May 1948.",A,["morris2008","shlaim2000"]],["Fall of the Old City Jewish Quarter, 28 May 1948.",A,["morris2008"]]],
+   "src":["morris2008","shlaim2000"],"objects":["jerusalem","cairo","rabbah","damascus"],"focus":{"c":[35.3,31.5],"k":4},"hl":["jerusalem"]},
+  {"id":"burmaroad","kicker":"May – June 1948","title":"The Burma Road to Jerusalem","date":"1948","cert":A,
+   "text":"With the main highway blocked at Latrun, Israeli engineers and volunteers carved a rugged dirt bypass through the Judean hills in three weeks, hauling food and munitions to break the siege of West Jerusalem.",
+   "why":"Saved West Jerusalem from starvation and kept it linked to the coastal plain.",
+   "claims":[["Construction and supply convoys of the Burma Road.",A,["burmaroad","morris2008"]]],
+   "src":["burmaroad","morris2008"],"objects":["latrun","jerusalem"],"focus":{"c":[35.08,31.80],"k":7},"hl":["latrun","jerusalem"]},
+  {"id":"altalena","kicker":"June 1948","title":"The Altalena and One National Army","date":"1948","cert":A,
+   "text":"During the first truce, Czechoslovakia supplied Israel with vital arms. When the Irgun brought its own arms ship, the Altalena, to Tel Aviv, Ben-Gurion ordered it shelled to enforce a single national army under civilian control; 16 Irgun fighters and 3 IDF soldiers died.",
+   "why":"Established the monopoly of the Israel Defense Forces and prevented an internal Jewish civil war.",
+   "claims":[["Czechoslovak arms and the Altalena confrontation, June 1948.",A,["morris2008","altalena"]]],
+   "src":["altalena","morris2008"],"objects":["telaviv"],"focus":{"c":[34.77,32.08],"k":7},"hl":["telaviv"]},
+  {"id":"armistice","kicker":"Feb – July 1949","title":"The 1949 Armistice Agreements","date":"1949","cert":A,
+   "text":"After Israeli offensives secured the Galilee, Beersheba, and Eilat on the Red Sea, UN mediator Ralph Bunche brokered armistice agreements on Rhodes with Egypt, Lebanon, Jordan, and Syria. The Green Line left Israel with ~78% of Mandatory Palestine; Jordan held the West Bank and East Jerusalem, Egypt held Gaza.",
+   "why":"Defined Israel's de facto borders until 1967, though no formal peace treaty followed.",
+   "claims":[["1949 Armistice Agreements and Green Line.",A,["armistice1949","shlaim2000"]]],
+   "src":["armistice1949","morris2008","shlaim2000"],"objects":["rhodes","beersheba","eilat","jerusalem"],"focus":{"c":[35.0,31.3],"k":5},"hl":["beersheba","eilat","jerusalem"]},
+  {"id":"refugees","kicker":"1948 and after","title":"Two Peoples Uprooted","date":"1948–1960s","cert":D,
+   "text":"About 6,000 Israelis died (~1% of the Jewish population). Between 650,000 and 750,000 Palestinian Arabs fled or were expelled during the war (the Nakba); historians debate the balance of flight, fear, and direct expulsions. Over the following two decades, ~800,000–850,000 Jews fled or were expelled from Arab states and Iran, more than half settling in Israel.",
+   "why":"Reshaped the demographics of both Israel and the entire Middle East for generations.",
+   "claims":[["Palestinian refugee range and disputed causes.",D,["morris2008","exodus_pal"]],["Jewish exodus from Arab states and Iran.",D,["stillman1991","exodus_jew"]]],
+   "src":["morris2008","exodus_pal","stillman1991","exodus_jew"],"objects":["jerusalem","rabbah","baghdad","cairo"],"focus":{"c":[36.0,31.5],"k":4},"hl":["jerusalem","baghdad","cairo"]},
+ ],
+ "explore":{
+  "key":["telaviv","jerusalem","latrun","kfaretzion","haifa","beersheba","eilat","rhodes"],
+  "text":"Open each key place on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1950,"title":"From UN Partition to the Armistice Lines",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"israel":"israel","west_bank":"west_bank","gaza":"gaza","jordan":"jordan_state","egypt":"egypt","syria":"syria","lebanon":"lebanon_state","iraq":"iraq","saudi_arabia":"saudi_arabia"},
+  "ambient":"desert",
+  "beats":NAR1948.clean(NAR1948.PLAY)}
+}
+STOP1948["quick"] = {"title":"Chapter 22 in brief", "ambient":"desert", "beats":NAR1948.clean(NAR1948.QUICK)}
+STOP1948["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1948]}
+
 STOP1950 = {
  "story":"jews","year":1950,"label":"1950","title":"Mass Aliyah and Building a State",
  "keyObjects":["jerusalem","telaviv","haifa","aden","baghdad","casablanca","suez","sharm","kinneret"],
@@ -1524,7 +1586,7 @@ STOP1950 = {
  ],
  "explore":{"key":["jerusalem","telaviv","haifa","aden","baghdad","casablanca","suez","sharm","kinneret"],
             "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
- "play":{"title":"Mass Aliyah and Building a State","ambient":"desert","zoneObjects":{},"beats":NAR1950.clean(NAR1950.PLAY)},
+ "play":{"title":"Mass Aliyah and Building a State","ambient":"desert","zoneObjects":{},"beats":NAR1950.clean(NAR1950.PLAY),"to":1967},
 }
 STOP1950["quick"] = {"title":"Chapter 23 in brief","ambient":"desert","beats":NAR1950.clean(NAR1950.QUICK)}
 STOP1950["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1950]}
@@ -1579,7 +1641,7 @@ STOP1967 = {
  ],
  "explore":{"key":["jerusalem","telaviv","suez","sharm","eilat","golan","gaza","cairo","amman","damascus"],
             "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
- "play":{"title":"The Six-Day War","ambient":"desert","zoneObjects":{},"beats":NAR1967.clean(NAR1967.PLAY)},
+ "play":{"title":"The Six-Day War","ambient":"desert","zoneObjects":{},"beats":NAR1967.clean(NAR1967.PLAY),"to":1973},
 }
 STOP1967["quick"] = {"title":"Chapter 24 in brief","ambient":"desert","beats":NAR1967.clean(NAR1967.QUICK)}
 STOP1967["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1967]}
