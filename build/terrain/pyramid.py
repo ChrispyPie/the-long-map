@@ -35,7 +35,9 @@ LEVELS = {
            [22.0, 45.5, 32.5, 55.5],                 # Eastern Europe: Vilna, Kishinev, Odessa, Kyiv
            [42.5, 12.2, 46.2, 16.5],                 # Yemen: Aden, Sanaa, Bab el-Mandeb (Operation Magic Carpet)
            [32.0, 8.2, 40.5, 16.5],                  # Ethiopia (Addis Ababa, Gondar) & Sudan (Khartoum, Gedaref)
-           [49.8, 23.5, 56.6, 27.2]]),               # Persian Gulf: Bahrain, Qatar, UAE (Abraham Accords)
+           [49.8, 23.5, 56.6, 27.2],                # Persian Gulf: Bahrain, Qatar, UAE (Abraham Accords)
+           [44.0, 24.5, 72.0, 44.5],                # Book Two: full Iran (Zagros, Alborz, Plateau, Fars), Parthia, Bactria, Sogdia, Jaxartes
+           [21.5, 36.0, 27.5, 41.5]]),              # Book Two: Aegean coast, Ionia, Delphi
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
            [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
@@ -63,7 +65,11 @@ LEVELS = {
            [37.0, 8.6, 39.4, 13.0],                  # Ethiopia: Addis Ababa & Gondar
            [32.2, 13.8, 36.2, 15.8],                 # Sudan: Khartoum & Gedaref
            [50.2, 24.1, 55.7, 26.5],                 # Persian Gulf: Bahrain, Doha, Abu Dhabi, Dubai
-           [50.5, 32.2, 52.4, 36.0]]),               # Iran: Tehran & Isfahan
+           [50.5, 32.2, 52.4, 36.0],                # Iran: Tehran & Isfahan
+           [44.0, 27.0, 61.5, 39.5],                # Book Two: Zagros, Alborz, Caspian, Iranian Plateau, Elam, Media, Fars, Parthia
+           [60.5, 34.5, 71.0, 43.0],                # Book Two: Aria, Bactria, Sogdia, Oxus & Jaxartes
+           [21.5, 37.5, 25.0, 39.5],                # Book Two: Delphi & central Greece
+           [37.5, 26.5, 40.0, 28.5]]),              # Book Two: Tayma oasis (northern Arabia)
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
             [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
@@ -96,7 +102,14 @@ LEVELS = {
             [54.1, 24.25, 55.55, 25.4],               # Abu Dhabi & Dubai
             [50.35, 25.1, 51.8, 26.4],                # Bahrain & Doha
             [51.0, 35.4, 51.8, 35.95],                # Tehran
-            [51.35, 32.4, 52.05, 32.9]]),             # Isfahan
+            [51.35, 32.4, 52.05, 32.9],              # Isfahan
+            [47.2, 33.8, 50.0, 35.8],                # Book Two: Ecbatana (Hamadan) & Zagros passes
+            [51.5, 29.3, 53.8, 30.8],                # Book Two: Anshan, Persepolis & Pasargadae (Fars valleys)
+            [27.0, 37.6, 29.0, 39.2],                # Book Two: Sardis & Ionian coast
+            [66.0, 36.0, 68.0, 37.5],                # Book Two: Bactria (Balkh)
+            [68.0, 40.0, 70.5, 41.8],                # Book Two: Jaxartes (Syr Darya) frontier
+            [38.0, 27.2, 39.1, 28.0],                # Book Two: Tayma oasis
+            [22.0, 38.1, 23.0, 38.8]]),              # Book Two: Delphi
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa
@@ -126,7 +139,11 @@ LEVELS = {
             [44.30, 31.75, 44.60, 32.00],             # Sura
             [43.20, 33.32, 43.45, 33.52],             # Nehardea
             [8.10, 49.20, 8.55, 50.10],               # the Rhine from Speyer to Mainz
-            [28.80, 40.90, 29.15, 41.15]]),           # Constantinople / Istanbul
+            [28.80, 40.90, 29.15, 41.15],            # Constantinople / Istanbul
+            [52.1, 29.75, 53.45, 30.45],             # Book Two: Anshan, Persepolis & Pasargadae close-up
+            [48.2, 34.45, 49.1, 35.15],              # Book Two: Ecbatana & Mount Alvand close-up
+            [27.7, 38.2, 28.4, 38.75],               # Book Two: Sardis citadel close-up
+            [44.1, 32.9, 44.95, 33.45]]),            # Book Two: Opis & Sippar close-up
     8: (12, [[34.6, 31.0, 35.75, 32.7],                # the hill country, Jerusalem to Samaria, Lachish, the Dead Sea
             [30.95, 29.72, 31.45, 30.15],             # Giza and Memphis
             [31.50, 30.55, 32.15, 31.20],             # eastern Delta, Goshen, Pi-Ramesses, Tanis

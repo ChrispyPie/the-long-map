@@ -124,7 +124,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       }, { timeout: 4500 }).then(() => true, () => false);
       if (loaded) vigOk++;
     }
-    ok(name + ' all ' + vigIndices.length + ' Ch1 vignettes loaded (' + vigOk + '/' + vigIndices.length + ')', vigIndices.length === 9 && vigOk === vigIndices.length);
+    ok(name + ' all ' + vigIndices.length + ' Ch1 vignettes loaded (' + vigOk + '/' + vigIndices.length + ')', vigIndices.length >= 14 && vigOk === vigIndices.length);
 
     // Open sources popup on a play beat
     await p.click('#capsrc');
