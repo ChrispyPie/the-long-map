@@ -1,4 +1,4 @@
-// Header v4: big centered 'The Long Map', 'Book I/II' below, full-width title line, bare icons, no About, '?' map key. (was v3: settings gear (text size inside), eyebrow "The Long Map - Book I/II", one-line title, "Chapter N - title", year in the corner
+// Header v5: banner bg, 'THE LONG MAP' + active book title (no Book I/II line), centred SVG gear. v4: big centered 'The Long Map', 'Book I/II' below, full-width title line, bare icons, no About, '?' map key. (was v3: settings gear (text size inside), eyebrow "The Long Map - Book I/II", one-line title, "Chapter N - title", year in the corner
 // Usage: node build/test-header.js [url] [shotDir]
 const { chromium } = require('playwright');
 const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
@@ -11,7 +11,7 @@ const D = process.argv[3] || '';
     await ctx.addInitScript(() => { localStorage.setItem('tlm.notice', '1'); localStorage.setItem('tlm.intro', '1'); });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(name + ': ' + e.message));
     const tap = s => mobile ? p.tap(s) : p.click(s);
-    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'The Long Map Book I', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'The Long Map Book II', 'Story of the Persians', /^Chapter 1 - Elam, the Iranian Plateau, and the Indo-Iranian Migration$/]]) {
+    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'THE LONG MAP', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'THE LONG MAP', 'Story of the Persians', /^Chapter 1 - Elam, the Iranian Plateau, and the Indo-Iranian Migration$/]]) {
       const n = name + ' ' + bk;
       await p.goto(base + q, {waitUntil: 'networkidle'}); await p.waitForTimeout(2500);
       if (await p.evaluate(() => { const i = document.getElementById('intro'); return i && !i.hidden; })) { await tap('#begin'); await p.waitForTimeout(3000); }
@@ -22,7 +22,7 @@ const D = process.argv[3] || '';
         const ov = (a, c) => !(a.r <= c.l || c.r <= a.l || a.b <= c.t || c.b <= a.t);
         return { eb: document.getElementById('bookpill').innerText.replace(/\s*▾\s*$/, '').replace(/\s+/g, ' ').trim(), title: document.getElementById('stitle').textContent,
           ch: document.getElementById('chapter').textContent, year: document.getElementById('pill').textContent,
-          ebOneLine: (() => { const fs = x => parseFloat(getComputedStyle(document.querySelector(x)).fontSize); const nm = r('#bookpill .sname'), bk = r('#sbook'), mid = innerWidth / 2; return fs('#bookpill .sname') > fs('#stitle') && fs('#stitle') > fs('#sbook') && Math.abs((nm.l + nm.r) / 2 - mid) < 6 && Math.abs((st.l + st.r) / 2 - mid) < 6 && bk.t > nm.b - 2 && st.t > bk.b - 2 && st.l >= 0 && st.r <= innerWidth && !document.getElementById('about') && getComputedStyle(document.getElementById('setbtn')).borderTopWidth === '0px' && getComputedStyle(document.getElementById('bookbtn')).borderTopWidth === '0px' && getComputedStyle(document.querySelector('#chapter b')).fontWeight === '700' && document.querySelector('#chapter b').textContent === 'Chapter 1' && getComputedStyle(document.getElementById('chapter')).fontStyle === 'italic'; })(), titleOneLine: st.h < lh('#stitle') * 1.5, titleFull: document.getElementById('stitle').scrollWidth <= document.getElementById('stitle').clientWidth + 1,
+          ebOneLine: (() => { const fs = x => parseFloat(getComputedStyle(document.querySelector(x)).fontSize); const nm = r('#bookpill .sname'), bk = r('#sbook'), mid = innerWidth / 2; return fs('#bookpill .sname') > fs('#stitle') && Math.abs((nm.l + nm.r) / 2 - mid) < 6 && Math.abs((st.l + st.r) / 2 - mid) < 6 && getComputedStyle(document.querySelector('#bookpill .sbrow')).display === 'none' && st.t > nm.b - 2 && /header-banner\.webp/.test(getComputedStyle(document.querySelector('header')).backgroundImage) && (() => { const c = document.querySelector('#setbtn svg circle'); return c && c.getAttribute('cx') === '12' && c.getAttribute('cy') === '12' && document.querySelector('#setbtn svg').getAttribute('fill') === 'none'; })() && st.l >= 0 && st.r <= innerWidth && !document.getElementById('about') && getComputedStyle(document.getElementById('setbtn')).borderTopWidth === '0px' && getComputedStyle(document.getElementById('bookbtn')).borderTopWidth === '0px' && getComputedStyle(document.querySelector('#chapter b')).fontWeight === '700' && document.querySelector('#chapter b').textContent === 'Chapter 1' && getComputedStyle(document.getElementById('chapter')).fontStyle === 'italic'; })(), titleOneLine: st.h < lh('#stitle') * 1.5, titleFull: document.getElementById('stitle').scrollWidth <= document.getElementById('stitle').clientWidth + 1,
           gearTopRight: gear.r > innerWidth - 60 && gear.t < hd.t + 40 && gear.w >= 36, closed: document.getElementById('setpop').hidden, noTsInHeader: !document.querySelector('header > .ts'),
           yearRight: yr.r > innerWidth - (innerWidth > 900 ? 500 : 30) && yr.r <= innerWidth, noOverlap: !ov(yr, ch) && !ov(gear, st) && !ov(pill, gear),
           hdrH: Math.round(hd.h), mapTop: Math.round(vpq.t), sw: document.documentElement.scrollWidth <= innerWidth };
@@ -30,7 +30,7 @@ const D = process.argv[3] || '';
       ok(n + ' eyebrow "' + h.eb + '"', h.eb === eb);
       ok(n + ' title "' + h.title + '"', h.title === tt);
       ok(n + ' chapter line "' + h.ch + '"', chRe.test(h.ch));
-      ok(n + ' hierarchy: The Long Map largest & centred, Book below, title centred line 3, no circles, no About, bold Chapter N', h.ebOneLine && h.titleOneLine && h.titleFull);
+      ok(n + ' hierarchy: The Long Map largest & centred, banner bg, no Book line, title centred line 2, centred gear, no circles, no About, bold Chapter N', h.ebOneLine && h.titleOneLine && h.titleFull);
       ok(n + ' gear top-right, settings closed, no text-size bar in header', h.gearTopRight && h.closed && h.noTsInHeader);
       ok(n + ' year "' + h.year + '" in the right corner, nothing overlaps', h.yearRight && h.noOverlap);
       ok(n + ' compact header (' + h.hdrH + 'px, map at ' + h.mapTop + 'px), no sideways scroll', (mobile ? h.hdrH <= 175 : h.hdrH <= 170) && h.sw);
