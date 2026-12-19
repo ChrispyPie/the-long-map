@@ -18,6 +18,7 @@ import narration_jews_1517 as NAR1517
 import narration_jews_1665 as NAR1665
 import narration_jews_1882 as NAR1882
 import narration_jews_1917 as NAR1917
+import narration_jews_1939 as NAR1939
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -69,10 +70,12 @@ STORY = {
    "years":"1881–1914","summary":"After the pogroms of 1881, young Jews from Russia and Romania found farming villages like Rishon LeZion and Zikhron Ya'akov, saved by Baron Rothschild. Ben-Yehuda revives spoken Hebrew, Herzl calls the Basel congress of 1897, and a second wave of pioneers founds Tel Aviv and the first kibbutz, while Arab opposition grows."},
   {"year":1917,"label":"1917","title":"The Balfour Declaration","era":"data/eras/1917ad.json","file":"data/stories/jews/1917ad.json",
    "years":"1914–1937","summary":"In the First World War Jews spy and fight for Britain, and in 1917 Britain promises a Jewish national home in Palestine and takes Jerusalem. The Mandate follows in 1920–1922, a third wave of pioneers arrives, riots in 1920, 1921 and 1929 (Hebron) mark a deepening conflict, and in 1937 the Peel Commission proposes to divide the land."},
-  {"year":1939,"label":"1939","title":"The White Paper",
-   "summary":"Coming soon. Britain limits Jewish immigration as war comes to Europe.",
-   "soon":{"title":"The White Paper","text":"Next chapter coming soon. In May 1939 Britain sharply limits Jewish immigration and land purchase in Palestine, just as the Jews of Europe face their gravest danger. What happens next is where the next chapter begins.",
-     "hl":["jerusalem"],"focus":{"c":[35.0,31.8],"k":5}}},
+  {"year":1939,"label":"1939","title":"The White Paper and the Shoah","era":"data/eras/1939ad.json","file":"data/stories/jews/1939ad.json",
+   "years":"1939–1945","summary":"Britain's May 1939 White Paper restricts Jewish immigration to Palestine just as the Second World War begins. Nazi Germany murders six million European Jews in the Shoah. Refugees risk sea crossings, Jews resist in the ghettos and camps and serve in the Jewish Brigade, and in 1945 survivors gather in displaced persons camps demanding a state."},
+  {"year":1948,"label":"1948","title":"Partition and independence",
+   "summary":"Coming soon. The UN partition vote, the birth of Israel, and the war of 1948.",
+   "soon":{"title":"Partition and independence","text":"Next chapter coming soon. In November 1947 the United Nations votes to partition Palestine into Jewish and Arab states. In May 1948 Israel declares independence, and war follows. What happens next is where the next chapter begins.",
+     "hl":["jerusalem","telaviv"],"focus":{"c":[35.0,31.8],"k":5}}},
   {"year":1948,"label":"1947–48","title":"Partition and war"},
   {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
 }
@@ -1401,3 +1404,64 @@ STOP1917 = {
 }
 STOP1917["quick"] = {"title":"Chapter 20 in brief", "ambient":"desert", "beats":NAR1917.clean(NAR1917.QUICK)}
 STOP1917["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1917]}
+
+STOP1939 = {
+ "story":"jews","year":1939,"label":"1939","title":"The White Paper and the Shoah",
+ "keyObjects":["jerusalem","haifa","berlin","warsaw","auschwitz","salonica","baghdad","elalamein","bergenbelsen"],
+ "transitionIn":{"text":"1939. Britain restricts Jewish immigration to Palestine just months before the Second World War begins. The chapter runs from May 1939 to liberation and the displaced persons camps of 1945.",
+   "title":"1939: The White Paper and the Shoah","ambient":"desert","beats":NAR1939.clean(NAR1939.INTRO_BEATS)},
+ "transitionOut":{"to":1948,"text":"Next: partition and independence."},
+ "events":[
+  {"id":'whitepaper',"kicker":'May 1939',"title":'The White Paper',"date":'1939',"cert":A,
+   "text":"With war approaching in Europe, Britain published the MacDonald White Paper in May 1939, limiting Jewish immigration to Palestine to 75,000 over five years, requiring Arab consent thereafter, and restricting land sales. David Ben-Gurion declared the yishuv would fight the White Paper as if there were no war, and the war as if there were no White Paper.",
+   "why":'The gates of Palestine closed at the exact moment European Jews needed refuge most.',
+   "claims":[["The White Paper capped Jewish immigration at 75,000 over five years.",A,["whitepaper1939","segev2000"]],["Ben-Gurion's formula of September 1939.",A,["shapira2012"]]],
+   "src":['whitepaper1939', 'segev2000', 'shapira2012'],"objects":['jerusalem', 'haifa'],"focus":{"c":[35.1, 31.9],"k":5},"hl":['jerusalem', 'haifa']},
+  {"id":'aliyahbet',"kicker":'1939–1945',"title":'Aliyah Bet: Patria and Struma',"date":'1940–1942',"cert":A,
+   "text":"Refugees fleeing Europe tried to reach Palestine by sea without British visas. In November 1940 the Patria sank in Haifa harbour with over 250 dead after a Haganah sabotage charge meant to disable it tore a huge hole. In February 1942 the Struma, refused entry and towed into the Black Sea, was torpedoed by a Soviet submarine; over 760 died and one survived.",
+   "why":'The sinkings came to symbolize the deadly cost of closed doors.',
+   "claims":[["The Patria sinking in Haifa harbour, November 1940.",A,["ofer1990","segev2000"]],["The Struma sinking in the Black Sea, February 1942.",A,["frantz2003","ofer1990"]]],
+   "src":['ofer1990', 'frantz2003', 'segev2000'],"objects":['haifa', 'constantinople'],"focus":{"c":[30.0, 36.0],"k":2.2},"hl":['haifa']},
+  {"id":'mideast',"kicker":'1941–1942',"title":'The Farhud and El Alamein',"date":'1941–1942',"cert":A,
+   "text":"In June 1941, after a pro-Axis coup in Iraq collapsed, mobs attacked Baghdad's ancient Jewish community in the Farhud, killing about 180 Jews while some Muslim neighbours sheltered Jews. In 1942 Rommel's Afrika Korps pushed into Egypt until British and Commonwealth forces halted him at El Alamein.",
+   "why":'The war threatened Jewish communities in the Middle East as well as Europe.',
+   "claims":[["The Farhud pogrom in Baghdad, June 1941.",A,["cohen1966","bashkin2012"]],["The British victory at El Alamein, autumn 1942.",A,["segev2000","shapira2012"]]],
+   "src":['cohen1966', 'bashkin2012', 'segev2000', 'shapira2012'],"objects":['baghdad', 'elalamein'],"focus":{"c":[36.0, 32.0],"k":2.0},"hl":['baghdad', 'elalamein']},
+  {"id":'shoah',"kicker":'1941–1945',"title":'The Shoah (Holocaust)',"date":'1941–1945',"cert":A,
+   "text":"Beginning with mobile Einsatzgruppen shootings in 1941, coordinated at Wannsee in January 1942, and carried out in extermination camps including Auschwitz-Birkenau and Treblinka, Nazi Germany murdered about six million European Jews — two thirds of Europe's Jews, including about 1.5 million children. Almost the entire Sephardi community of Salonica and over 400,000 Hungarian Jews were deported to Auschwitz.",
+   "why":'Whether Allied air forces could and should have bombed the Auschwitz rail lines and gas chambers in 1944 remains debated by historians.',
+   "claims":[["About six million European Jews were murdered in the Shoah.",A,["hilberg2003","yadvashem","ushmm"]],["The Wannsee Conference (1942) and extermination camps.",A,["browning2004","friedlander2007"]],["Whether the Allies could and should have bombed Auschwitz in 1944 is debated.",D,["neufeld2000"]]],
+   "src":['hilberg2003', 'friedlander2007', 'browning2004', 'yadvashem', 'ushmm', 'mazower2004', 'neufeld2000'],"objects":['berlin', 'auschwitz', 'salonica'],"focus":{"c":[19.0, 48.0],"k":1.8},"hl":['berlin', 'auschwitz', 'salonica']},
+  {"id":'rescue',"kicker":'1939–1945',"title":'Rescuers and closed doors',"date":'1939–1945',"cert":A,
+   "text":"Most countries kept strict immigration quotas throughout the war. Yet across Europe, non-Jews risked their lives to save Jews — including the October 1943 boatlift that ferried almost all of Denmark's Jews to Sweden, and thousands of individuals later honoured by Yad Vashem as Righteous Among the Nations.",
+   "why":'Rescue proved that choices existed even under occupation.',
+   "claims":[["The rescue of Danish Jews in October 1943 and the Righteous Among the Nations.",A,["yadvashem","friedlander2007"]]],
+   "src":['yadvashem', 'friedlander2007'],"objects":['berlin', 'warsaw'],"focus":{"c":[17.0, 51.0],"k":2.2},"hl":['berlin']},
+  {"id":'resistance',"kicker":'1943–1944',"title":'Warsaw Ghetto and camp revolts',"date":'1943–1944',"cert":A,
+   "text":"In April 1943 young fighters in the Warsaw Ghetto held off German troops for nearly a month before the ghetto was destroyed. Prisoners also revolted inside Treblinka (1943), Sobibor (1943) and Auschwitz-Birkenau (1944), while tens of thousands of Jews fought as partisans in the forests of Eastern Europe.",
+   "why":'Armed resistance took place against overwhelming odds, alongside daily spiritual and cultural resistance.',
+   "claims":[["The Warsaw Ghetto Uprising of April–May 1943.",A,["gutman1994","ushmm"]],["Revolts at Treblinka, Sobibor and Auschwitz, and Jewish partisans.",A,["gutman1994","yadvashem"]]],
+   "src":['gutman1994', 'yadvashem', 'ushmm'],"objects":['warsaw', 'auschwitz'],"focus":{"c":[20.0, 51.0],"k":3.5},"hl":['warsaw', 'auschwitz']},
+  {"id":'brigade',"kicker":'1942–1945',"title":'The Jewish Brigade and Biltmore',"date":'1942–1945',"cert":A,
+   "text":"Over 30,000 Jews from Palestine volunteered for the British forces; in 1944 Britain formed the Jewish Brigade Group, which fought in Italy, while parachutists like Hannah Szenes dropped into occupied Europe. In May 1942 Zionist leaders adopted the Biltmore Program calling for a Jewish commonwealth in Palestine.",
+   "why":"Veterans of the Brigade and the Haganah/Palmach later formed the core of Israel's defence forces.",
+   "claims":[["Over 30,000 Palestinian Jewish volunteers and the Jewish Brigade (1944).",A,["beckman1998","shapira2012"]],["The Biltmore Program of May 1942.",A,["biltmore1942","shapira2012"]]],
+   "src":['beckman1998', 'biltmore1942', 'shapira2012', 'yadvashem'],"objects":['telaviv', 'jerusalem'],"focus":{"c":[35.0, 32.0],"k":5},"hl":['telaviv']},
+  {"id":'liberation',"kicker":'1945',"title":'Liberation and the DP camps',"date":'1945',"cert":A,
+   "text":"Allied armies liberated the camps in early 1945 — Auschwitz in January, Bergen-Belsen, Buchenwald and Dachau in April. Hundreds of thousands of Jewish survivors had no homes to return to and gathered in displaced persons camps across Germany, Austria and Italy. Jewish Brigade soldiers helped organize the Bricha toward Mediterranean ports while Britain kept the White Paper in force.",
+   "why":'By the end of 1945 the Mandate was breaking down and the question of Palestine was heading for the United Nations.',
+   "claims":[["Allied liberation of the camps in 1945 and the DP camps.",A,["friedlander2007","brenner1997","ushmm"]],["The Bricha movement and Britain's retention of the White Paper.",A,["beckman1998","segev2000"]]],
+   "src":['friedlander2007', 'brenner1997', 'beckman1998', 'segev2000', 'ushmm'],"objects":['bergenbelsen', 'auschwitz', 'haifa'],"focus":{"c":[15.0, 51.0],"k":2.5},"hl":['bergenbelsen']},
+ ],
+ "explore":{
+  "key":["jerusalem","haifa","berlin","warsaw","auschwitz","salonica","baghdad","elalamein","bergenbelsen"],
+  "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":1948, "title":"From the White Paper to liberation",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "ambient":"desert",
+  "beats":NAR1939.clean(NAR1939.PLAY)}
+}
+STOP1939["quick"] = {"title":"Chapter 21 in brief", "ambient":"desert", "beats":NAR1939.clean(NAR1939.QUICK)}
+STOP1939["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1939]}

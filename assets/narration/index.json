@@ -2915,6 +2915,238 @@
 "ms": 13949,
 "sha": "11b8f7a982cf"
 },
+"assets/narration/jews-1939-in-01.mp3": {
+"ms": 4807,
+"sha": "0b7dc8b2f878"
+},
+"assets/narration/jews-1939-in-02.mp3": {
+"ms": 10501,
+"sha": "6599f396a1be"
+},
+"assets/narration/jews-1939-in-03.mp3": {
+"ms": 6060,
+"sha": "a090aeedffd5"
+},
+"assets/narration/jews-1939-in-04.mp3": {
+"ms": 8046,
+"sha": "68283eb3d283"
+},
+"assets/narration/jews-1939-in-05.mp3": {
+"ms": 14420,
+"sha": "dcf7833fc87f"
+},
+"assets/narration/jews-1939-in-06.mp3": {
+"ms": 9247,
+"sha": "6f8ee3bef56b"
+},
+"assets/narration/jews-1939-in-07.mp3": {
+"ms": 7079,
+"sha": "d88cb702b059"
+},
+"assets/narration/jews-1939-in-08.mp3": {
+"ms": 4989,
+"sha": "cb4811af21d7"
+},
+"assets/narration/jews-1939-play-01.mp3": {
+"ms": 17580,
+"sha": "fe3693fc96fd"
+},
+"assets/narration/jews-1939-play-02.mp3": {
+"ms": 14420,
+"sha": "71a3ee817797"
+},
+"assets/narration/jews-1939-play-03.mp3": {
+"ms": 13714,
+"sha": "a9c10c0dbf21"
+},
+"assets/narration/jews-1939-play-04.mp3": {
+"ms": 18834,
+"sha": "41280b2bde1f"
+},
+"assets/narration/jews-1939-play-05.mp3": {
+"ms": 16222,
+"sha": "d8dd32601011"
+},
+"assets/narration/jews-1939-play-06.mp3": {
+"ms": 17842,
+"sha": "e2c1b9da90df"
+},
+"assets/narration/jews-1939-play-07.mp3": {
+"ms": 15517,
+"sha": "f0c95fad5f28"
+},
+"assets/narration/jews-1939-play-08.mp3": {
+"ms": 17424,
+"sha": "532a3ea1c205"
+},
+"assets/narration/jews-1939-play-09.mp3": {
+"ms": 13166,
+"sha": "b56c8fd22cfe"
+},
+"assets/narration/jews-1939-play-10.mp3": {
+"ms": 15334,
+"sha": "3f11b62943cd"
+},
+"assets/narration/jews-1939-play-11.mp3": {
+"ms": 14054,
+"sha": "bc5c1d64873a"
+},
+"assets/narration/jews-1939-play-12.mp3": {
+"ms": 11389,
+"sha": "b6e803d0ee3c"
+},
+"assets/narration/jews-1939-play-13.mp3": {
+"ms": 11494,
+"sha": "e5f4584d0c18"
+},
+"assets/narration/jews-1939-play-14.mp3": {
+"ms": 18024,
+"sha": "d8b0ab7121a4"
+},
+"assets/narration/jews-1939-play-15.mp3": {
+"ms": 16144,
+"sha": "98d56862ce62"
+},
+"assets/narration/jews-1939-play-16.mp3": {
+"ms": 15334,
+"sha": "4ed94314ddf2"
+},
+"assets/narration/jews-1939-play-17.mp3": {
+"ms": 14498,
+"sha": "5fb83d0427c3"
+},
+"assets/narration/jews-1939-play-18.mp3": {
+"ms": 16692,
+"sha": "4aa3867f3706"
+},
+"assets/narration/jews-1939-play-19.mp3": {
+"ms": 13949,
+"sha": "6db4f0d42666"
+},
+"assets/narration/jews-1939-play-20.mp3": {
+"ms": 15203,
+"sha": "ed864f27023c"
+},
+"assets/narration/jews-1939-play-21.mp3": {
+"ms": 15569,
+"sha": "c70c56a0b965"
+},
+"assets/narration/jews-1939-play-22.mp3": {
+"ms": 12696,
+"sha": "3bcfca757962"
+},
+"assets/narration/jews-1939-play-23.mp3": {
+"ms": 14838,
+"sha": "11857db2b25d"
+},
+"assets/narration/jews-1939-play-24.mp3": {
+"ms": 12643,
+"sha": "4128e24f2294"
+},
+"assets/narration/jews-1939-play-25.mp3": {
+"ms": 11912,
+"sha": "f2f3c2a59718"
+},
+"assets/narration/jews-1939-play-26.mp3": {
+"ms": 15935,
+"sha": "791a47c0af37"
+},
+"assets/narration/jews-1939-play-27.mp3": {
+"ms": 14080,
+"sha": "3642e3a45134"
+},
+"assets/narration/jews-1939-quick-01.mp3": {
+"ms": 2612,
+"sha": "f03c88f4491f"
+},
+"assets/narration/jews-1939-quick-02.mp3": {
+"ms": 16327,
+"sha": "fe3693fc96fd"
+},
+"assets/narration/jews-1939-quick-03.mp3": {
+"ms": 15491,
+"sha": "a9c10c0dbf21"
+},
+"assets/narration/jews-1939-quick-04.mp3": {
+"ms": 18442,
+"sha": "41280b2bde1f"
+},
+"assets/narration/jews-1939-quick-05.mp3": {
+"ms": 13767,
+"sha": "b56c8fd22cfe"
+},
+"assets/narration/jews-1939-quick-06.mp3": {
+"ms": 12042,
+"sha": "e5f4584d0c18"
+},
+"assets/narration/jews-1939-quick-07.mp3": {
+"ms": 15517,
+"sha": "98d56862ce62"
+},
+"assets/narration/jews-1939-quick-08.mp3": {
+"ms": 14420,
+"sha": "5fb83d0427c3"
+},
+"assets/narration/jews-1939-quick-09.mp3": {
+"ms": 17424,
+"sha": "c70c56a0b965"
+},
+"assets/narration/jews-1939-quick-10.mp3": {
+"ms": 12278,
+"sha": "3642e3a45134"
+},
+"assets/narration/jews-1939-recap-01.mp3": {
+"ms": 1411,
+"sha": "02a92f08f25e"
+},
+"assets/narration/jews-1939-recap-02.mp3": {
+"ms": 17659,
+"sha": "47faa6b288d3"
+},
+"assets/narration/jews-1939-recap-03.mp3": {
+"ms": 14602,
+"sha": "c1cd7c23c93a"
+},
+"assets/narration/jews-1939-recap-04.mp3": {
+"ms": 12382,
+"sha": "6a997117df98"
+},
+"assets/narration/jews-1939-recap-05.mp3": {
+"ms": 9404,
+"sha": "454be71e210f"
+},
+"assets/narration/jews-1939-recap-06.mp3": {
+"ms": 9587,
+"sha": "c966f1846609"
+},
+"assets/narration/jews-1939-recap-07.mp3": {
+"ms": 11389,
+"sha": "a1f83ffd8a89"
+},
+"assets/narration/jews-1939-recap-08.mp3": {
+"ms": 10057,
+"sha": "52fcf2934f2d"
+},
+"assets/narration/jews-1939-recap-09.mp3": {
+"ms": 10789,
+"sha": "becee44151e3"
+},
+"assets/narration/jews-1939-recap-10.mp3": {
+"ms": 12826,
+"sha": "f8be704ada4f"
+},
+"assets/narration/jews-1939-recap-11.mp3": {
+"ms": 13009,
+"sha": "66db19eb6f06"
+},
+"assets/narration/jews-1939-recap-12.mp3": {
+"ms": 14132,
+"sha": "11b8f7a982cf"
+},
+"assets/narration/jews-1939-recap-13.mp3": {
+"ms": 15804,
+"sha": "6d2cc51ec93e"
+},
 "assets/narration/jews-200-in-01.mp3": {
 "ms": 3265,
 "sha": "328a1f7ff8c5"
