@@ -27,7 +27,12 @@ LEVELS = {
            [6.5, 48.5, 9.5, 50.5],                   # the Rhineland: Mainz, Worms, Speyer (1096)
            [1.5, 44.8, 4.5, 46.8],                   # Clermont (Urban II's call, 1095)
            [-10, 36, -2, 40],                        # Iberia: Lisbon, Granada (1492, 1496-97)
-           [21.5, 39.8, 24.5, 41.5]]),               # Salonica (the Sephardi refuge after 1492)
+           [21.5, 39.8, 24.5, 41.5],                 # Salonica (the Sephardi refuge after 1492)
+           [-10, 35.5, 4.0, 44.0],                   # full Iberia & western Med (Spain, Portugal, Pyrenees)
+           [6.0, 36.5, 19.0, 46.5],                  # Italy, Sicily, San Remo, Alps
+           [-1.5, 48.0, 4.0, 52.2],                  # London & Paris
+           [5.0, 46.5, 22.0, 54.0],                  # Central Europe: Basel, Berlin, Vienna, Prague, Warsaw, Krakow
+           [22.0, 45.5, 32.5, 55.5]]),               # Eastern Europe: Vilna, Kishinev, Odessa, Kyiv
     5: (9, [[30, 28, 46, 38],                         # Egypt to the Euphrates
            [29.5, 24.5, 33.8, 32.0],                 # Nile valley and the full Delta
            [26.0, 36.0, 44.0, 42.2],                 # Anatolia, including Hattusa
@@ -41,7 +46,16 @@ LEVELS = {
            [2.6, 45.4, 3.6, 46.1],                   # Clermont
            [-9.6, 38.4, -8.7, 39.0],                 # Lisbon
            [-4.2, 36.9, -3.2, 37.5],                 # Granada
-           [22.4, 40.3, 23.4, 40.9]]),               # Salonica
+           [22.4, 40.3, 23.4, 40.9],                 # Salonica
+           [6.8, 43.3, 8.8, 44.3],                   # San Remo & Ligurian coast (1920)
+           [6.8, 47.1, 8.4, 48.0],                   # Basel (1897)
+           [-0.8, 51.1, 0.6, 51.9],                  # London (1917, 1939)
+           [1.7, 48.5, 3.0, 49.2],                   # Paris
+           [12.4, 52.0, 14.4, 53.0],                 # Berlin
+           [13.8, 47.8, 17.2, 50.5],                 # Vienna & Prague
+           [18.6, 49.6, 22.0, 52.7],                 # Krakow/Auschwitz & Warsaw
+           [24.4, 54.3, 26.2, 55.1],                 # Vilna
+           [28.0, 46.0, 31.5, 47.6]]),               # Kishinev & Odessa
     6: (10, [[32.6, 28.2, 38.8, 35.2],                # Levant (the old 'levant' image)
             [29.8, 29.8, 32.8, 31.8],                 # Nile Delta close-up
             [32.5, 38.5, 36.5, 41.2],                 # central Anatolia / Hattusa
@@ -58,7 +72,17 @@ LEVELS = {
             [7.8, 49.1, 8.7, 50.15],                  # Mainz, Worms, Speyer
             [28.6, 40.8, 29.3, 41.3],                 # Constantinople / Istanbul
             [36.9, 36.2, 37.6, 36.8],                 # Marj Dabiq (1516) and Aleppo
-            [22.7, 40.5, 23.15, 40.8]]),              # Salonica
+            [22.7, 40.5, 23.15, 40.8],                # Salonica
+            [7.4, 43.6, 8.2, 44.1],                   # San Remo
+            [7.3, 47.35, 7.9, 47.75],                 # Basel
+            [-0.45, 51.3, 0.25, 51.7],                # London
+            [12.9, 52.25, 13.9, 52.75],               # Berlin
+            [19.0, 49.9, 20.2, 50.25],                # Krakow / Auschwitz
+            [20.6, 52.0, 21.5, 52.5],                 # Warsaw
+            [30.3, 46.2, 31.1, 46.7],                 # Odessa
+            [28.5, 46.8, 29.2, 47.2],                 # Kishinev
+            [-9.45, 38.55, -8.90, 38.90],             # Lisbon
+            [-3.85, 37.05, -3.35, 37.35]]),           # Granada
     7: (11, [[34.0, 29.6, 36.6, 33.6],                # Israel / Judah, Philistia, Transjordan
             [30.8, 29.65, 32.35, 31.40],              # Memphis, Giza, Nile Delta, Goshen, Pi-Ramesses, Tanis
             [34.25, 39.75, 35.05, 40.30],             # Hattusa
