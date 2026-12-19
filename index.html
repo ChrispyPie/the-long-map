@@ -126,6 +126,9 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .legend { position:absolute; right:8px; top:8px; background:rgba(251,247,238,.93); color:var(--ink); font:calc(11px * var(--tsm))/1.4 var(--sans); padding:6px 9px; border-radius:6px; border:1px solid var(--line); }
   .legend { z-index:2; }
   .legend .legbody > div { display:flex; align-items:center; gap:6px; }
+  .legend .lsym { width:18px; height:18px; flex:none; color:var(--ink2); display:inline-flex; align-items:center; justify-content:center; font-size:14px; line-height:1; }
+  .legend .lnote { margin:4px 0 0; font-size:.86em; font-style:italic; opacity:.75; }
+  .bkribbon, .bknav { display:none !important; }
   .legbtn { display:none; }
   .legend i { display:inline-block; width:18px; height:0; border-top:2px solid var(--ink2); }
   .legend i.d { border-top-style:dashed; } .legend i.g { width:12px; height:12px; border:0; border-radius:50%; background:radial-gradient(var(--accent-map) 40%, rgba(226,180,90,0) 75%); }
@@ -895,7 +898,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .bknav button { min-width:48px; min-height:42px; font-size:20px; padding:0 12px; }
   .bknav #bkn { font:12px/1.2 var(--sans); color:var(--ink2); text-align:center; }
   .bkpg .k { font:600 calc(11.5px * var(--ts))/1.3 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); padding-right:96px; }
-  .bkpg h2 { margin:6px 0 4px; font:600 calc(24px * var(--ts))/1.2 var(--serif); padding-right:84px; }   /* clear of the Index ribbon (98px in from the book's right edge) */
+  .bkpg h2 { margin:6px 0 4px; font:600 calc(24px * var(--ts))/1.2 var(--serif); padding-right:44px; }
   .bkpg .yrs { font:calc(13px * var(--ts))/1.4 var(--sans); color:var(--ink2); }
   .bkpg .sum { margin:10px 0; font:calc(16px * var(--ts))/1.5 var(--serif); }
   .bkpg .st { display:flex; align-items:center; gap:8px; margin:6px 0 10px; font:calc(13px * var(--ts))/1.3 var(--sans); color:var(--ink2); }
@@ -1089,6 +1092,11 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
       <div><i></i>Core, well documented</div>
       <div><i class="d"></i>Extent uncertain</div>
       <div><i class="g"></i>A people, no border</div>
+      <div><svg class="lsym" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2.3" fill="currentColor"/></svg>Capital / city</div>
+      <div><svg class="lsym" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="#e0b048" stroke-width="2"/></svg>Unexplored place, tap to read</div>
+      <div><svg class="lsym" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 12.5C5 6 10 5 14.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 2"/><path d="M12.2 4.2l4.3 3.2-5 1.6z" fill="currentColor"/></svg>Route, march or migration</div>
+      <div><span class="lsym lx" aria-hidden="true">⚔</span>Battle or siege</div>
+      <p class="lnote">Modern coastlines shown for orientation.</p>
     </div>
   </div>
   <button class="xp" id="xp" type="button" hidden aria-label="Explore progress"><span class="ring0"></span><span id="xpn">0/0</span>&nbsp;explored</button>
@@ -1121,7 +1129,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
 </section>
 </main>
 <footer>
-  <p class="fseries">The Long Map is a series of histories, each told from the perspective of a different people. Book One is the Story of the Jews. Book Two, the Story of the Arabs, and the Story of the Persians are coming later. The aim is understanding, and less room for hate.</p>
+  <p class="fseries">The Long Map is a series of histories, each told from the perspective of a different people. Book One is the Story of the Jews. Book Two, the Story of the Persians, is being told now, and more stories are coming later. The aim is understanding, and less room for hate.</p>
   <p>Map data: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Modern coastlines and rivers; the middle Euphrates (Deir ez-Zor to Abu Kamal) from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL). Orontes and routes drawn approximately (dashed). <span id="tcredit" hidden>Shaded relief: elevation from <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> on AWS Open Data (SRTM, GMTED2010, ETOPO1; public domain).</span>
   Areas: approximate outlines by The Long Map, sources in each fact box. Labels: Attested = found in ancient evidence; Disputed = scholars disagree; Tradition = Jewish tradition and the Hebrew Bible. Imagine = scene-setting that adds no facts.</p>
   <p><button type="button" class="linkish flink" id="about2">About this site</button>
@@ -1179,7 +1187,6 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   <div class="bkback" id="bkback"></div>
   <div class="bkbook" id="bkbook" role="dialog" aria-modal="true" aria-label="The book: chapters and scenes">
     <div class="bkpages" id="bkpages"><div class="bkpage" id="bkpage"></div></div>
-    <button type="button" class="bkribbon" id="bkribbon" aria-label="Index of chapters"><span>Index</span></button>
     <button type="button" class="bkx" id="bkx" aria-label="Close the book">✕</button>
     <div class="bknav"><button type="button" id="bkprev" aria-label="Previous page">‹</button><span id="bkn"></span><button type="button" id="bknext" aria-label="Next page">›</button></div>
     <div class="bkcover" id="bkcover" aria-hidden="true"><span class="bkc1" id="bkc1">Book One</span><span class="bkc2" id="bkc2">Story of the Jews</span><span class="bkc3">The Long Map</span></div>

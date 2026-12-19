@@ -2319,7 +2319,6 @@ $('bkpages').addEventListener('click', e => {
 $('bkpages').addEventListener('change', e => { if (e.target.matches && e.target.matches('input[data-skipintro]')) setSkipIntro(e.target.checked); if (e.target.matches && e.target.matches('input[data-recaps]')) setRecaps(e.target.checked); });
 $('bkprev').onclick = e => { e.stopPropagation(); bkGo(BK.p - 1); };
 $('bknext').onclick = e => { e.stopPropagation(); bkGo(BK.p + 1); };
-$('bkribbon').onclick = e => { e.stopPropagation(); bkGo(0); };
 $('bkx').onclick = e => { e.stopPropagation(); bkClose(); };
 $('bkback').onclick = e => { e.stopPropagation(); bkClose(); };
 // swipe: a mostly sideways drag on the page turns it (vertical drags scroll the page)
@@ -2328,16 +2327,14 @@ $('bkback').onclick = e => { e.stopPropagation(); bkClose(); };
   P.addEventListener('pointerdown', e => { id = e.pointerId; sx = e.clientX; sy = e.clientY; st = performance.now(); });
   P.addEventListener('pointerup', e => { if (e.pointerId !== id) return; id = null;
     const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - st < 900){ BK.swiped = performance.now(); bkGo(BK.p + (dx < 0 ? 1 : -1)); } });
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && performance.now() - st < 900){ BK.swiped = performance.now(); } /* single-page Index: no page turning */ });
   P.addEventListener('pointercancel', () => { id = null; });
   // a swipe must not also press the button it started on
   P.addEventListener('click', e => { if (BK.swiped && performance.now() - BK.swiped < 400){ e.stopPropagation(); e.preventDefault(); } }, true);
 })();
 document.addEventListener('keydown', e => {
   if (!BK.open) return;
-  if (e.key === 'ArrowRight'){ e.preventDefault(); bkGo(BK.p + 1); }
-  else if (e.key === 'ArrowLeft'){ e.preventDefault(); bkGo(BK.p - 1); }
-  else if (e.key === 'Escape'){ e.preventDefault(); bkClose(); }
+  if (e.key === 'Escape'){ e.preventDefault(); bkClose(); }
   else if (e.key === 'Tab'){ const f = [...$('bkbook').querySelectorAll('button:not([disabled])')].filter(b => b.offsetParent && !b.closest('[hidden]'));
     if (!f.length) return; const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i < 0 ? 0 : i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
   else if (e.key === ' ' && !(e.target.closest && e.target.closest('button'))) e.preventDefault();
@@ -2390,8 +2387,8 @@ document.addEventListener('keydown', e => {
   e.stopPropagation();
 }, true);
 const bkHere = () => MODE === 'soon' ? bkPageOf(cur) : MODE === 'stop' ? bkPageOf(cur) : 0;
-$('capbook').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, bkHere()); };
-$('bookbtn').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, bkHere()); };
+$('capbook').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
+$('bookbtn').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
 if ($('bookpill')) $('bookpill').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
 
 // Settings (gear, top-right): holds the text size selector; closes on outside click, Esc, or the close button
