@@ -550,6 +550,10 @@ S = {
  'gazapeace2025': ('primary', 'US-brokered Gaza peace plan (10 October 2025) and UN Security Council Resolution 2803 (17 November 2025).', 'https://en.wikipedia.org/wiki/Gaza_war', 'search'),
  'iran2026': ('primary', 'Reuters and AP reporting on the 2026 Iran–US–Israel war beginning 28 February 2026 and regional spillover into Lebanon.', 'https://en.wikipedia.org/wiki/2026_Iran_war', 'search'),
  'merneptah': ('scholarship', 'Kitchen, K. A., Ramesside Inscriptions; modern Israeli Central Bureau of Statistics and Jewish People Policy Institute demographics.', 'https://en.wikipedia.org/wiki/Merneptah_Stele', 'search'),
+ # Book Two Chapter 1 (550 BC: Cyrus the Great & the Birth of Persia)
+ 'unesco_pasargadae': ('archaeology', 'UNESCO World Heritage Centre — Pasargadae (inscribed 2004): first dynastic capital of the Achaemenid Empire, founded by Cyrus II in Pars (Fars).', 'https://whc.unesco.org/en/list/1106/', 'opened'),
+ 'iranica_cyrus': ('scholarship', "Dandamayev, M. A. 'Cyrus iii. Cyrus II the Great'. Encyclopaedia Iranica, vol. VI, fasc. 5, pp. 516–521.", 'https://www.iranicaonline.org/articles/cyrus-iii', 'opened'),
+ 'stronach1978': ('archaeology', 'Stronach, D. (1978). Pasargadae: A Report on the Excavations Conducted by the British Institute of Persian Studies from 1961 to 1963. Oxford: Clarendon Press.', 'https://www.iranicaonline.org/articles/pasargadae', 'opened'),
 }
 
 def export():

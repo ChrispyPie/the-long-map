@@ -383,6 +383,8 @@ check_stop(stop1973, era1973, "jews-1973")
 check_stop(stop1982, era1982, "jews-1982")
 check_stop(stop2000, era2000, "jews-2000")
 check_stop(stop2023, era2023, "jews-2023")
+import story_persians
+check_stop(story_persians.STOP_550, story_persians.ERA_550, "persians-550")
 def w(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p,"w"), ensure_ascii=False, separators=(",",":"))
@@ -440,6 +442,9 @@ w("data/stories/jews/1973ad.json", stop1973)
 w("data/stories/jews/1982ad.json", stop1982)
 w("data/stories/jews/2000ad.json", stop2000)
 w("data/stories/jews/2023ad.json", stop2023)
+w("data/eras/persians-550bc.json", story_persians.ERA_550)
+w("data/stories/persians/story.json", story_persians.STORY)
+w("data/stories/persians/550bc.json", story_persians.STOP_550)
 for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099, stop1517, stop1665, stop1882, stop1917, stop1939, stop1948, stop1950, stop1967, stop1973, stop1982, stop2000, stop2023):
     play, tin = st["play"], st["transitionIn"]
     print(st["label"], "events", len(st["events"]), "play beats", len(play["beats"]), "words", play["words"], "voice min", round(sum(b.get("audioMs", b["duration"])+b["pauseAfter"] for b in play["beats"])/60000, 1),
