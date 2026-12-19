@@ -455,6 +455,22 @@ S = {
  'shaw1930': ('primary', 'Report of the Commission on the Palestine Disturbances of August 1929 (Shaw Report), Cmd. 3530, London: HMSO, 1930.', 'https://en.wikipedia.org/wiki/1929_Palestine_riots', 'search'),
  'cohen2015': ('scholarship', 'Cohen, H. (2015). Year Zero of the Arab-Israeli Conflict: 1929. Waltham, MA: Brandeis University Press.', 'https://en.wikipedia.org/wiki/1929_Hebron_massacre', 'search'),
  'peel1937': ('primary', 'Palestine Royal Commission Report (Peel Report), Cmd. 5479, London: HMSO, July 1937.', 'https://en.wikipedia.org/wiki/Peel_Commission', 'search'),
+ 'whitepaper1939': ('primary', 'Palestine: Statement of Policy (MacDonald White Paper), Cmd. 6019, London: HMSO, May 1939.', 'https://en.wikipedia.org/wiki/White_Paper_of_1939', 'search'),
+ 'hilberg2003': ('scholarship', 'Hilberg, R. (2003). The Destruction of the European Jews (3rd ed.). New Haven: Yale University Press.', 'https://en.wikipedia.org/wiki/The_Holocaust', 'search'),
+ 'friedlander2007': ('scholarship', 'Friedländer, S. (2007). The Years of Extermination: Nazi Germany and the Jews, 1939–1945. New York: HarperCollins.', 'https://en.wikipedia.org/wiki/The_Holocaust', 'search'),
+ 'browning2004': ('scholarship', 'Browning, C. R. (2004). The Origins of the Final Solution: The Evolution of Nazi Jewish Policy, September 1939–March 1942. Lincoln: University of Nebraska Press / Yad Vashem.', 'https://en.wikipedia.org/wiki/Wannsee_Conference', 'search'),
+ 'yadvashem': ('scholarship', 'Yad Vashem: The World Holocaust Remembrance Center — Holocaust Resource Center and Righteous Among the Nations Database.', 'https://www.yadvashem.org/holocaust/about.html', 'search'),
+ 'ushmm': ('scholarship', 'United States Holocaust Memorial Museum — Holocaust Encyclopedia.', 'https://encyclopedia.ushmm.org/', 'search'),
+ 'gutman1994': ('scholarship', 'Gutman, I. (1994). Resistance: The Warsaw Ghetto Uprising. Boston: Houghton Mifflin / USHMM.', 'https://en.wikipedia.org/wiki/Warsaw_Ghetto_Uprising', 'search'),
+ 'mazower2004': ('scholarship', 'Mazower, M. (2004). Salonica, City of Ghosts: Christians, Muslims and Jews, 1430–1950. London: HarperCollins.', 'https://en.wikipedia.org/wiki/History_of_the_Jews_in_Thessaloniki', 'search'),
+ 'ofer1990': ('scholarship', 'Ofer, D. (1990). Escaping the Holocaust: Illegal Immigration to the Land of Israel, 1939–1944. New York: Oxford University Press.', 'https://en.wikipedia.org/wiki/Aliyah_Bet', 'search'),
+ 'frantz2003': ('scholarship', "Frantz, D. & Collins, C. (2003). Death on the Black Sea: The Untold Story of the Struma and World War II's Holocaust at Sea. New York: Ecco.", 'https://en.wikipedia.org/wiki/Struma_disaster', 'search'),
+ 'cohen1966': ('scholarship', "Cohen, H. J. (1966). 'The Anti-Jewish Farhud in Baghdad, 1941.' Middle Eastern Studies 3(1), 2–17.", 'https://en.wikipedia.org/wiki/Farhud', 'search'),
+ 'bashkin2012': ('scholarship', 'Bashkin, O. (2012). New Babylonians: A History of Jews in Modern Iraq. Stanford: Stanford University Press.', 'https://en.wikipedia.org/wiki/Farhud', 'search'),
+ 'beckman1998': ('scholarship', 'Beckman, M. (1998). The Jewish Brigade: An Army with Two Masters, 1944–45. Staplehurst: Spellmount.', 'https://en.wikipedia.org/wiki/Jewish_Brigade', 'search'),
+ 'biltmore1942': ('primary', 'The Biltmore Program, adopted by the Extraordinary Zionist Conference at the Biltmore Hotel, New York, 11 May 1942.', 'https://en.wikipedia.org/wiki/Biltmore_Conference', 'search'),
+ 'brenner1997': ('scholarship', 'Brenner, M. (1997). After the Holocaust: Rebuilding Jewish Lives in Postwar Germany. Princeton: Princeton University Press.', 'https://en.wikipedia.org/wiki/Displaced_persons_camps_in_post%E2%80%93World_War_II_Europe', 'search'),
+ 'neufeld2000': ('scholarship', "Neufeld, M. J. & Berenbaum, M., eds. (2000). The Bombing of Auschwitz: Should the Allies Have Attempted It? New York: St. Martin's Press.", 'https://en.wikipedia.org/wiki/Auschwitz_bombing_debate', 'search'),
 }
 
 def export():

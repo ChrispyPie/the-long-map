@@ -131,6 +131,10 @@ CH19 = [B("After pogroms in Russia, pioneers found farming villages from eightee
           A, ["klier2011", "vital1975", "baselprogram", "fellman1973", "near1992"], vis=[fo([34.9, 32.2], 5)],
           display="After pogroms in Russia, pioneers found farming villages from 1882. Herzl calls the first Zionist congress, Hebrew is spoken again, and Tel Aviv and the first kibbutz are born.")]
 
+CH20 = [B("In nineteen seventeen Britain promises a Jewish national home in Palestine and takes Jerusalem. Under the British Mandate, settlement grows, riots break out in nineteen twenty one and nineteen twenty nine, and in nineteen thirty seven Britain proposes partition.",
+          A, ["balfour1917", "mandate1922", "shaw1930", "peel1937"], vis=[fo([35.1, 31.9], 5)],
+          display="In 1917 Britain promises a Jewish national home in Palestine and takes Jerusalem. Under the British Mandate, settlement grows, riots break out in 1921 and 1929, and in 1937 Britain proposes partition.")]
+
 # From Chapter 18 on, the first thirteen chapters are told as five eras (new lines, new recording), so the recap
 # stays well under 200 s however long the book grows.
 ERAS = [B("In twelve oh seven BC, an Egyptian stone names a people called Israel, in Canaan. Tradition remembers judges, and the kings David and Solomon. By about nine thirty BC there are two kingdoms, Israel and Judah.",
@@ -158,7 +162,7 @@ ERAS = [B("In twelve oh seven BC, an Egyptian stone names a people called Israel
           display="In AD 70 Rome destroys the Temple, and after Bar Kokhba's revolt Jerusalem is closed to Jews.")]
 def recap_eras(n_done):
     """from Chapter 18: eras for Chapters 1-13, then one block per later chapter"""
-    blocks = [CH14, CH15, CH16, CH17, CH18, CH19][:n_done - 13]
+    blocks = [CH14, CH15, CH16, CH17, CH18, CH19, CH20][:n_done - 13]
     beats = [OPEN()] + ERAS + [b for blk in blocks for b in blk]
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
@@ -182,7 +186,7 @@ def recap(n_done):
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:
