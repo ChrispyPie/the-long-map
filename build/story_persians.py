@@ -206,7 +206,7 @@ STOP_2700 = {
         "prompt": "Explore ancient Iran from 2700 BC: tap Susa, Chogha Zanbil, Anshan, the Zagros and Alborz mountains, and the steppe migration route.",
         "key": ["susa", "choghazanbil", "anshan", "zagros", "alborz", "damavand", "dasht_e_kavir", "dasht_e_lut", "steppe", "oxus", "bactria", "ecbatana", "nineveh"],
     },
-    "play": {"zoneObjects": {"persia": "persia", "steppe": "steppe"}, "beats": NAR2700.clean(NAR2700.PLAY)},
+    "play": {"to": -1000, "title": "From c. 2700 BC to c. 1000 BC", "intro": "Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.", "zoneObjects": {"persia": "persia", "steppe": "steppe"}, "beats": NAR2700.clean(NAR2700.PLAY)},
     "quick": {"beats": NAR2700.clean(NAR2700.QUICK)},
 }
 
@@ -361,7 +361,7 @@ STOP_1000 = {
         "prompt": "Explore the world of Zarathustra and Media: tap Bactria, Sistan, Yazd, Parsua, Ecbatana, Nineveh, and the Halys River.",
         "key": ["bactria", "sistan", "yazd", "parsua", "ecbatana", "anshan", "nineveh", "babylon", "halys", "sardis"],
     },
-    "play": {"zoneObjects": {}, "beats": NAR1000.clean(NAR1000.PLAY)},
+    "play": {"to": -550, "title": "From c. 1000 BC to 550 BC", "intro": "Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.", "zoneObjects": {}, "beats": NAR1000.clean(NAR1000.PLAY)},
     "quick": {"beats": NAR1000.clean(NAR1000.QUICK)},
 }
 
@@ -533,6 +533,6 @@ STOP_550 = {
         "prompt": "Explore the Persian world of 550 BC: tap the key cities, mountains, and rivers before you play.",
         "key": ["anshan", "susa", "pasargadae", "ecbatana", "sardis", "babylon", "opis", "sippar", "bactria", "jaxartes", "zagros", "alborz", "tigris", "euphrates"],
     },
-    "play": {"zoneObjects": {}, "beats": NAR550.clean(NAR550.PLAY)},
+    "play": {"to": -522, "title": "From 550 BC to 522 BC", "intro": "Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.", "zoneObjects": {}, "beats": NAR550.clean(NAR550.PLAY)},
     "quick": {"beats": NAR550.clean(NAR550.QUICK)},
 }

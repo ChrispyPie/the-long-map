@@ -669,7 +669,7 @@ function showStep(i, fly = true){
     h = `<div class="kicker">Chapter ${chapNo(cur)} · ${esc(STOP.label)} · Explore</div><h2>The map at the end of Chapter ${chapNo(cur)}</h2>` +
         `<p>This is the map as the story left it. Open each key place or people to read its fact box; unexplored ones glow, explored ones get a check.</p>` +
         (s ? `<div class="cta"><button type="button" class="play big" id="xpnext">${s.file ? `Continue to Chapter ${chapNo(k)} ▶` : `Next: ${esc(s.label)} · coming soon ›`}</button></div>`
-           : `<div class="bookend"><div class="sub">End of Book One</div><p>You have reached the end of ${esc(STORY.title)} — all ${parts().length} chapters.</p><div class="cta"><button type="button" class="play big" id="xpendbook">Open the book · all ${parts().length} chapters</button><button type="button" id="xpendstart">‹ Back to Chapter 1</button></div></div>`) +
+           : `<div class="bookend"><div class="sub">End of ${esc(STORY.book || 'Book One')}</div><p>You have reached the end of ${esc(STORY.title)} — all ${parts().length} chapters.</p><div class="cta"><button type="button" class="play big" id="xpendbook">Open the book · all ${parts().length} chapters</button><button type="button" id="xpendstart">‹ Back to Chapter 1</button></div></div>`) +
         `<div class="sub xpcount"></div><ul class="checklist"></ul>` +
         `<button type="button" class="linkish" id="xpreset">Reset progress</button>`;
   } else if (e.explore){
@@ -1074,12 +1074,13 @@ const STEP = {
       if (!f.certainty){ const t = gZones.selectAll('text.zlabel').filter(z => z.id === f.zone).classed('gone', true).style('pointer-events','none'); ms ? fade(t, 0, ms) : t.style('opacity', 0); }
     });
     (x.add || []).forEach(a => {
-      const feat = rewind({type:'Feature', properties:{zone:a.zone, certainty:a.certainty, part:`Drawn for ${playToLabel()}: extent uncertain`}, geometry:{type:'Polygon', coordinates:[a.coords]}});
+      const ring = a.coords || a.ring; if (!ring) return;   // a malformed shape is skipped rather than stopping the film
+      const feat = rewind({type:'Feature', properties:{zone:a.zone, certainty:a.certainty, part: a.part || `Drawn for ${playToLabel()}: extent uncertain`}, geometry:{type:'Polygon', coordinates:[ring]}});
       FXZ.push(feat);
       const g = gZones.select('g');
       const el = a.certainty === 'people' ? g.append('path').attr('class',`israel tap added z-${a.zone}`) : g.append('path').attr('class', `zone tap unsure added z-${a.zone}`);
       el.datum(feat).attr('d', path).on('click', e => { e.stopPropagation(); openObj(ERA.zoneObjects[a.zone]); });
-      const t = g.append('text').datum({id:a.zone, c:a.labelAt}).attr('class', 'zlabel tap added' + (a.certainty === 'people' ? ' zl-people' : '')).text(a.label)
+      const t = g.append('text').datum({id:a.zone, c:a.labelAt || d3.geoCentroid(feat)}).attr('class', 'zlabel tap added' + (a.certainty === 'people' ? ' zl-people' : '')).text(a.label || '')
         .on('click', e => { e.stopPropagation(); openObj(ERA.zoneObjects[a.zone]); });
       if (ms && !REDUCED()){
         el.style('opacity', 0); t.style('opacity', 0);
@@ -1375,7 +1376,7 @@ function chapterEnd(){
   const c = $('choice'); document.body.classList.add('choosing', 'chapend');
   c.querySelector('.q').textContent = s ? `End of Chapter ${n}. What next?` : `End of ${STORY.title}. What next?`;
   $('choicego').textContent = s ? 'Stay with the story ›' : 'Open the book ›';
-  $('choicesub').textContent = s ? (s.file ? `Next: Chapter ${chapNo(k)} · ${s.label} · ${s.title}` : `Next: ${s.label} · coming soon`) : `You have reached the end of Book One — all ${parts().length} chapters.`;
+  $('choicesub').textContent = s ? (s.file ? `Next: Chapter ${chapNo(k)} · ${s.label} · ${s.title}` : `Next: ${s.label} · coming soon`) : `You have reached the end of ${STORY.book || 'Book One'} — all ${parts().length} chapters.`;
   c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); wake(); placeChoice();
   $('choicego').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; storyNext(e.currentTarget); };
   $('choicemap').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; exploreEnd(); };
