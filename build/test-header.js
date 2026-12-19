@@ -38,9 +38,10 @@ const D = process.argv[3] || '';
       if (mobile) {
         const k0 = await p.evaluate(() => { const b = document.getElementById('legbtn'), q = b.getBoundingClientRect(); return {txt: b.innerText.trim(), w: q.width, open: document.getElementById('legend').classList.contains('open')}; });
         await tap('#legbtn'); await p.waitForTimeout(200);
-        const k1 = await p.evaluate(() => ({open: document.getElementById('legend').classList.contains('open'), body: getComputedStyle(document.getElementById('legbody')).display !== 'none'}));
+        const k1 = await p.evaluate(() => ({open: document.getElementById('legend').classList.contains('open'), body: getComputedStyle(document.getElementById('legbody')).display !== 'none', items: [...document.querySelectorAll('#legbody > div')].map(d => d.textContent.trim()), note: (document.querySelector('#legbody .lnote') || {}).textContent || '', fits: (() => { const q = document.getElementById('legbody').getBoundingClientRect(); return q.left >= 0 && q.right <= innerWidth + .5; })()}));
         await tap('#legbtn'); await p.waitForTimeout(150);
         ok(n + ' "?" map key button opens the legend ' + JSON.stringify([k0, k1]), k0.txt === '?' && k0.w <= 40 && !k0.open && k1.open && k1.body);
+        ok(n + ' map key lists 3 zones + 4 map symbols + coastline note, no source labels ' + JSON.stringify(k1.items), k1.items.join('|') === 'Core, well documented|Extent uncertain|A people, no border|Capital / city|Unexplored place, tap to read|Route, march or migration|⚔Battle or siege' && k1.note === 'Modern coastlines shown for orientation.' && k1.fits && !/Attested|Disputed|Tradition|Imagine/.test(k1.items.join() + k1.note));
         if (bk === 'b2' && name === '390' && D) { await tap('#legbtn'); await p.waitForTimeout(200); await p.screenshot({path: D + '/mobile390_legend_open.png'}); await tap('#legbtn'); await p.waitForTimeout(150); await p.screenshot({path: D + '/mobile390_book2.png'}); }
       }
       // settings: open with gear, change size, persists, close via X, outside click, Escape
@@ -69,7 +70,10 @@ const D = process.argv[3] || '';
       const n = name + ' index ' + w;
       await p.goto(base + '?book=persians&ch=1', {waitUntil: 'networkidle'}); await p.waitForTimeout(1500);
       await p.evaluate(() => { const d = document.getElementById('deep'); if (d) d.hidden = true; });
-      await tap('#bookpill'); await p.waitForSelector('#bkpage li.cxch.open', {timeout: 6000}); await p.waitForTimeout(1300);
+      await tap(w === 'full' ? '#bookbtn' : '#bookpill'); await p.waitForSelector('#bkpage li.cxch.open', {timeout: 6000}); await p.waitForTimeout(1300);
+      { const ix = await p.evaluate(() => ({page: document.getElementById('bkbook').dataset.page, ribbon: !!document.getElementById('bkribbon'), nav: getComputedStyle(document.querySelector('.bknav')).display, open: [...document.querySelectorAll('#bkpage li.cxch.open .cxrow')].map(r => r.dataset.key), oldPage: /Resume at|page \d+ of/.test(document.getElementById('bkpage').innerText)}));
+        ok(n + ' ' + (w === 'full' ? '#bookbtn' : '#bookpill') + ' opens the single-page Index with Ch 1 expanded, no INDEX ribbon ' + JSON.stringify(ix), ix.page === '0' && !ix.ribbon && ix.nav === 'none' && ix.open.join() === 'persians:1' && !ix.oldPage);
+        if (w === 'full' && name === '390' && D) await p.screenshot({path: D + '/mobile390_single_index_bookbtn.png'}); }
       if (w !== 'explore') {
         await tap('#bkpage li.cxch.open [data-act="cplay"]'); await p.waitForTimeout(250);
         if (w === 'quick' && name === '390' && D) await p.screenshot({path: D + '/mobile390_compact_index.png'});

@@ -49,7 +49,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     await p.waitForSelector('#bkpage .cxbook[data-book="persians"] .cxhead', { timeout: 6000 });
     await p.waitForTimeout(1200);
     const ix = await p.evaluate(() => {
-      const heads = [...document.querySelectorAll('#bkpage li.cxtop > .cxhead')], nav = document.querySelector('.bknav').getBoundingClientRect();
+      const heads = [...document.querySelectorAll('#bkpage li.cxtop > .cxhead')], nav = (() => { const q = document.getElementById('bkpage').getBoundingClientRect(); return {top: q.bottom}; })();
       return { labels: heads.map(h => h.querySelector('.cxbt').textContent), exp: heads.map(h => h.getAttribute('aria-expanded')), bottoms: heads.map(h => h.getBoundingClientRect().bottom), hs: heads.map(h => h.getBoundingClientRect().height), navTop: nav.top,
         chRows: document.querySelectorAll('#bkpage .cxbook[data-book="jews"] li.cxch').length, open: [...document.querySelectorAll('#bkpage li.cxch.open')].map(l => l.querySelector('.cxrow').dataset.key),
         oneLine: [...document.querySelectorAll('#bkpage li.cxch:not(.open) .cxrow')].every(r => r.getBoundingClientRect().height <= 44), sum: (document.querySelector('#bkpage li.cxch.open .cxsum') || {}).textContent || '',
@@ -60,9 +60,12 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     ok(name + ' compact rows: all top-level rows short (' + ix.hs.map(Math.round).join(',') + ')', ix.hs.every(h => h <= 64));
     ok(name + ' current book lists its 28 chapters as compact one-line rows', ix.chRows === 28 && ix.oneLine);
     ok(name + ' current chapter (Ch 1) is expanded inline with a description + Play/Explore', ix.open.join() === 'jews:1' && ix.sum.length > 20 && ix.acts.length === 2 && /Play/.test(ix.acts[0]) && /Explore map/.test(ix.acts[1]));
+    ok(name + ' single-page Index: no red INDEX ribbon, no page-turner footer', await p.evaluate(() => !document.getElementById('bkribbon') && getComputedStyle(document.querySelector('.bknav')).display === 'none' && document.getElementById('bkbook').dataset.page === '0'));
+    await p.keyboard.press('ArrowRight'); await p.waitForTimeout(800);
+    ok(name + ' arrow keys do not turn to a chapter page', await p.evaluate(() => document.getElementById('bkbook').dataset.page === '0' && !!document.querySelector('#bkpage li.cxch.open')));
     // collapse Book One -> Intro/About and both books visible at a glance
     await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
-    const glance = await p.evaluate(() => { const nav = document.querySelector('.bknav').getBoundingClientRect(); return [...document.querySelectorAll('#bkpage li.cxtop > .cxhead')].every(h => h.getBoundingClientRect().bottom <= nav.top) && !document.querySelector('#bkpage .cxbook[data-book="jews"] li.cxch'); });
+    const glance = await p.evaluate(() => { const nav = (() => { const q = document.getElementById('bkpage').getBoundingClientRect(); return {top: q.bottom}; })(); return [...document.querySelectorAll('#bkpage li.cxtop > .cxhead')].every(h => h.getBoundingClientRect().bottom <= nav.top) && !document.querySelector('#bkpage .cxbook[data-book="jews"] li.cxch'); });
     ok(name + ' tapping the expanded book collapses it; all rows visible without scrolling', glance);
     // Intro / About expands in place
     await p.click('#bkpage .cxabout > .cxhead');
