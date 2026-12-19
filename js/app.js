@@ -1051,7 +1051,18 @@ const STEP = {
       el.datum(feat).attr('d', path).on('click', e => { e.stopPropagation(); openObj(ERA.zoneObjects[a.zone]); });
       const t = g.append('text').datum({id:a.zone, c:a.labelAt}).attr('class', 'zlabel tap added' + (a.certainty === 'people' ? ' zl-people' : '')).text(a.label)
         .on('click', e => { e.stopPropagation(); openObj(ERA.zoneObjects[a.zone]); });
-      if (ms){ el.style('opacity', 0); t.style('opacity', 0); fade(el, 1, ms); fade(t, 1, ms); }
+      if (ms && !REDUCED()){
+        el.style('opacity', 0); t.style('opacity', 0);
+        // sweep a crisp border stroke around the new territory while its fill blooms in (pure stroke-dashoffset, 60fps on phone)
+        const len = el.node().getTotalLength ? el.node().getTotalLength() : 0;
+        if (len > 1){
+          const sw = g.append('path').datum(feat).attr('class', `zone-sweep z-${a.zone}`).attr('d', path)
+            .style('stroke-dasharray', `${len} ${len}`).style('stroke-dashoffset', len);
+          anim(ms * 0.72, f => sw.style('stroke-dashoffset', len * (1 - f)).style('opacity', f < 0.85 ? 1 : (1 - f) / 0.15));
+          at(PLAY.clock + ms * 0.76, () => sw.remove());
+        }
+        fade(el, 1, ms); at(PLAY.clock + ms * 0.3, () => fade(t, 1, ms * 0.6));
+      } else if (ms){ el.style('opacity', 0); t.style('opacity', 0); fade(el, 1, ms); fade(t, 1, ms); }
       redrawZones(); scaleMarks();
     });
   },
@@ -1879,9 +1890,9 @@ function mapGhost(){
   return g;
 }
 function mapFadeIn(ghost){
-  if (ghost) setTimeout(() => ghost.remove(), 650);
+  if (ghost) setTimeout(() => ghost.remove(), 800);
   if (REDUCED() || !ghost) return;
-  [gZones.node(), gPts.node()].forEach(n => { n.classList.remove('mapin'); void n.getBoundingClientRect; n.classList.add('mapin'); clearTimeout(n._mapin); n._mapin = setTimeout(() => n.classList.remove('mapin'), 700); });
+  [gZones.node(), gPts.node()].forEach(n => { n.classList.remove('mapin'); void n.getBoundingClientRect(); n.classList.add('mapin'); clearTimeout(n._mapin); n._mapin = setTimeout(() => n.classList.remove('mapin'), 820); });
 }
 async function go(i){
   if (PLAY) playStop(true);

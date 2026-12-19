@@ -268,8 +268,9 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .cap2 .crow .cc { font-size:11px; letter-spacing:.04em; } .cap2 .crow .cc.on { background:var(--ink); color:var(--paper-hi); border-color:var(--ink); }
   body.playing .legend, body.playing .hint { display:none; }
   /* chapter change on the map: old borders fade out, new borders and places fade in */
-  #map .ghost { pointer-events:none; animation:mapout .6s ease-in forwards; }
-  #map .mapin { animation:mapin .6s ease-out; }
+  #map .ghost { pointer-events:none; animation:mapout .75s cubic-bezier(.4,0,.2,1) forwards; }
+  #map .mapin { animation:mapin .75s cubic-bezier(.2,0,.2,1); }
+  .zone-sweep { fill:none; stroke-width:2.6; stroke-opacity:.92; stroke-linecap:round; vector-effect:non-scaling-stroke; pointer-events:none; }
   @keyframes mapout { from { opacity:1; } to { opacity:0; } }
   @keyframes mapin { from { opacity:0; } to { opacity:1; } }
   @media (prefers-reduced-motion: reduce){ #map .ghost { display:none; } #map .mapin { animation:none; } }
