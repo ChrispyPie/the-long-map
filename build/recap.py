@@ -163,9 +163,15 @@ ERAS = [B("In twelve oh seven BC, an Egyptian stone names a people called Israel
 CH21 = [B("In nineteen thirty nine Britain shuts the gates of Palestine just as Nazi Germany murders six million European Jews in the Shoah, leaving survivors demanding a state.",
           A, ["whitepaper1939", "yadvashem", "ushmm"], vis=[fo([19.2, 50.0], 2.2)],
           display="In 1939 Britain shuts the gates of Palestine just as Nazi Germany murders six million European Jews in the Shoah, leaving survivors demanding a state.")]
+CH22 = [B("After the United Nations votes for partition, Israel declares independence in nineteen forty eight and survives the war that follows.",
+          A, ["shapira2012", "shlaim2000"], vis=[fo([35.0, 31.8], 5)],
+          display="After the UN votes for partition, Israel declares independence in 1948 and survives the war that follows.")]
+CH23 = [B("Through the nineteen fifties and sixties, mass immigration from Europe and Arab lands doubles Israel's population as it builds a state and fights in Sinai.",
+          A, ["lawofreturn", "stillman1991", "suez1956"], vis=[fo([35.0, 31.5], 4)],
+          display="Through the 1950s and 1960s, mass immigration from Europe and Arab lands doubles Israel's population as it builds a state and fights in Sinai.")]
 def recap_eras(n_done):
     """from Chapter 18: eras for Chapters 1-13, then one block per later chapter"""
-    blocks = [CH14, CH15, CH16, CH17, CH18, CH19, CH20, CH21][:n_done - 13]
+    blocks = [CH14, CH15, CH16, CH17, CH18, CH19, CH20, CH21, CH22, CH23][:n_done - 13]
     beats = [OPEN()] + ERAS + [b for blk in blocks for b in blk]
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
@@ -189,7 +195,7 @@ def recap(n_done):
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20), 1948: recap_eras(21)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20), 1948: recap_eras(21), 1950: recap_eras(22), 1967: recap_eras(23)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:

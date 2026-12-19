@@ -541,6 +541,22 @@ later("rabbah", 1948, "Amman, capital of the Hashemite Kingdom of Transjordan (r
 later("gaza", 1948, "Coastal city and surrounding strip administered by Egypt after the 1948–1949 war, absorbing roughly 200,000 Palestinian Arab refugees.",["morris2008","armistice1949"],people="Arabs")
 later("egypt", 1948, "Kingdom of Egypt. Invaded southern Palestine in May 1948 and administered the Gaza Strip under the February 1949 Rhodes armistice.",["morris2008","armistice1949"],people="Egyptians; Jews until 1950s")
 
+
+# ---------- Chapters 23-24 (1950-1967): modern states, regions, and places ----------
+o("yemen","state","Yemen & Aden",{"zone":"yemen"},2,"Southern tip of the Arabian Peninsula, home to an ancient Jewish community; ~49,000 Yemenite Jews were airlifted to Israel from Aden in 1949–1950.",["magiccarpet","stillman1991"],people="Yemenis and Jews",since=1948)
+o("amman","city","Amman",{"at":[35.93,31.95]},2,"Capital of Jordan; King Hussein ruled East Jerusalem and the West Bank from Amman until June 1967.",["shlaim2000","oren2002"],people="Jordanians",since=1948)
+o("aden","city","Aden",{"at":[45.03,12.79]},3,"British-controlled port on the southern tip of Arabia; staging point where ~49,000 Yemenite Jews boarded planes for Israel during Operation Magic Carpet (1949–1950).",["magiccarpet"],people="Arabs and British",since=1950)
+o("casablanca","city","Casablanca",{"at":[-7.59,33.57]},3,"Morocco's largest port and centre of Moroccan Jewry, from which tens of thousands of Jews emigrated to Israel in the 1950s and 1960s.",["stillman1991"],people="Moroccans and Jews",since=1950)
+o("suez","city","Suez Canal",{"at":[32.55,29.97]},2,"Strategic waterway linking the Mediterranean and Red Sea; nationalised by Nasser in July 1956 and the front line of the 1967–1970 War of Attrition.",["suez1956","attrition"],people="Egyptians",since=1950)
+o("sharm","city","Sharm el-Sheikh",{"at":[34.33,27.91]},3,"Coastal outpost at the southern tip of Sinai commanding the Straits of Tiran; taken by Israel in 1956, patrolled by UNEF until May 1967, and retaken in June 1967.",["suez1956","tiran1967"],people="Egyptians",since=1950)
+o("luxembourg","city","Luxembourg",{"at":[6.13,49.61]},3,"European capital where Israel and West Germany signed the 1952 Reparations Agreement.",["reparations1952"],people="Luxembourgers",since=1950)
+o("kinneret","city","Sea of Galilee",{"at":[35.58,32.82]},2,"Israel's primary freshwater lake (Lake Kinneret), intake point of the 1964 National Water Carrier pumping water south to the Negev.",["watercarrier"],people="Jews",since=1950)
+o("golan","region","Golan Heights",{"at":[35.75,33.00]},2,"Basalt plateau overlooking the Sea of Galilee and northern Israel; captured from Syria on 9–10 June 1967.",["golan1967","oren2002"],people="Syrians, Druze, and Jews",since=1967)
+o("khartoum","city","Khartoum",{"at":[32.56,15.50]},3,"Capital of Sudan, where the Arab League summit of September 1967 issued the 'Three Nos' resolution.",["khartoum1967"],people="Sudanese",since=1967)
+later("jerusalem", 1950, "Seat of the Knesset, which passed the Law of Return in 1950, saw fierce protests over German reparations in 1952, and hosted the 1961 trial of Adolf Eichmann.",["lawofreturn","reparations1952","eichmann1961"],people="Jews and Arabs")
+later("jerusalem", 1967, "Following fierce fighting at Ammunition Hill, Israeli paratroopers entered the Old City on 7 June 1967 and reached the Western Wall for the first time in 19 years; Israel unified the city under its jurisdiction.",["ammunitionhill","westernwall1967","oren2002"],people="Jews and Arabs")
+later("gaza", 1967, "Coastal strip held by Egypt from 1948 to 1967 and captured by Israel in June 1967.",["oren2002"],people="Palestinian Arabs")
+
 UNTIL = {
     "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
     "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)

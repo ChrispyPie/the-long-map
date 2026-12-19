@@ -20,6 +20,8 @@ import narration_jews_1882 as NAR1882
 import narration_jews_1917 as NAR1917
 import narration_jews_1939 as NAR1939
 import narration_jews_1948 as NAR1948
+import narration_jews_1950 as NAR1950
+import narration_jews_1967 as NAR1967
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -75,11 +77,16 @@ STORY = {
    "years":"1939–1945","summary":"Britain's May 1939 White Paper restricts Jewish immigration to Palestine just as the Second World War begins. Nazi Germany murders six million European Jews in the Shoah. Refugees risk sea crossings, Jews resist in the ghettos and camps and serve in the Jewish Brigade, and in 1945 survivors gather in displaced persons camps demanding a state."},
   {"year":1948,"label":"1948","title":"Independence and War","era":"data/eras/1948ad.json","file":"data/stories/jews/1948ad.json",
    "years":"1947–1949","summary":"The United Nations votes to partition Palestine. Civil war erupts, and on 14 May 1948 David Ben-Gurion proclaims the State of Israel. Five Arab states invade, West Jerusalem is saved by the Burma Road, and the 1949 Rhodes armistices draw the Green Line while hundreds of thousands of Palestinian Arabs and Jews from Arab lands are uprooted."},
-  {"year":1950,"label":"1950","title":"Mass aliyah and building a state",
-   "summary":"Coming soon. Ships and planes bring hundreds of thousands of newcomers from Europe, Yemen, and Iraq, doubling Israel's population in three years.",
-   "soon":{"title":"Mass aliyah and building a state","text":"Next chapter coming soon. From 1948 to 1951, waves of Holocaust survivors and Jewish communities from Yemen, Iraq, and North Africa double the young country's population. What happens next is where the next chapter begins.",
-     "hl":["telaviv","haifa","jerusalem"],"focus":{"c":[35.0,31.8],"k":5}}},
-  {"year":1979,"label":"1979","title":"Egypt–Israel peace"}]
+  {"year":1950,"label":"1950","title":"Mass Aliyah and Building a State","era":"data/eras/1950ad.json","file":"data/stories/jews/1950ad.json",
+   "years":"1950–1966","summary":"The Law of Return doubles Israel's population with Holocaust survivors and ancient communities from Yemen, Iraq, and North Africa. Through austerity, German reparations, the 1956 Sinai campaign, the Eichmann trial, and the National Water Carrier, a fragile outpost becomes a state."},
+  {"year":1967,"label":"1967","title":"The Six-Day War","era":"data/eras/1967ad.json","file":"data/stories/jews/1967ad.json",
+   "years":"1967–1970","summary":"After Egypt expels UN peacekeepers and closes the Straits of Tiran, Israel launches Operation Focus and defeats Egypt, Jordan, and Syria in six days. Paratroopers reach the Western Wall, and the map of the Middle East is redrawn."},
+  {"year":1973,"label":"1973","title":"Yom Kippur and peace with Egypt",
+   "summary":"Coming soon. The 1973 surprise attack on Yom Kippur, Sadat's journey to Jerusalem, and the Camp David peace treaty.",
+   "soon":{"title":"Yom Kippur and peace with Egypt",
+           "text":"Next chapter coming soon. On Yom Kippur in October 1973, Egypt and Syria launch a surprise attack across the Suez Canal and the Golan Heights. Six years later, Israel and Egypt sign the first Arab–Israeli peace treaty at Camp David.",
+           "hl":["jerusalem","suez","golan","cairo"],
+           "focus":{"c":[34.5,30.8],"k":4.5}}}]
 }
 STOP = {
  "story":"jews","year":-1207,"label":"1207 BC","title":"Israel is named",
@@ -1528,3 +1535,113 @@ STOP1948 = {
 }
 STOP1948["quick"] = {"title":"Chapter 22 in brief", "ambient":"desert", "beats":NAR1948.clean(NAR1948.QUICK)}
 STOP1948["recap"] = {"title": "The story so far", "ambient":"desert", "beats": _RECAP.RECAPS[1948]}
+
+STOP1950 = {
+ "story":"jews","year":1950,"label":"1950","title":"Mass Aliyah and Building a State",
+ "keyObjects":["jerusalem","telaviv","haifa","aden","baghdad","casablanca","suez","sharm","kinneret"],
+ "transitionIn":{"text":"1950. The war for independence has ended in fragile armistice lines. Under the Law of Return, Israel's Jewish population doubles in three years as newcomers arrive from Europe, Yemen, Iraq, and North Africa.",
+   "title":"1950: Mass Aliyah and Building a State","ambient":"desert","beats":NAR1950.clean(NAR1950.INTRO_BEATS)},
+ "transitionOut":{"to":1967,"text":"Next: the Six-Day War of 1967."},
+ "events":[
+  {"id":"lawofreturn","kicker":"5 July 1950","title":"The Law of Return","date":"1950","cert":A,
+   "text":"The Knesset unanimously passed the Law of Return, granting every Jew worldwide the right to immigrate to Israel and acquire citizenship. Combined with the Nationality Law (1952), it made Israel an open refuge for persecuted communities.",
+   "why":"Codified the foundational mission of the Jewish state and enabled the doubling of its population within three years.",
+   "claims":[["Enactment of the Law of Return, 5 July 1950.",A,["lawofreturn"]]],
+   "src":["lawofreturn","shapira2012"],"objects":["jerusalem"],"focus":{"c":[35.23,31.78],"k":7},"hl":["jerusalem"]},
+  {"id":"magiccarpet","kicker":"1949–1950","title":"Operation Magic Carpet (Yemen)","date":"1949–1950","cert":A,
+   "text":"Nearly 49,000 Yemenite Jews walked across desert and mountains to British-controlled Aden and were flown to Israel in ~380 secret airlift flights.",
+   "why":"Brought one of the oldest and most distinct Jewish communities in the world to Israel.",
+   "claims":[["Operation Magic Carpet airlifted ~49,000 Yemenite Jews.",A,["magiccarpet","stillman1991"]]],
+   "src":["magiccarpet","stillman1991"],"objects":["aden","telaviv"],"focus":{"c":[39.0,22.0],"k":3},"hl":["aden","telaviv"]},
+  {"id":"ezranehemiah","kicker":"1950–1952","title":"Operation Ezra and Nehemiah (Iraq)","date":"1950–1952","cert":A,
+   "text":"After anti-Jewish decrees, arrests, and bombings in Iraq, roughly 120,000 Iraqi Jews renounced citizenship and property to be airlifted to Israel, ending a 2,500-year community rooted in ancient Babylon. Hundreds of thousands more arrived from Morocco, Tunisia, Libya, Algeria, and Egypt.",
+   "why":"Transformed Israel's demographics into a blend of Middle Eastern, North African, and European Jewry.",
+   "claims":[["Airlift of ~120,000 Iraqi Jews and subsequent North African aliyah.",A,["ezranehemiah","stillman1991"]]],
+   "src":["ezranehemiah","stillman1991","shapira2012"],"objects":["baghdad","casablanca","telaviv"],"focus":{"c":[36.0,32.0],"k":4},"hl":["baghdad","telaviv"]},
+  {"id":"maabarot","kicker":"1950–1955","title":"Ma'abarot and Austerity (Tzena)","date":"1950–1955","cert":A,
+   "text":"More than 100 transit camps (ma'abarot) of canvas tents and tin shacks housed hundreds of thousands of immigrants during severe food and goods rationing (tzena). Mizrahi newcomers faced disproportionate hardship and cultural marginalisation by the veteran Ashkenazi establishment.",
+   "why":"Forged Israel's development towns and left social debates that still shape Israeli politics.",
+   "claims":[["Over 100 ma'abarot transit camps and tzena rationing in early 1950s.",A,["maabarot","segev1986"]]],
+   "src":["maabarot","segev1986"],"objects":["haifa","telaviv","beersheba"],"focus":{"c":[35.0,32.0],"k":6},"hl":["haifa","telaviv"]},
+  {"id":"reparations","kicker":"10 September 1952","title":"West German Reparations Agreement","date":"1952","cert":A,
+   "text":"Facing near-bankruptcy, Ben-Gurion's government signed the Luxembourg Agreement with West Germany for 3 billion Deutschmarks in ships, machinery, and fuel. Menachem Begin led furious protests outside the Knesset against taking 'blood money.'",
+   "why":"Provided the industrial lifeline that stabilised Israel's economy, at the cost of a bitter national trauma.",
+   "claims":[["Luxembourg Agreement (3 billion DM) signed 10 September 1952.",A,["reparations1952","shapira2012"]]],
+   "src":["reparations1952","shapira2012"],"objects":["jerusalem","luxembourg"],"focus":{"c":[22.0,42.0],"k":2.5},"hl":["jerusalem","luxembourg"]},
+  {"id":"suez1956","kicker":"Oct–Nov 1956","title":"Suez Crisis and Sinai Campaign","date":"1956","cert":A,
+   "text":"After fedayeen border raids, Nasser's Czech arms deal, the blockade of the Straits of Tiran, and nationalisation of the Suez Canal, Israel coordinated with Britain and France and conquered Gaza and Sinai in a week. US and Soviet pressure forced withdrawal in 1957, but UNEF deployed in Sinai and Eilat opened to shipping.",
+   "why":"Secured a decade of quiet on the southern border and established Israel's military reputation.",
+   "claims":[["Israeli Sinai Campaign (Oct–Nov 1956), withdrawal, and UNEF deployment.",A,["suez1956","shlaim2000"]]],
+   "src":["suez1956","shlaim2000"],"objects":["suez","sharm","eilat","cairo"],"focus":{"c":[33.5,29.8],"k":5},"hl":["suez","sharm","eilat"]},
+  {"id":"eichmann","kicker":"1960–1962","title":"The Trial of Adolf Eichmann","date":"1961","cert":A,
+   "text":"Captured in Argentina by Mossad in May 1960 and tried in a glass booth in Jerusalem in 1961, SS organiser Adolf Eichmann faced over 100 Holocaust survivors testifying live on radio. Convicted of crimes against the Jewish people and humanity, he was executed in 1962.",
+   "why":"Broke the silence around the Holocaust in Israel and across the world, giving survivors a public voice.",
+   "claims":[["Capture (1960), Jerusalem trial (1961), and execution (1962) of Adolf Eichmann.",A,["eichmann1961","arendt1963"]]],
+   "src":["eichmann1961","arendt1963","shapira2012"],"objects":["jerusalem"],"focus":{"c":[35.23,31.78],"k":7},"hl":["jerusalem"]},
+  {"id":"watercarrier","kicker":"June 1964","title":"The National Water Carrier","date":"1964","cert":A,
+   "text":"Israel completed its largest engineering project: pipes, canals, and pumping stations moving water from the Sea of Galilee south to the Negev. Syria's attempts to divert Jordan headwaters triggered border clashes along the Golan.",
+   "why":"Enabled agricultural expansion in the Negev and became a flashpoint on the road to 1967.",
+   "claims":[["Completion of National Water Carrier (1964) and Syrian headwater clashes.",A,["watercarrier","shlaim2000"]]],
+   "src":["watercarrier","shlaim2000"],"objects":["kinneret","beersheba","damascus"],"focus":{"c":[35.4,32.4],"k":6},"hl":["kinneret","beersheba"]},
+ ],
+ "explore":{"key":["jerusalem","telaviv","haifa","aden","baghdad","casablanca","suez","sharm","kinneret"],
+            "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{"title":"Mass Aliyah and Building a State","ambient":"desert","zoneObjects":{},"beats":NAR1950.clean(NAR1950.PLAY),"to":1967},
+}
+STOP1950["quick"] = {"title":"Chapter 23 in brief","ambient":"desert","beats":NAR1950.clean(NAR1950.QUICK)}
+STOP1950["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1950]}
+
+STOP1967 = {
+ "story":"jews","year":1967,"label":"1967","title":"The Six-Day War",
+ "keyObjects":["jerusalem","telaviv","suez","sharm","eilat","golan","gaza","cairo","amman","damascus"],
+ "transitionIn":{"text":"May 1967. Egypt expels UN peacekeepers from Sinai, masses troops on the border, and closes the Straits of Tiran. In six days in June, Israel defeats Egypt, Jordan, and Syria and redraws the map of the Middle East.",
+   "title":"1967: The Six-Day War","ambient":"desert","beats":NAR1967.clean(NAR1967.INTRO_BEATS)},
+ "transitionOut":{"to":1973,"text":"Next: Yom Kippur and peace with Egypt."},
+ "events":[
+  {"id":"maycrisis","kicker":"May 1967","title":"UNEF Withdrawal and Straits of Tiran","date":"May 1967","cert":A,
+   "text":"Following a false Soviet intelligence warning of Israeli troops near Syria, Egypt's Nasser marched his army into Sinai, demanded UNEF peacekeepers withdraw, closed the Straits of Tiran to Israeli shipping (22 May), and signed a defence pact with Jordan (30 May).",
+   "why":"Created an acute existential crisis during Israel's three-week 'waiting period' and triggered the war.",
+   "claims":[["Soviet false warning, UNEF withdrawal, Tiran closure (22 May), and Jordan pact (30 May).",A,["oren2002","unef1967","tiran1967"]]],
+   "src":["oren2002","unef1967","tiran1967"],"objects":["cairo","suez","sharm","eilat"],"focus":{"c":[33.5,29.8],"k":5},"hl":["cairo","sharm","eilat"]},
+  {"id":"opfocus","kicker":"5 June 1967","title":"Operation Focus (Air Strike)","date":"5 June 1967","cert":A,
+   "text":"At 07:45 on 5 June, nearly the entire Israeli Air Force flew low beneath Egyptian radar and destroyed roughly 300 Egyptian aircraft on the ground in under three hours. Later that day, Israeli jets crippled the Syrian and Jordanian air forces as well.",
+   "why":"Gave Israel total air supremacy on Day One and decided the military outcome of the war.",
+   "claims":[["Operation Focus destroyed ~300 Egyptian aircraft on 5 June 1967.",A,["opfocus","oren2002"]]],
+   "src":["opfocus","oren2002"],"objects":["cairo","suez","telaviv"],"focus":{"c":[33.0,30.5],"k":5},"hl":["cairo","suez"]},
+  {"id":"sinai67","kicker":"5–8 June 1967","title":"Sinai and the Gaza Strip","date":"5–8 June 1967","cert":A,
+   "text":"Three Israeli armoured divisions under Tal, Yoffe, and Sharon broke through Egyptian defences in Gaza and Sinai, turning Egypt's retreat into a rout at the Mitla Pass. By 8 June Israeli forces stood on the Suez Canal and reopened the Straits of Tiran.",
+   "why":"Tripled the territory under Israeli control and opened a 12-year confrontation over Sinai.",
+   "claims":[["Capture of Gaza and Sinai to the Suez Canal, 5–8 June 1967.",A,["oren2002","sixday"]]],
+   "src":["oren2002","sixday"],"objects":["gaza","suez","sharm"],"focus":{"c":[33.5,29.8],"k":5},"hl":["gaza","suez","sharm"]},
+  {"id":"jerusalem67","kicker":"5–7 June 1967","title":"Jerusalem and the Western Wall","date":"5–7 June 1967","cert":A,
+   "text":"Despite an Israeli message urging Jordan to stay out, King Hussein's artillery opened fire on West Jerusalem. After fierce night fighting at Ammunition Hill, Israeli paratroopers entered Lions' Gate on 7 June; Colonel Motta Gur radioed 'The Temple Mount is in our hands,' and Jews returned to the Western Wall after 19 years.",
+   "why":"Reunified Jerusalem under Israeli rule and transformed Israeli and Jewish consciousness worldwide.",
+   "claims":[["Ammunition Hill battle (6 June) and Old City capture (7 June 1967).",A,["ammunitionhill","westernwall1967","oren2002"]]],
+   "src":["ammunitionhill","westernwall1967","oren2002"],"objects":["jerusalem","amman"],"focus":{"c":[35.23,31.78],"k":8},"hl":["jerusalem"]},
+  {"id":"golan67","kicker":"9–10 June 1967","title":"The Golan Heights","date":"9–10 June 1967","cert":A,
+   "text":"After days of Syrian artillery fire on northern Israeli communities, Israeli infantry and tanks climbed the steep fortified basalt slopes of the Golan Heights on 9–10 June, capturing Quneitra before a UN ceasefire took hold.",
+   "why":"Removed Syrian artillery overlooking Galilee and brought the strategic plateau under Israeli control.",
+   "claims":[["Israeli capture of the Golan Heights, 9–10 June 1967.",A,["golan1967","oren2002"]]],
+   "src":["golan1967","oren2002"],"objects":["golan","kinneret","damascus"],"focus":{"c":[35.75,33.0],"k":7},"hl":["golan","kinneret"]},
+  {"id":"displacement67","kicker":"June 1967","title":"Casualties, Displacement, and Occupation","date":"1967","cert":A,
+   "text":"Nearly 800 Israelis and an estimated 15,000–20,000 Arab soldiers were killed. Roughly 200,000–300,000 Palestinians fled or were displaced from the West Bank and Gaza, along with over 100,000 Syrians from the Golan. Around one million Palestinians came under Israeli military rule.",
+   "why":"Created the enduring political and moral dilemmas of military governance and settlements.",
+   "claims":[["Casualty and displacement figures of June 1967.",A,["oren2002","segev2007"]]],
+   "src":["oren2002","segev2007","shapira2012"],"objects":["jerusalem","gaza","amman","golan"],"focus":{"c":[35.2,31.8],"k":6},"hl":["jerusalem","gaza"]},
+  {"id":"khartoum242","kicker":"Sep–Nov 1967","title":"Khartoum 'Three Nos' and UN Resolution 242","date":"1967","cert":A,
+   "text":"In September 1967, the Arab League summit in Khartoum declared no peace, no recognition, and no negotiation with Israel. In November, the UN Security Council unanimously adopted Resolution 242, calling for withdrawal from 'territories occupied' alongside secure and recognised boundaries ('land for peace').",
+   "why":"UN Resolution 242 became the legal cornerstone of every future Arab–Israeli peace negotiation.",
+   "claims":[["Khartoum Resolution (1 Sep 1967) and UN Security Council Resolution 242 (22 Nov 1967).",A,["khartoum1967","un242"]]],
+   "src":["khartoum1967","un242","shlaim2000"],"objects":["khartoum","jerusalem","cairo"],"focus":{"c":[34.5,25.0],"k":3},"hl":["khartoum","cairo"]},
+  {"id":"attrition","kicker":"1967–1970","title":"The War of Attrition","date":"1967–1970","cert":A,
+   "text":"Rather than yielding to diplomacy, Egypt launched a three-year War of Attrition along the Suez Canal involving artillery duels, commando raids, and Soviet-backed air defences, ending in a US-brokered ceasefire in August 1970.",
+   "why":"Showed that the 1967 victory had not brought peace and foreshadowed the 1973 Yom Kippur War.",
+   "claims":[["War of Attrition along the Suez Canal, 1967–1970.",A,["attrition","shlaim2000"]]],
+   "src":["attrition","shlaim2000"],"objects":["suez","cairo"],"focus":{"c":[32.55,29.97],"k":6},"hl":["suez","cairo"]},
+ ],
+ "explore":{"key":["jerusalem","telaviv","suez","sharm","eilat","golan","gaza","cairo","amman","damascus"],
+            "text":"Open each key place or people on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{"title":"The Six-Day War","ambient":"desert","zoneObjects":{},"beats":NAR1967.clean(NAR1967.PLAY),"to":1973},
+}
+STOP1967["quick"] = {"title":"Chapter 24 in brief","ambient":"desert","beats":NAR1967.clean(NAR1967.QUICK)}
+STOP1967["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1967]}
