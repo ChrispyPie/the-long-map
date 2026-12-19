@@ -1,0 +1,10 @@
+{
+  "name": "The Long Map",
+  "short_name": "Long Map",
+  "description": "Book One: Story of the Jews — 28 interactive, narrated, source-based chapters on a historical map from 1207 BC to 2026.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1e5c8",
+  "theme_color": "#2b1e14",
+  "lang": "en"
+}
