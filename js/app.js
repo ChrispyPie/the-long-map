@@ -2511,3 +2511,6 @@ async function atlasOpen(w){
   addEventListener('pointerdown', () => sourcesReady(), {once: true, capture: true});
 })();
 addEventListener('resize', () => { if (CINE){ if (CINE.full) refitKeep(); } else { fit(); redrawZones(); } });
+
+// v5 header: tapping the book title opens the Index too
+document.getElementById('stitle')?.addEventListener('click', () => document.getElementById('bookpill')?.click());
