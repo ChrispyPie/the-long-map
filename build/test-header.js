@@ -1,0 +1,65 @@
+// Header v3: settings gear (text size inside), eyebrow "The Long Map - Book I/II", one-line title, "Chapter N - title", year in the corner
+// Usage: node build/test-header.js [url] [shotDir]
+const { chromium } = require('playwright');
+const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
+const D = process.argv[3] || '';
+(async () => {
+  const notes = [], errs = []; const ok = (n, c) => notes.push((c ? 'PASS ' : 'FAIL ') + n);
+  const b = await chromium.launch();
+  for (const [name, vp, mobile] of [['360', {width:360, height:780}, 1], ['390', {width:390, height:844}, 1], ['desktop', {width:1280, height:800}, 0]]) {
+    const ctx = await b.newContext({ viewport: vp, hasTouch: !!mobile, isMobile: !!mobile, deviceScaleFactor: mobile ? 2 : 1 });
+    await ctx.addInitScript(() => { localStorage.setItem('tlm.notice', '1'); localStorage.setItem('tlm.intro', '1'); });
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push(name + ': ' + e.message));
+    const tap = s => mobile ? p.tap(s) : p.click(s);
+    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'The Long Map - Book I', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'The Long Map - Book II', 'Story of the Persians', /^Chapter 1 - Cyrus the Great and the Birth of Persia$/]]) {
+      const n = name + ' ' + bk;
+      await p.goto(base + q, {waitUntil: 'networkidle'}); await p.waitForTimeout(2500);
+      if (await p.evaluate(() => { const i = document.getElementById('intro'); return i && !i.hidden; })) { await tap('#begin'); await p.waitForTimeout(3000); }
+      const h = await p.evaluate(() => {
+        const r = s => { const e = document.querySelector(s); const q = e.getBoundingClientRect(); return {l:q.left, t:q.top, r:q.right, b:q.bottom, h:q.height, w:q.width}; };
+        const lh = s => parseFloat(getComputedStyle(document.querySelector(s)).lineHeight) || parseFloat(getComputedStyle(document.querySelector(s)).fontSize) * 1.25;
+        const pill = r('#bookpill'), st = r('#stitle'), gear = r('#setbtn'), yr = r('#pill'), ch = r('#chapter'), ab = r('#about'), hd = r('header'), vpq = r('#vp');
+        const ov = (a, c) => !(a.r <= c.l || c.r <= a.l || a.b <= c.t || c.b <= a.t);
+        return { eb: document.getElementById('bookpill').innerText.replace(/\s*▾\s*$/, '').replace(/\s+/g, ' ').trim(), title: document.getElementById('stitle').textContent,
+          ch: document.getElementById('chapter').textContent, year: document.getElementById('pill').textContent,
+          ebOneLine: pill.h < lh('#bookpill .sname') * 1.6 + 8, titleOneLine: st.h < lh('#stitle') * 1.5, titleFull: document.getElementById('stitle').scrollWidth <= document.getElementById('stitle').clientWidth + 1,
+          gearTopRight: gear.r > innerWidth - 60 && gear.t < hd.t + 40 && gear.w >= 36, closed: document.getElementById('setpop').hidden, noTsInHeader: !document.querySelector('header > .ts'),
+          yearRight: yr.r > innerWidth - (innerWidth > 900 ? 500 : 30) && yr.r <= innerWidth, noOverlap: !ov(yr, ch) && !ov(ab, ch) && !ov(gear, st) && !ov(pill, gear) && !ov(yr, ab),
+          hdrH: Math.round(hd.h), mapTop: Math.round(vpq.t), sw: document.documentElement.scrollWidth <= innerWidth };
+      });
+      ok(n + ' eyebrow "' + h.eb + '"', h.eb === eb);
+      ok(n + ' title "' + h.title + '"', h.title === tt);
+      ok(n + ' chapter line "' + h.ch + '"', chRe.test(h.ch));
+      ok(n + ' eyebrow on one line, title on one line, not clipped', h.ebOneLine && h.titleOneLine && h.titleFull);
+      ok(n + ' gear top-right, settings closed, no text-size bar in header', h.gearTopRight && h.closed && h.noTsInHeader);
+      ok(n + ' year "' + h.year + '" in the right corner, nothing overlaps', h.yearRight && h.noOverlap);
+      ok(n + ' compact header (' + h.hdrH + 'px, map at ' + h.mapTop + 'px), no sideways scroll', (mobile ? h.hdrH <= 150 : h.hdrH <= 140) && h.sw);
+      if (bk === 'b2' && name === '360' && D) await p.screenshot({path: D + '/mobile_map_header_book2.png'});
+      // settings: open with gear, change size, persists, close via X, outside click, Escape
+      await tap('#setbtn'); await p.waitForTimeout(250);
+      const o = await p.evaluate(() => { const s = document.getElementById('setpop'), q = s.getBoundingClientRect(); return {open: !s.hidden && q.width > 0, inScreen: q.left >= 0 && q.right <= innerWidth + .5, btns: [...s.querySelectorAll('.ts button[data-ts]')].map(x => x.textContent).join(' '), exp: document.getElementById('setbtn').getAttribute('aria-expanded')}; });
+      ok(n + ' gear opens Settings with A− A A+ A++ ' + JSON.stringify(o), o.open && o.inScreen && o.btns === 'A− A A+ A++' && o.exp === 'true');
+      if (bk === 'b2' && name === '360' && D) await p.screenshot({path: D + '/mobile_settings_open.png'});
+      if (bk === 'b1') {
+        for (const v of ['s', 'l', 'xl', 'm']) {
+          await tap('#setpop .ts button[data-ts="' + v + '"]'); await p.waitForTimeout(150);
+          ok(n + ' size ' + v + ' applied & saved', await p.evaluate(v => (document.documentElement.getAttribute('data-ts') || 'm') === v && localStorage.getItem('tlm.textsize') === v && document.querySelector('#setpop .ts button[aria-pressed="true"]').dataset.ts === v && !document.getElementById('setpop').hidden, v));
+        }
+        await tap('#setpop .ts button[data-ts="l"]'); await p.reload({waitUntil: 'networkidle'}); await p.waitForTimeout(1500);
+        ok(n + ' size remembered after reload', await p.evaluate(() => document.documentElement.getAttribute('data-ts') === 'l'));
+        await tap('#setbtn'); await p.waitForTimeout(150); await tap('#setpop .ts button[data-ts="m"]'); await p.waitForTimeout(150);
+      }
+      await tap('#setclose'); await p.waitForTimeout(150);
+      ok(n + ' close button hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden && document.getElementById('setbtn').getAttribute('aria-expanded') === 'false'));
+      await tap('#setbtn'); await p.waitForTimeout(150); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      ok(n + ' Escape hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden));
+      await tap('#setbtn'); await p.waitForTimeout(150); await tap('#stitle'); await p.waitForTimeout(150);
+      ok(n + ' outside tap hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden));
+    }
+    await ctx.close();
+  }
+  await b.close();
+  notes.forEach(x => console.log(x)); const f = notes.filter(x => x.startsWith('FAIL')).length;
+  console.log((f ? f + ' FAIL' : 'ALL PASS') + ' (' + notes.length + ' checks), page errors: ' + errs.length); errs.forEach(e => console.log('  ' + e));
+  process.exit(f || errs.length ? 1 : 0);
+})();
