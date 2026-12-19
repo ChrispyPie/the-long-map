@@ -131,9 +131,9 @@ CH19 = [B("After pogroms in Russia, pioneers found farming villages from eightee
           A, ["klier2011", "vital1975", "baselprogram", "fellman1973", "near1992"], vis=[fo([34.9, 32.2], 5)],
           display="After pogroms in Russia, pioneers found farming villages from 1882. Herzl calls the first Zionist congress, Hebrew is spoken again, and Tel Aviv and the first kibbutz are born.")]
 
-CH20 = [B("In nineteen seventeen Britain promises a Jewish national home in Palestine and takes Jerusalem. Under the British Mandate, settlement grows, riots break out in nineteen twenty one and nineteen twenty nine, and in nineteen thirty seven Britain proposes partition.",
+CH20 = [B("In nineteen seventeen Britain promises a Jewish national home in Palestine and takes Jerusalem. Under the Mandate, settlement grows, riots break out in nineteen twenty nine, and Britain proposes partition.",
           A, ["balfour1917", "mandate1922", "shaw1930", "peel1937"], vis=[fo([35.1, 31.9], 5)],
-          display="In 1917 Britain promises a Jewish national home in Palestine and takes Jerusalem. Under the British Mandate, settlement grows, riots break out in 1921 and 1929, and in 1937 Britain proposes partition.")]
+          display="In 1917 Britain promises a Jewish national home in Palestine and takes Jerusalem. Under the Mandate, settlement grows, riots break out in 1929, and Britain proposes partition.")]
 
 # From Chapter 18 on, the first thirteen chapters are told as five eras (new lines, new recording), so the recap
 # stays well under 200 s however long the book grows.
