@@ -1395,7 +1395,7 @@ STOP1917 = {
  "play":{
   "to":1939, "title":"From the Balfour Declaration to the Peel plan",
   "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
-  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon"},
+  "zoneObjects":{"edom":"edom","judah":"judah","egypt":"egypt","babylon":"babylon","transjordan":"rabbah"},
   "ambient":"desert",
   "beats":NAR1917.clean(NAR1917.PLAY)}
 }
