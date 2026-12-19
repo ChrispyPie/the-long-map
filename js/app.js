@@ -1859,6 +1859,8 @@ $('capskip').onclick = e => { e.stopPropagation(); if (PLAY && PLAY.ended) retur
 // a tap on the map never pauses Play (too easy by accident); tapping an object opens its box, which pauses
 
 // a stop that is not built yet, reached at the end of Play: the map keeps the end state
+// header chapter line: 'Chapter N - title' for live chapters (N counts live stops, as ?ch=N does)
+const chLine = (k, t) => { const s = STORY.stops[k]; if (!s || !s.file) return t || ''; const n = STORY.stops.slice(0, k + 1).filter(x => x.file).length; return 'Chapter ' + n + ' - ' + (t || s.title || ''); };
 const liveBefore = k => { for (let j = k; j >= 0; j--) if (STORY.stops[j].file) return j; return 0; };
 function arriveSoon(k, rebuild){
   const s = STORY.stops[k];
@@ -1871,7 +1873,7 @@ function arriveSoon(k, rebuild){
   const f = s.soon.focus || {c: [35.0, 31.95], k: 4.6};
   flyTo(f.c, f.k, rebuild ? 0 : 1400);
   timelineState(s);
-  $('chapter').textContent = s.title; $('ev').hidden = false; $('soon').hidden = true;
+  $('chapter').textContent = chLine(k, s.title); $('ev').hidden = false; $('soon').hidden = true;
   const recap = STOP.play.beats.map(b => b.steps.find(x => x.type === 'caption')).filter(c => c && c.cert !== 'scene' && c.cert !== 'frame');
   const all = [...new Set(recap.flatMap(c => c.src))];
   $('evbody').innerHTML = `<div class="kicker">${esc(STORY.title)} · ${esc(s.label)}</div><h2>${esc(s.soon.title)}</h2>` +
@@ -1961,7 +1963,7 @@ async function go(i){
     const ghost = mapGhost();
     clearFx(); drawZones(ERA); drawObjects(); loadExplored();
     mapFadeIn(ghost);
-    if (s.file){ MODE = 'stop'; $('chapter').textContent = STOP.title; $('ev').hidden = false; drawKeys(); showStep(0); }
+    if (s.file){ MODE = 'stop'; $('chapter').textContent = chLine(cur, STOP.title); $('ev').hidden = false; drawKeys(); showStep(0); }
     else if (STOP.play && STOP.play.to === s.year) arriveSoon(cur, true);
     else { MODE = 'none'; drawKeys(); }
   } else {
@@ -2362,6 +2364,17 @@ $('capbook').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, bkHer
 $('bookbtn').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, bkHere()); };
 if ($('bookpill')) $('bookpill').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
 
+// Settings (gear, top-right): holds the text size selector; closes on outside click, Esc, or the close button
+const bookRoman = b => { const R = {one:'I', two:'II', three:'III', four:'IV', five:'V', six:'VI', seven:'VII', eight:'VIII', nine:'IX', ten:'X'}; const m = /^Book\s+(\w+)$/i.exec(b || ''); return m && R[m[1].toLowerCase()] ? 'Book ' + R[m[1].toLowerCase()] : b; };
+function setOpen(on){ const p = $('setpop'), b = $('setbtn'); if (!p || !b) return; p.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on){ const f = p.querySelector('button[aria-pressed="true"]') || p.querySelector('button'); if (f) f.focus({preventScroll: true}); } }
+if ($('setbtn')){
+  $('setbtn').onclick = e => { e.stopPropagation(); setOpen($('setpop').hidden); };
+  $('setclose').onclick = e => { e.stopPropagation(); setOpen(false); $('setbtn').focus({preventScroll: true}); };
+  $('setpop').addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('pointerdown', e => { if (!$('setpop').hidden && !e.target.closest('#setpop, #setbtn')) setOpen(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('setpop').hidden){ e.preventDefault(); e.stopImmediatePropagation(); setOpen(false); $('setbtn').focus({preventScroll: true}); } }, true);
+}
+
 window.__app = { get regions(){ return {...REGION}; }, viewBox, get scaleExtent(){ return zoom.scaleExtent(); }, fly: (c, k) => { svg.interrupt(); const p = projection(c), [w, h] = size(); svg.call(zoom.transform, d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-p[0], -p[1])); },
   get relief(){ return RELIEF ? [...gRelief.node().querySelectorAll('image.relief:not(.old)')].map(e => e.dataset.k) : null; }, srcOpen, srcClose, get srcIsOpen(){ return SP.open; }, camTarget, vigSlot: () => VIGSLOT, get vigBig(){ return VIG_BIG; }, openObj, closeObj, showStep, go, playStart, playPause, playStop, seek: i => PLAY && seek(i), vigZoom,
   get step(){ return step; }, get K(){ return K; }, get open(){ return openId; }, get mode(){ return MODE; }, get cur(){ return cur; },
@@ -2414,7 +2427,7 @@ async function atlasOpen(w){
   document.title = `${STORY.site} · ${STORY.title}`; $('stitle').textContent = STORY.title;
   // each book in the series brings its own accent colours (story.json "theme"), on the shared leather-and-paper look
   Object.entries(STORY.theme || {}).forEach(([k, v]) => { if (/^[a-z-]+$/.test(k) && /^#[0-9a-f]{3,8}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v); });
-  if (STORY.book) $('sbook').textContent = STORY.book;
+  if (STORY.book) $('sbook').textContent = bookRoman(STORY.book);
   // Sync the About notice (#intro) to the active book
   const notice = $('notice');
   if (notice){
