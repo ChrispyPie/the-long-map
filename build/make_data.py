@@ -334,10 +334,16 @@ era1882 = {"year":1882,"label":"1882","zones":{"type":"FeatureCollection","featu
 f1917 = [dict(f) for f in era1882["zones"]["features"]]
 era1917 = {"year":1917,"label":"1917","zones":{"type":"FeatureCollection","features":f1917},"zoneObjects":dict(era1882["zoneObjects"]),
          "labelAt":dict(era1882["labelAt"]),"zoneLabels":dict(era1882["zoneLabels"]),"note":NOTE}
-# 1939 stop: British Mandate in Palestine (as Chapter 20 Play left it)
-f1939 = [dict(f) for f in era1917["zones"]["features"]]
-era1939 = {"year":1939,"label":"1939","zones":{"type":"FeatureCollection","features":f1939},"zoneObjects":dict(era1917["zoneObjects"]),
-         "labelAt":dict(era1917["labelAt"]),"zoneLabels":dict(era1917["zoneLabels"], judah="BRITISH MANDATE", babylon="IRAQ"),"note":NOTE}
+# 1939 stop: British Mandate west of the Jordan + Transjordan east of the Jordan (as Chapter 20 Play left it)
+import narration_jews_1917 as N1917
+f1939 = [dict(f) for f in era1917["zones"]["features"] if f["properties"]["zone"] not in ("edom", "judah")] + [
+    {"type":"Feature","properties":{"zone":"judah","certainty":"unsure","part":"British Mandate for Palestine (west of the Jordan, 1922-1948)"},"geometry":{"type":"Polygon","coordinates":[N1917.MANDATE_WEST]}},
+    {"type":"Feature","properties":{"zone":"transjordan","certainty":"unsure","part":"Emirate of Transjordan (set apart east of the Jordan, 1921)"},"geometry":{"type":"Polygon","coordinates":[N1917.TRANSJORDAN]}},
+]
+era1939 = {"year":1939,"label":"1939","zones":{"type":"FeatureCollection","features":f1939},
+         "zoneObjects":dict(era1917["zoneObjects"], transjordan="rabbah"),
+         "labelAt":dict(era1917["labelAt"], judah=[34.95, 32.05], transjordan=[36.50, 31.55]),
+         "zoneLabels":dict(era1917["zoneLabels"], judah="BRITISH MANDATE", transjordan="TRANSJORDAN", babylon="IRAQ"),"note":NOTE}
 stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.STOP1000; stop930 = story_jews.STOP930; stop722 = story_jews.STOP722; stop701 = story_jews.STOP701; stop586 = story_jews.STOP586; stop538 = story_jews.STOP538; stop167 = story_jews.STOP167; stop63 = story_jews.STOP63; stop37 = story_jews.STOP37; stop70 = story_jews.STOP70; stop135 = story_jews.STOP135; stop200 = story_jews.STOP200; stop638 = story_jews.STOP638; stop1099 = story_jews.STOP1099; stop1517 = story_jews.STOP1517; stop1665 = story_jews.STOP1665; stop1882 = story_jews.STOP1882; stop1917 = story_jews.STOP1917; stop1939 = story_jews.STOP1939
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
