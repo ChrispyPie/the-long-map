@@ -285,14 +285,14 @@ later('ashkelon', -586, "Philistine port on the coast. A Babylonian chronicle an
 # ---------- 538 BC (Chapter 8): Persia, return, Second Temple ----------
 o("persia","state","Persia (Parsa)",{"zone":"persia"},1,"The highland homeland of the Persians in south-western Iran (modern Fars), centred on Anshan and Pasargadae. From here Cyrus II united the Medes and Persians and founded the Achaemenid Empire.",["briant2002","kuhrt2007","iranica_cyrus"],people="Persians; Elamites",facts=[("Cyrus's royal cylinder calls him 'King of Anshan', linking his dynasty to the old highland realm in Fars.",A,["cylinder","potts"]),("Old Persian 'Parsa' gives us the name Persia and the modern Iranian province of Fars.",A,["briant2002","iranica_cyrus"])])
 o("lydia","state","Lydia",{"zone":"lydia"},2,"Rich kingdom of western Anatolia centred on Sardis, famous in Greek memory for King Croesus and early electrum and gold coinage. Conquered by Cyrus around 547–546 BC.",["briant2002","kuhrt2007","herodotus"],people="Lydians; Ionian Greeks on the coast",facts=[("Herodotus tells how Croesus crossed the Halys River and lost Sardis to Cyrus.",T,["herodotus"]),("The Nabonidus Chronicle records a campaign west of the Tigris in 547 BC, though the country's name is partly broken on the tablet.",D,["abc7","briant2002"])])
-o("pasargadae","city","Pasargadae",{"at":[53.17,30.20]},2,"The royal residence of Cyrus in the Persian highlands, in Fars, with his tomb and palaces in a garden setting. It is the first great seat of the Achaemenid kings, before Darius founded Persepolis.",["briant2002","kuhrt2007"],people="Persians",since=-538,cert=A,
+o("pasargadae","city","Pasargadae",{"at":[53.17,30.20]},2,"The royal residence of Cyrus in the Persian highlands, in Fars, with his tomb and palaces in a garden setting. It is the first great seat of the Achaemenid kings, before Darius founded Persepolis.",["briant2002","kuhrt2007"],people="Persians",since=-550,cert=A,
   facts=[("Pasargadae was Cyrus's royal residence in Fars; his tomb stands there.",A,["briant2002","kuhrt2007"])])
-o("ecbatana","city","Ecbatana",{"at":[48.68,34.80]},2,"Capital of the Medes, later a summer residence of the Persian kings, at today's Hamadan in the Zagros. The book of Ezra says a scroll of Cyrus's decree was found here in the reign of Darius; that find is told only in Ezra.",["briant2002","bible"],people="Medes, then Persians",since=-538,cert=A,
+o("ecbatana","city","Ecbatana",{"at":[48.68,34.80]},2,"Capital of the Medes, later a summer residence of the Persian kings, at today's Hamadan in the Zagros. The book of Ezra says a scroll of Cyrus's decree was found here in the reign of Darius; that find is told only in Ezra.",["briant2002","bible"],people="Medes, then Persians",since=-550,cert=A,
   facts=[("Ecbatana was the Median capital, later a Persian royal residence.",A,["briant2002"]),("Ezra 6 says a scroll of Cyrus's decree was found here.",T,["bible"])])
-o("persepolis","city","Persepolis",{"at":[52.89,29.93]},2,"A new ceremonial capital founded by Darius I in Fars, with great palaces and reliefs of subject peoples bringing gifts. Yehud was a small corner of this empire.",["briant2002","kuhrt2007"],people="Persians",since=-538,cert=A)
-o("opis","city","Opis",{"at":[44.70,33.20]},3,"A town on the Tigris north of Babylon. The Nabonidus Chronicle says Cyrus fought the army of Akkad here in 539 BC, and that the people of Akkad retreated, shortly before Babylon itself was entered.",["abc7","briant2002"],people=None,since=-538,cert=A)
-o("sippar","city","Sippar",{"at":[44.25,33.06]},3,"An ancient cult city of the sun god Shamash, on the Euphrates north of Babylon. The Nabonidus Chronicle says it was taken by Cyrus without a battle, just before the entry into Babylon in 539 BC.",["abc7"],people=None,since=-538,cert=A)
-o("sardis","city","Sardis",{"at":[28.04,38.49]},2,"Capital of Lydia in western Anatolia. Greek tradition, told by Herodotus, says Cyrus took it and captured King Croesus, bringing the Aegean seaboard into the Persian empire.",["herodotuscyrus","briant2002"],people="Lydians",since=-538,cert=T,
+o("persepolis","city","Persepolis",{"at":[52.89,29.93]},2,"A new ceremonial capital founded by Darius I in Fars, with great palaces and reliefs of subject peoples bringing gifts. Yehud was a small corner of this empire.",["briant2002","kuhrt2007"],people="Persians",since=-550,cert=A)
+o("opis","city","Opis",{"at":[44.70,33.20]},3,"A town on the Tigris north of Babylon. The Nabonidus Chronicle says Cyrus fought the army of Akkad here in 539 BC, and that the people of Akkad retreated, shortly before Babylon itself was entered.",["abc7","briant2002"],people=None,since=-550,cert=A)
+o("sippar","city","Sippar",{"at":[44.25,33.06]},3,"An ancient cult city of the sun god Shamash, on the Euphrates north of Babylon. The Nabonidus Chronicle says it was taken by Cyrus without a battle, just before the entry into Babylon in 539 BC.",["abc7"],people=None,since=-550,cert=A)
+o("sardis","city","Sardis",{"at":[28.04,38.49]},2,"Capital of Lydia in western Anatolia. Greek tradition, told by Herodotus, says Cyrus took it and captured King Croesus, bringing the Aegean seaboard into the Persian empire.",["herodotuscyrus","briant2002"],people="Lydians",since=-550,cert=T,
   facts=[("Herodotus tells of Cyrus's capture of Croesus and Sardis.",T,["herodotuscyrus"]),("Lydia became part of the Persian empire.",A,["briant2002"])])
 o("teima","city","Teima",{"at":[38.61,27.63]},3,"An oasis in north-western Arabia. The Nabonidus Chronicle says that Nabonidus, the last king of Babylon, spent years here, and that the New Year festival in Babylon was not held.",["abc7","kuhrt2007"],people=None,since=-538,cert=A)
 o("behistun","site","Behistun",{"at":[47.44,34.39]},2,"A cliff in the Zagros, above the road from Babylon to Ecbatana. Darius I had a great inscription cut here in Old Persian, Elamite and Babylonian, telling how he took the throne and put down revolts.",["behistun","kuhrt2007"],people=None,since=-538,cert=A)
@@ -569,7 +569,25 @@ later("suez", 1973, "Crossed by Egyptian forces on 6 October 1973 and counter-cr
 later("beirut", 1982, "Besieged by Israeli forces in 1982, forcing the PLO evacuation to Tunis; site of the Sabra and Shatila massacre (Sept 1982).",["lebanon1982","kahan1983"],people="Lebanese and Palestinians")
 later("telaviv", 1982, "Site of the 400,000-strong 1982 protest, target of 1991 Iraqi Scud missiles, and scene of Yitzhak Rabin's assassination on 4 November 1995.",["kahan1983","gulfwar1991","rabin1995"],people="Jews and Arabs")
 
+
+# ---------- Book Two (Persians, 550 BC): Iranian geography, western & eastern campaigns ----------
+o("alborz","region","Alborz mountains",{"at":[51.9,36.2]},2,"High mountain wall along Iran's northern rim between the Iranian Plateau and the Caspian Sea.",["briant2002","potts"],cert=A)
+o("caspian","sea","Caspian Sea",{"at":[51.5,40.5]},2,"Vast inland sea bordering northern Iran and the steppes of Central Asia.",["briant2002"],cert=A)
+o("iranian_plateau","region","Iranian Plateau",{"at":[54.8,33.2]},2,"High arid plateau framed by the Zagros and Alborz ranges, linking Mesopotamia to Central Asia.",["briant2002","potts"],cert=A)
+o("dasht_e_kavir","region","Dasht-e Kavir",{"at":[54.8,34.8]},3,"Great salt desert at the heart of the Iranian Plateau, forcing ancient caravan and royal roads around its northern and western rim.",["briant2002"],cert=A)
+o("pteria","site","Pteria (Halys)",{"at":[34.85,40.02]},3,"Fortified Anatolian site east of the Halys River where Herodotus places the indecisive clash between Croesus of Lydia and Cyrus II (c. 547 BC).",["herodotus","briant2002"],since=-550,cert=T)
+o("delphi","site","Delphi",{"at":[22.50,38.48]},3,"Sanctuary and oracle of Apollo in central Greece. In Greek tradition, King Croesus consulted Delphi before marching against Cyrus.",["herodotus","briant2002"],since=-550,cert=T)
+o("miletus","city","Miletus (Ionia)",{"at":[27.28,37.53]},3,"Leading Ionian Greek port of the Aegean coast; came under Persian rule after Cyrus took Sardis.",["herodotus","briant2002"],people="Ionian Greeks",since=-550,cert=A)
+o("tayma","city","Tayma",{"at":[38.55,27.63]},3,"Oasis city in northern Arabia where Babylon's king Nabonidus stayed for ten years, leaving Belshazzar in Babylon and alienating the priests of Marduk.",["abc7","kuhrt2007"],since=-550,cert=A)
+o("parthia","region","Parthia",{"at":[58.0,37.2]},3,"North-eastern Iranian highland province along the route from Media toward Bactria and Central Asia.",["briant2002","kuhrt2007"],since=-550,cert=A)
+o("bactria","city","Bactria (Balkh)",{"at":[66.90,36.76]},2,"Wealthy eastern Iranian heartland north of the Hindu Kush, incorporated into Cyrus's empire during his eastern campaigns.",["briant2002","kuhrt2007"],since=-550,cert=A)
+o("sogdia","region","Sogdia",{"at":[66.96,39.65]},3,"Fertile Central Asian frontier between the Oxus (Amu Darya) and Jaxartes (Syr Darya), marking the north-eastern edge of the Achaemenid Empire.",["briant2002","kuhrt2007"],since=-550,cert=A)
+o("jaxartes","site","Jaxartes (Syr Darya)",{"at":[69.62,40.28]},2,"North-eastern steppe frontier along the Syr Darya, where classical sources place Cyrus's final campaign against the Massagetae in 530 BC.",["herodotus","briant2002","iranica_cyrus"],since=-550,cert=D)
+o("oxus","river","Oxus (Amu Darya)",{"at":[63.5,38.8]},3,"Great river of Central Asia flowing from the Pamir mountains past Bactria and Sogdia toward the Aral Sea.",["briant2002"],since=-550,cert=A)
+
 UNTIL = {
+    "pteria": -400,
+    "tayma": 700,
     "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
     "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
     "ugarit": -1185,        # destroyed c. 1185 BC and never rebuilt (Yon)
@@ -606,7 +624,7 @@ UNTIL = {
     "ctesiphon": 900,       # declined after Baghdad was founded in 762 and was deserted by the 10th century
     "dura": 257,            # taken by the Sasanians c. AD 256 and abandoned (Kraeling)
     "nehardea": 259,        # destroyed in war in 259 (Sherira Gaon)
-    "anshan": -1000,        # Tal-i Malyan: the Middle Elamite town was abandoned around 1000 BC (Sumner)
+    "anshan": -500,         # Tal-i Malyan / highland realm of Anshan: Cyrus II still styled himself King of Anshan (559–530 BC)
     "kartn": -1000,         # Kar-Tukulti-Ninurta declined after its founder's murder c. 1197 BC; only small later traces
     "yenoam": -1100,        # named only in New Kingdom Egyptian texts
     "megiddo": -350,        # the mound was abandoned in the Persian period, 4th century BC (Finkelstein)

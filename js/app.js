@@ -165,7 +165,7 @@ function smoothGeo(fc){
   return fc;
 }
 // the great rivers of the story draw a little heavier than their tributaries
-const MAJOR_RIVER = /^(Nile|Euphrates|Tigris|Jordan|Shatt al Arab|Danube|Mississippi|Missouri|St. Lawrence|Amazonas|Paraná|Orinoco)$/;
+const MAJOR_RIVER = /^(Nile|Euphrates|Tigris|Jordan|Shatt al Arab|Karkheh|Kızılırmak \(Halys\)|Amu\s+Darya|Syr Darya|Helmand|Indus|Danube|Mississippi|Missouri|St. Lawrence|Amazonas|Paraná|Orinoco)$/;
 const riverClass = d => 'river' + (d.properties && d.properties.src === 'approx' ? ' approx' : '') + (d.properties && MAJOR_RIVER.test(d.properties.name || '') ? ' major' : '');
 function size(){ const r = $('vp').getBoundingClientRect(); return [r.width, r.height]; }
 

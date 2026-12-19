@@ -26,6 +26,7 @@ STORY = {
             "title": "Cyrus the Great and the Birth of Persia",
             "era": "data/eras/persians-550bc.json",
             "file": "data/stories/persians/550bc.json",
+            "regions": ["world"],
             "years": "c. 2700–530 BC",
             "summary": "From ancient Elam and the highlands of Anshan, Cyrus II defeats Astyages of Media, founds Pasargadae and the royal paradise garden, conquers Lydia, enters Babylon without a siege, and issues the Cyrus Cylinder.",
         },
@@ -198,8 +199,9 @@ STOP_550 = {
     "title": "Cyrus the Great and the Birth of Persia",
     "years": "c. 2700–530 BC",
     "era": "data/eras/persians-550bc.json",
+    "regions": ["world"],
     "summary": STORY["stops"][0]["summary"],
-    "keyObjects": ["anshan", "susa", "pasargadae", "ecbatana", "sardis", "babylon", "opis", "zagros"],
+    "keyObjects": ["anshan", "susa", "pasargadae", "ecbatana", "sardis", "babylon", "opis", "sippar", "bactria", "jaxartes", "zagros", "alborz"],
     "transitionIn": {
         "text": "The first chapter of Book Two: Story of the Persians. In 550 BC, from the highlands of Anshan in Fars, Cyrus II unites the Medes and Persians and builds the Achaemenid Empire.",
         "title": "The world of 550 BC",
@@ -213,7 +215,7 @@ STOP_550 = {
     "events": EVENTS_550,
     "explore": {
         "prompt": "Explore the Persian world of 550 BC: tap the key cities, mountains, and rivers before you play.",
-        "key": ["anshan", "susa", "pasargadae", "ecbatana", "sardis", "babylon", "opis", "zagros", "tigris", "euphrates"],
+        "key": ["anshan", "susa", "pasargadae", "ecbatana", "sardis", "babylon", "opis", "sippar", "bactria", "jaxartes", "zagros", "alborz", "tigris", "euphrates"],
     },
     "play": {"zoneObjects": {}, "beats": NAR550.clean(NAR550.PLAY)},
     "quick": {"beats": NAR550.clean(NAR550.QUICK)},
