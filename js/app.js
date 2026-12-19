@@ -2484,19 +2484,6 @@ async function atlasOpen(w){
   if (notice){
     const kSpans = notice.querySelectorAll('.kicker span');
     if (kSpans.length >= 3){ kSpans[1].textContent = STORY.book || 'Book One'; kSpans[2].textContent = STORY.title; }
-    const nlead = notice.querySelector('.nlead');
-    if (nlead && STORY.intro && BOOK !== 'jews') nlead.textContent = STORY.intro;
-    const ib = $('introbooks');
-    if (ib){
-      [...ib.querySelectorAll('li[data-book]')].forEach(li => {
-        const isHere = li.dataset.book === BOOK;
-        li.classList.toggle('here', isHere);
-        const tag = li.querySelector('.tag');
-        if (tag) tag.textContent = isHere ? 'You are here' : 'Switch book ›';
-        li.style.cursor = isHere ? '' : 'pointer';
-        li.onclick = isHere ? null : () => switchBook(li.dataset.book);
-      });
-    }
   }
   const wj = await getJSON('data/world.json').catch(() => null);
   // ?world=americas: a second map world with its own projection, coast and relief (data/world.json "worlds"), shown
