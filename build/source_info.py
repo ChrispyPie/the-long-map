@@ -590,4 +590,100 @@ INFO = {
         'images': [{'url': 'images/sources/pasargadae-genie.webp', 'alt': 'Four-winged guardian relief carved in limestone at Gate R of Pasargadae', 'caption': 'Four-winged guardian relief at Pasargadae (Gate R)', 'credit': 'Nima Boroumand / Wikimedia Commons', 'license': 'CC BY-SA 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Cyrus_Great.jpg'}]
     },
 
+    'unesco_chogha': {
+        'description': 'UNESCO World Heritage dossier for Tchogha Zanbil (Dur-Untash) in Khuzestan, Iran — the best-preserved brick ziggurat outside Mesopotamia, built by Elamite king Untash-Napirisha c. 1250 BC.',
+        'links': [('UNESCO: Tchogha Zanbil', 'https://whc.unesco.org/en/list/113/')],
+        'images': []
+    },
+    'unesco_susa': {
+        'description': 'UNESCO World Heritage dossier for ancient Susa in south-western Iran, continuously occupied from the fifth millennium BC through Elamite and Achaemenid rule.',
+        'links': [('UNESCO: Susa', 'https://whc.unesco.org/en/list/1455/')],
+        'images': []
+    },
+    'iranica_elam': {
+        'description': 'Encyclopaedia Iranica historical survey of Elam, detailing its lowland capital at Susa, highland capital at Anshan (Tal-i Malyan in Fars), language isolate status, and deep institutional legacy in Achaemenid Persia.',
+        'links': [('Encyclopaedia Iranica: Elam', 'https://www.iranicaonline.org/articles/elam')],
+        'images': []
+    },
+    'iranica_aryans': {
+        'description': 'Encyclopaedia Iranica survey of the Indo-Iranian peoples (Arya) and the linguistic evidence linking Old Avestan, Old Persian, and Vedic Sanskrit to a shared Bronze Age steppe heritage.',
+        'links': [('Encyclopaedia Iranica: Aryans', 'https://www.iranicaonline.org/articles/aryans')],
+        'images': []
+    },
+    'sintashta2007': {
+        'description': 'David W. Anthony (2007) synthesises archaeology and linguistics linking the Sintashta-Andronovo chariot-using pastoralists of the Central Asian steppe (c. 2100–1400 BC) to the southward Indo-Iranian migrations.',
+        'links': [('Wikipedia: Sintashta culture', 'https://en.wikipedia.org/wiki/Sintashta_culture')],
+        'images': []
+    },
+    'iranica_gathas': {
+        'description': 'Encyclopaedia Iranica study of the seventeen Gathas — the oldest hymns of the Avesta, composed in archaic Old Avestan and attributed to Zarathustra himself.',
+        'links': [('Encyclopaedia Iranica: Gathas', 'https://www.iranicaonline.org/articles/gathas-i-texts')],
+        'images': []
+    },
+    'iranica_ahura': {
+        'description': 'Encyclopaedia Iranica article by Mary Boyce on Ahura Mazda ("Wise Lord"), the supreme uncreated deity of light, wisdom, and moral order proclaimed by Zarathustra.',
+        'links': [('Encyclopaedia Iranica: Ahura Mazda', 'https://www.iranicaonline.org/articles/ahura-mazda')],
+        'images': []
+    },
+    'iranica_asha': {
+        'description': 'Encyclopaedia Iranica entry on Asha — cosmic truth, right order, and honesty — which every human chooses to uphold through Good Thoughts, Good Words, and Good Deeds (Humata, Hukhta, Huvarshta) against Druj (the lie).',
+        'links': [('Encyclopaedia Iranica: Asha', 'https://www.iranicaonline.org/articles/asa-means-truth-in-avestan')],
+        'images': []
+    },
+    'iranica_avesta': {
+        'description': 'Encyclopaedia Iranica survey of the Avesta, the sacred scriptures of Zoroastrianism preserved orally for over a millennium before being written down in Sasanian Iran.',
+        'links': [('Encyclopaedia Iranica: Avesta', 'https://www.iranicaonline.org/articles/avesta-holy-book')],
+        'images': []
+    },
+    'iranica_atas': {
+        'description': 'Encyclopaedia Iranica article on Atash (sacred fire): Zoroastrians do not worship fire as a god, but revere it as the purest visible emblem of Asha, warmth, and divine light.',
+        'links': [('Encyclopaedia Iranica: Atash', 'https://www.iranicaonline.org/articles/atas-fire')],
+        'images': []
+    },
+    'iranica_nowruz': {
+        'description': 'Encyclopaedia Iranica article on Nowruz, the Iranian spring equinox New Year rooted in Zoroastrian celebration of light, renewal, and creation — still celebrated across Iran and Central Asia today.',
+        'links': [('Encyclopaedia Iranica: Nowruz', 'https://www.iranicaonline.org/articles/nowruz-i')],
+        'images': []
+    },
+    'boyce1979': {
+        'description': 'Mary Boyce (1979) traces three millennia of Zoroastrian thought, ethics, ritual, and cultural survival across Iranian history.',
+        'links': [('Wikipedia: Zoroastrianism', 'https://en.wikipedia.org/wiki/Zoroastrianism')],
+        'images': []
+    },
+    'zoroaster_date': {
+        'description': 'Modern Iranologists compare the archaic Old Avestan grammar of the Gathas with the Rigveda to date Zarathustra between c. 1500 and 1000 BC in eastern Iran/Central Asia, whereas later Greek and Pahlavi traditions placed him around c. 600 BC.',
+        'links': [('Wikipedia: Zoroaster', 'https://en.wikipedia.org/wiki/Zoroaster')],
+        'images': []
+    },
+    'black_obelisk': {
+        'description': 'Limestone obelisk of Assyrian King Shalmaneser III (c. 825 BC, British Museum) and his royal annals of 844/835 BC, which contain the oldest surviving written mentions of the Persians (Parsua) and Medes (Madai).',
+        'links': [('Wikipedia: Black Obelisk', 'https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III')],
+        'images': []
+    },
+    'iranica_media': {
+        'description': 'Encyclopaedia Iranica overview of the Medes, their Zagros homeland around Ecbatana, and their rise into the first Iranian-ruled empire.',
+        'links': [('Encyclopaedia Iranica: Media', 'https://www.iranicaonline.org/articles/media')],
+        'images': []
+    },
+    'iranica_cyaxares': {
+        'description': 'Encyclopaedia Iranica biography of King Cyaxares (Uvakhshatra, r. c. 625–585 BC), who reorganised the Median army, allied with Babylon to destroy Nineveh in 612 BC, and pushed Media to the Halys River.',
+        'links': [('Encyclopaedia Iranica: Cyaxares', 'https://www.iranicaonline.org/articles/cyaxares-gk')],
+        'images': []
+    },
+    'iranica_ecbatana': {
+        'description': 'Encyclopaedia Iranica survey of Ecbatana (modern Hamadan), the highland capital of the Medes and later summer residence of the Achaemenid kings.',
+        'links': [('Encyclopaedia Iranica: Ecbatana', 'https://www.iranicaonline.org/articles/ecbatana')],
+        'images': []
+    },
+    'abc3_nineveh': {
+        'description': 'Contemporary Babylonian cuneiform chronicle (BM 21901) recording how Cyaxares of Media and Nabopolassar of Babylon besieged and destroyed the Assyrian capital Nineveh in 612 BC.',
+        'links': [('Wikipedia: Battle of Nineveh (612 BC)', 'https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)')],
+        'images': []
+    },
+    'eclipse585': {
+        'description': 'Herodotus (Histories 1.74) records that a total solar eclipse on 28 May 585 BC halted the battle between Media and Lydia at the Halys River, leading to a truce fixing the river as their shared border.',
+        'links': [('Wikipedia: Battle of the Eclipse', 'https://en.wikipedia.org/wiki/Battle_of_the_Eclipse')],
+        'images': []
+    },
+
 }

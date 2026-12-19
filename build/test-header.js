@@ -11,7 +11,7 @@ const D = process.argv[3] || '';
     await ctx.addInitScript(() => { localStorage.setItem('tlm.notice', '1'); localStorage.setItem('tlm.intro', '1'); });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(name + ': ' + e.message));
     const tap = s => mobile ? p.tap(s) : p.click(s);
-    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'The Long Map - Book I', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'The Long Map - Book II', 'Story of the Persians', /^Chapter 1 - Cyrus the Great and the Birth of Persia$/]]) {
+    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'The Long Map - Book I', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'The Long Map - Book II', 'Story of the Persians', /^Chapter 1 - Elam, the Iranian Plateau, and the Indo-Iranian Migration$/]]) {
       const n = name + ' ' + bk;
       await p.goto(base + q, {waitUntil: 'networkidle'}); await p.waitForTimeout(2500);
       if (await p.evaluate(() => { const i = document.getElementById('intro'); return i && !i.hidden; })) { await tap('#begin'); await p.waitForTimeout(3000); }

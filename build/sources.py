@@ -554,6 +554,26 @@ S = {
  'unesco_pasargadae': ('archaeology', 'UNESCO World Heritage Centre — Pasargadae (inscribed 2004): first dynastic capital of the Achaemenid Empire, founded by Cyrus II in Pars (Fars).', 'https://whc.unesco.org/en/list/1106/', 'opened'),
  'iranica_cyrus': ('scholarship', "Dandamayev, M. A. 'Cyrus iii. Cyrus II the Great'. Encyclopaedia Iranica, vol. VI, fasc. 5, pp. 516–521.", 'https://www.iranicaonline.org/articles/cyrus-iii', 'opened'),
  'stronach1978': ('archaeology', 'Stronach, D. (1978). Pasargadae: A Report on the Excavations Conducted by the British Institute of Persian Studies from 1961 to 1963. Oxford: Clarendon Press.', 'https://www.iranicaonline.org/articles/pasargadae', 'opened'),
+ # Book Two Chapters 1 & 2 (c. 2700 BC Elam & Indo-Iranians; c. 1000 BC Zarathustra & Media)
+ 'unesco_chogha': ('archaeology', 'UNESCO World Heritage Centre — Tchogha Zanbil (inscribed 1979): sacred city of the Kingdom of Elam built by King Untash-Napirisha c. 1250 BC.', 'https://whc.unesco.org/en/list/113/', 'opened'),
+ 'unesco_susa': ('archaeology', 'UNESCO World Heritage Centre — Susa (inscribed 2015): archaeological mounds on the Shavur River spanning Elamite, Achaemenid, and Parthian strata from the fifth millennium BC.', 'https://whc.unesco.org/en/list/1455/', 'opened'),
+ 'iranica_elam': ('scholarship', "Vallat, F. 'Elam i. The history of Elam'. Encyclopaedia Iranica, vol. VIII, fasc. 3, pp. 301–313.", 'https://www.iranicaonline.org/articles/elam', 'opened'),
+ 'iranica_aryans': ('scholarship', "Schmitt, R. 'Aryans'. Encyclopaedia Iranica, vol. II, fasc. 7, pp. 684–687 — linguistic and historical survey of the Indo-Iranian peoples.", 'https://www.iranicaonline.org/articles/aryans', 'opened'),
+ 'sintashta2007': ('archaeology', 'Anthony, D. W. (2007). The Horse, the Wheel, and Language: How Bronze-Age Riders from the Eurasian Steppes Shaped the Modern World. Princeton University Press.', 'https://en.wikipedia.org/wiki/Sintashta_culture', 'opened'),
+ 'iranica_gathas': ('primary', "Kellens, J. 'Gathas i. Texts'. Encyclopaedia Iranica — the seventeen Old Avestan hymns attributed to Zarathustra, oldest layer of the Avesta.", 'https://www.iranicaonline.org/articles/gathas-i-texts', 'opened'),
+ 'iranica_ahura': ('scholarship', "Boyce, M. 'Ahura Mazda'. Encyclopaedia Iranica, vol. I, fasc. 7, pp. 684–687 — the Wise Lord, supreme creator in Zoroastrianism.", 'https://www.iranicaonline.org/articles/ahura-mazda', 'opened'),
+ 'iranica_asha': ('scholarship', "Schlerath, B. & Skjærvø, P. O. 'Aša'. Encyclopaedia Iranica — cosmic truth, order, and righteousness in opposition to Druj (the lie).", 'https://www.iranicaonline.org/articles/asa-means-truth-in-avestan', 'opened'),
+ 'iranica_avesta': ('primary', "Kellens, J. 'Avesta i. Survey of the history and contents of the book'. Encyclopaedia Iranica.", 'https://www.iranicaonline.org/articles/avesta-holy-book', 'opened'),
+ 'iranica_atas': ('scholarship', "Boyce, M. 'Ātaš'. Encyclopaedia Iranica — sacred fire as the pure symbol of Asha and divine light in Zoroastrian worship.", 'https://www.iranicaonline.org/articles/atas-fire', 'opened'),
+ 'iranica_nowruz': ('scholarship', "Boyce, M. & Shahbazi, A. S. 'Nowruz i. In the Pre-Islamic Period'. Encyclopaedia Iranica — the Iranian spring equinox New Year.", 'https://www.iranicaonline.org/articles/nowruz-i', 'opened'),
+ 'boyce1979': ('scholarship', 'Boyce, M. (1979). Zoroastrians: Their Religious Beliefs and Practices. London: Routledge & Kegan Paul.', 'https://en.wikipedia.org/wiki/Zoroastrianism', 'opened'),
+ 'zoroaster_date': ('scholarship', 'Malandra, W. W. & Skjærvø, P. O. — scholarly consensus and debate on the dating of Zarathustra (c. 1500–1000 BC from Old Avestan linguistics vs. classical 6th-century BC tradition).', 'https://en.wikipedia.org/wiki/Zoroaster', 'opened'),
+ 'black_obelisk': ('primary', 'Black Obelisk of Shalmaneser III (c. 825 BC, British Museum BM 118885) and annals of 844/835 BC: first surviving written mentions of Parsua (Persians) and Madai (Medes).', 'https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III', 'opened'),
+ 'iranica_media': ('scholarship', "Dandamayev, M. & Medvedskaya, I. 'Media'. Encyclopaedia Iranica — the Median confederation and empire from the Zagros to Anatolia.", 'https://www.iranicaonline.org/articles/media', 'opened'),
+ 'iranica_cyaxares': ('scholarship', "Diakonoff, I. M. 'Cyaxares'. Encyclopaedia Iranica, vol. VI, fasc. 5, pp. 510–512 — Median king Uvakhshatra, destroyer of Nineveh (612 BC).", 'https://www.iranicaonline.org/articles/cyaxares-gk', 'opened'),
+ 'iranica_ecbatana': ('archaeology', "Brown, S. C. 'Ecbatana'. Encyclopaedia Iranica — royal capital of Media at modern Hamadan in the central Zagros.", 'https://www.iranicaonline.org/articles/ecbatana', 'opened'),
+ 'abc3_nineveh': ('primary', 'Fall of Nineveh Chronicle (Babylonian Chronicle ABC 3, British Museum BM 21901): contemporary record of Cyaxares and Nabopolassar storming Nineveh in 612 BC.', 'https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)', 'opened'),
+ 'eclipse585': ('primary', 'Herodotus, Histories 1.74: the Battle of the Halys between Media and Lydia halted by the solar eclipse of 28 May 585 BC, fixing the Halys River as their border.', 'https://en.wikipedia.org/wiki/Battle_of_the_Eclipse', 'opened'),
 }
 
 def export():
