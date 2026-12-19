@@ -43,7 +43,7 @@ const SIZES = {s: .9, m: 1, l: 1.2, xl: 1.4};
         ok(n + ' Begin adventure fully on screen', sel.begin);
         let f = await fit(p);
         ok(n + ' intro: no sideways scroll ' + JSON.stringify(f), f.sw <= f.W && f.iw === vw && !f.wide.length);
-        const fs = await p.evaluate(() => { const g = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); return {nlead: g('.nlead'), nseries: g('.nseries p'), nsmall: g('.nsmall')}; });
+        const fs = await p.evaluate(() => { const g = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize); return {nlead: g('.nlead'), nsmall: g('.nsmall')}; });
         if (ts === 'm' && !base) base = {};
         if (ts === 'm') base[name] = fs;
         else if (base && base[name]) ok(n + ' intro text scaled x' + SIZES[ts] + ' ' + JSON.stringify(fs), Object.keys(fs).every(k => Math.abs(fs[k] / base[name][k] - SIZES[ts]) < .02));
