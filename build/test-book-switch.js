@@ -50,9 +50,35 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     const swCount = await p.locator('#bkpage .bksw-row').count();
     ok(name + ' header pill opens Book Switcher with 2 books', swCount === 2);
 
+    await p.waitForTimeout(1200);
+    // 4a. compact rows: small book icon + title on one readable line, picker short, nothing under the bottom nav
+    const lay = await p.evaluate(() => {
+      const rows = [...document.querySelectorAll('#bkpage .bksw-row')].map(r => { const t = r.querySelector('.bksw-t'), ic = r.querySelector('svg.bksw-ic'), rb = r.getBoundingClientRect(), tb = t.getBoundingClientRect(), ib = ic && ic.getBoundingClientRect();
+        return { full: t.scrollWidth <= t.clientWidth + 1, h: rb.height, tw: tb.width, th: tb.height, lh: parseFloat(getComputedStyle(t).lineHeight) || 18, icw: ib ? ib.width : 0, txt: t.textContent }; });
+      const sw = document.querySelector('#bkpage .bksw').getBoundingClientRect(), nav = document.querySelector('.bknav').getBoundingClientRect();
+      const sk = document.querySelector('#bkpage label.skipi').getBoundingClientRect();
+      return { rows, swH: sw.height, skBottom: sk.bottom, navTop: nav.top };
+    });
+    ok(name + ' compact book rows: icon + one-line title (' + lay.rows.map(r => Math.round(r.tw) + 'x' + Math.round(r.th)).join(', ') + ')', lay.rows.length === 2 && lay.rows.every(r => r.full && r.icw > 10 && r.icw <= 24 && r.tw >= 110 && r.th <= r.lh * 1.3 && r.h <= 48));
+    ok(name + ' book picker is short (' + Math.round(lay.swH) + 'px) and Skip intros sits above the bottom nav', lay.swH <= 110 && lay.skBottom <= lay.navTop);
+    // 4b. tapping Book Two only marks it and lists its chapters; drawer stays open, URL and map unchanged
+    const url0 = await p.evaluate(() => location.href);
+    await p.click('#bkpage .bksw-row[data-book="persians"]');
+    await p.waitForSelector('#bkpage ul.bkother[data-book="persians"] [data-act="gobook"]', { timeout: 6000 });
+    const pv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, sbook: document.getElementById('sbook').textContent,
+      sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book, h2: document.querySelector('#bkpage h2').textContent,
+      first: document.querySelector('#bkpage [data-act="gobook"] .ct').textContent, n: document.querySelectorAll('#bkpage ul.ix > li').length, nextDis: document.getElementById('bknext').disabled }));
+    ok(name + ' Book Two tap keeps drawer open, selected, lists its chapters, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book One' && pv.sel === 'persians' && pv.h2 === 'Book Two: Story of the Persians' && /Cyrus the Great/.test(pv.first) && pv.n === 2 && pv.nextDis);
+    await p.click('#bknext', { force: true }).catch(() => {});
+    ok(name + ' page turn while previewing never mixes books', await p.evaluate(() => !!document.querySelector('#bkpage ul.bkother') && !document.querySelector('#bkpage [data-act="acc"]')));
+    // tapping Book One again goes back to its own index
+    await p.click('#bkpage .bksw-row[data-book="jews"]');
+    ok(name + ' tapping current book restores its 28 chapters', await p.evaluate(() => document.querySelectorAll('#bkpage ul.ix li [data-act="acc"][data-x]:not([data-x="intro"])').length === 28));
+    await p.click('#bkpage .bksw-row[data-book="persians"]');
+    await p.waitForSelector('#bkpage [data-act="gobook"]');
     await Promise.all([
       p.waitForNavigation({ waitUntil: 'networkidle' }),
-      p.click('#bkpage .bksw-row[data-book="persians"]')
+      p.click('#bkpage [data-act="gobook"][data-ch="1"]')
     ]);
     await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book Two' && document.querySelectorAll('path.zone').length >= 5, { timeout: 10000 });
     await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
@@ -129,10 +155,22 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     // 7. Switch back to Book One via Book Switcher and verify Book One progress intact
     await p.click('#bookpill');
     await p.waitForSelector('#bkpage .bksw-row[data-book="jews"]', { timeout: 6000 });
+    const url2 = await p.evaluate(() => location.href);
+    await p.click('#bkpage .bksw-row[data-book="jews"]');
+    await p.waitForSelector('#bkpage ul.bkother[data-book="jews"]', { timeout: 6000 });
+    const rv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, h2: document.querySelector('#bkpage h2').textContent, n: document.querySelectorAll('#bkpage [data-act="gobook"]').length, sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book }));
+    ok(name + ' from Book Two: Book One tap stays open and lists 28 chapters', rv.open && rv.url === url2 && rv.bookId === 'persians' && rv.sel === 'jews' && /^Book One: Story of the Jews$/.test(rv.h2) && rv.n === 28);
+    await p.click('#bkx'); await p.waitForTimeout(700);
+    ok(name + ' closing the drawer without a chapter keeps Book Two', await p.evaluate(() => __app.bookId === 'persians' && document.getElementById('sbook').textContent === 'Book Two'));
+    await p.click('#bookpill');
+    await p.click('#bkpage .bksw-row[data-book="jews"]');
+    await p.waitForSelector('#bkpage [data-act="gobook"][data-ch="28"]');
     await Promise.all([
       p.waitForNavigation({ waitUntil: 'networkidle' }),
-      p.click('#bkpage .bksw-row[data-book="jews"]')
+      p.click('#bkpage [data-act="gobook"][data-ch="28"]')
     ]);
+    await p.waitForFunction(() => { try { return __app.bookId === 'jews' && __app.parts().length === 28 && __app.cur === __app.parts()[27].k; } catch(e){ return false; } }, { timeout: 15000 });
+    ok(name + ' Book One chapter 28 opens from the preview', true);
     await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book One', { timeout: 10000 });
     const back = await p.evaluate(() => ({
       bookId: __app.bookId,
@@ -144,6 +182,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     await ctx.close();
   }
 
+  await runViewport('phone360', { width: 360, height: 780 });
   await runViewport('phone', { width: 390, height: 844 });
   await runViewport('desktop', { width: 1280, height: 800 });
   await b.close();
