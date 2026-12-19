@@ -643,7 +643,8 @@ NAMES = {
     "shechem": [(638, "Nablus (Shechem)")],                            # Flavia Neapolis / Arabic Nablus from late antiquity on
     "hamath": [(638, "Hama (Hamath)")],                                # Arabic Hama
     "ecbatana": [(638, "Hamadan (Ecbatana)")],                         # Persian Hamadan
-    "smyrna": [(1930, "Izmir (Smyrna)")],                              # official Turkish name from 1930
+    "smyrna": [(1930, "Izmir (Smyrna)")],
+    "cyprus": [(-1000, "Cyprus")],                                     # Alashiya is the Late Bronze Age name (14th-12th c. BC)                              # official Turkish name from 1930
 }
 for _id, _ns in NAMES.items():
     next(x for x in O if x["id"] == _id)["names"] = [list(n) for n in _ns]   # an unknown id stops the build
