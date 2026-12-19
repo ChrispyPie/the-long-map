@@ -5,7 +5,7 @@ for(const vp of [{width:360,height:800},{width:390,height:844}]) for(const [bk,o
  const ctx=await b.newContext({viewport:vp,deviceScaleFactor:2});await ctx.addInitScript(()=>{localStorage.setItem('tlm.notice','1');localStorage.setItem('tlm.intro','1');});
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.goto(base+'?book='+bk+'&ch=1',{waitUntil:'networkidle'});await p.evaluate(()=>{const i=document.getElementById('intro');if(i)i.hidden=true;});
- await p.click('#bookpill');
+ await p.click('#bookbtn');
  
  await p.waitForTimeout(600);
  for(const id of [bk,other]){
