@@ -659,7 +659,8 @@ function showStep(i, fly = true){
     const k = nextOf(), s = k >= 0 ? STORY.stops[k] : null;
     h = `<div class="kicker">Chapter ${chapNo(cur)} · ${esc(STOP.label)} · Explore</div><h2>The map at the end of Chapter ${chapNo(cur)}</h2>` +
         `<p>This is the map as the story left it. Open each key place or people to read its fact box; unexplored ones glow, explored ones get a check.</p>` +
-        (s ? `<div class="cta"><button type="button" class="play big" id="xpnext">${s.file ? `Continue to Chapter ${chapNo(k)} ▶` : `Next: ${esc(s.label)} · coming soon ›`}</button></div>` : '') +
+        (s ? `<div class="cta"><button type="button" class="play big" id="xpnext">${s.file ? `Continue to Chapter ${chapNo(k)} ▶` : `Next: ${esc(s.label)} · coming soon ›`}</button></div>`
+           : `<div class="bookend"><div class="sub">End of Book One</div><p>You have reached the end of ${esc(STORY.title)} — all ${parts().length} chapters.</p><div class="cta"><button type="button" class="play big" id="xpendbook">Open the book · all ${parts().length} chapters</button><button type="button" id="xpendstart">‹ Back to Chapter 1</button></div></div>`) +
         `<div class="sub xpcount"></div><ul class="checklist"></ul>` +
         `<button type="button" class="linkish" id="xpreset">Reset progress</button>`;
   } else if (e.explore){
@@ -700,6 +701,8 @@ function showStep(i, fly = true){
     // ▶ Play: <scene title> on the Explore step: Quick or Full first when the chapter has a quick version
     // (Quick = the quick reel from its start, Full = the Play part as before)
     if ($('xpnext')) $('xpnext').onclick = ev => { ev.stopPropagation(); storyNext(ev.currentTarget); };
+    if ($('xpendbook')) $('xpendbook').onclick = ev => { ev.stopPropagation(); bkOpen(ev.currentTarget, 0); };
+    if ($('xpendstart')) $('xpendstart').onclick = ev => { ev.stopPropagation(); const ps = parts(); if (ps.length) go(ps[0].k); };
     if ($('playbtn')) $('playbtn').onclick = ev => { ev.stopPropagation(); if (quickBeats()) lenPick(STOP, cur, w => w === 'quick' ? chapStart('quick') : playStart('play'), ev.currentTarget); else playStart(); };
   }
   closeObj();
@@ -1343,7 +1346,8 @@ function quickEnd(){
 let XEND = -1;   // the stop whose end-of-chapter map is being explored (-1: none)
 const nextOf = () => STORY.stops.findIndex(s => STOP && STOP.play && s.year === STOP.play.to);
 function storyNext(from){
-  const k = nextOf(); if (k < 0) return;
+  const k = nextOf();
+  if (k < 0){ const go_ = () => bkOpen(from, 0); if (PLAY) playStop(true).then(go_); else go_(); XEND = -1; return; }
   const s = STORY.stops[k];
   if (!s.file){ const go_ = () => arriveSoon(k, false); if (PLAY) playStop(true).then(go_); else go_(); XEND = -1; return; }
   const start = w => { filmHalt(); XEND = -1; partStart(k, 'over', w || 'full'); };
@@ -1360,9 +1364,9 @@ function chapterEnd(){
   setHighlight([]); flyTo([35.6, 33.2], 3.2, REDUCED() ? 0 : 1400);
   const k = nextOf(), s = k >= 0 ? STORY.stops[k] : null, n = chapNo(cur);
   const c = $('choice'); document.body.classList.add('choosing', 'chapend');
-  c.querySelector('.q').textContent = `End of Chapter ${n}. What next?`;
-  $('choicego').textContent = 'Stay with the story ›';
-  $('choicesub').textContent = s ? (s.file ? `Next: Chapter ${chapNo(k)} · ${s.label} · ${s.title}` : `Next: ${s.label} · coming soon`) : '';
+  c.querySelector('.q').textContent = s ? `End of Chapter ${n}. What next?` : `End of ${STORY.title}. What next?`;
+  $('choicego').textContent = s ? 'Stay with the story ›' : 'Open the book ›';
+  $('choicesub').textContent = s ? (s.file ? `Next: Chapter ${chapNo(k)} · ${s.label} · ${s.title}` : `Next: ${s.label} · coming soon`) : `You have reached the end of Book One — all ${parts().length} chapters.`;
   c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); wake(); placeChoice();
   $('choicego').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; storyNext(e.currentTarget); };
   $('choicemap').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; exploreEnd(); };
@@ -1881,18 +1885,38 @@ function arriveSoon(k, rebuild){
 const fmt = y => y < 0 ? (-y) + ' BC' : 'AD ' + y;
 function buildTrack(){
   const tr = d3.select('#track');
-  const pos = y => (100 * (y - STORY.from) / (STORY.to - STORY.from)) + '%';
-  [-1000,-500,1,500,1000,1500,2000].forEach(y => tr.append('div').attr('class', y === 2000 ? 'tick tend' : 'tick').style('left', pos(y)).text(y === 1 ? 'AD 1' : fmt(y)));
-  tr.selectAll('button.mk').data(STORY.stops).join('button')
+  tr.selectAll('*').remove();
+  const rail = tr.append('div').attr('class', 'track-rail');
+  rail.append('div').attr('class', 'line');
+  const shortYr = d => String(d.label || fmt(d.year)).replace(/^c\.\s*/i, '');
+  const btns = rail.selectAll('button.mk').data(STORY.stops).join('button')
     .attr('class', d => 'mk' + (d.file ? ' live' : d.soon ? ' half' : '')).attr('type','button')
     .attr('aria-label', d => d.label + (d.file ? '' : ', coming soon'))
-    .style('left', d => pos(d.year)).on('click', (e, d) => go(STORY.stops.indexOf(d)));
+    .attr('title', d => d.label + ' · ' + d.title)
+    .on('click', (e, d) => go(STORY.stops.indexOf(d)));
+  btns.append('span').attr('class', 'mk-yr').text(shortYr);
+  const trNode = tr.node();
+  if (trNode && !trNode._wheelBound){
+    trNode._wheelBound = true;
+    trNode.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && trNode.scrollWidth > trNode.clientWidth){
+        trNode.scrollLeft += e.deltaY; e.preventDefault();
+      }
+    }, {passive: false});
+  }
+}
+function centerTrack(instant){
+  const tr = $('track'), active = tr && tr.querySelector('.mk.cur');
+  if (!tr || !active) return;
+  const left = active.offsetLeft + active.offsetWidth / 2 - tr.clientWidth / 2;
+  tr.scrollTo({ left: Math.max(0, left), behavior: instant || REDUCED() ? 'auto' : 'smooth' });
 }
 function timelineState(s){
   $('big').textContent = s.label; $('big').classList.toggle('soon', !s.file);
   $('ttitle').textContent = s.title + (s.file ? '' : ' · coming soon');
   $('prev').disabled = cur === 0; $('next').disabled = cur === STORY.stops.length - 1;
   d3.selectAll('#track .mk').classed('cur', (d, j) => j === cur);
+  centerTrack(false);
   $('pill').textContent = s.label; YEAR = null;
 }
 // changing chapter on the map: the old borders fade out while the new ones and the places fade in (no hard cut)
@@ -2087,7 +2111,7 @@ function bkPageHtml(i){
     const rows = P.slice(1).map((x, j) => {
       if (x.type === 'soon') return `<li class="soon"><div class="row"><button type="button" class="acc" data-act="page" data-p="${j + 1}"><span class="cn">Ch ${x.n}</span><span class="ct">${esc(x.s.title)}<small>${esc(x.s.label)} · coming soon</small></span></button><button type="button" class="pg" data-act="page" data-p="${j + 1}" aria-label="Turn to the page for Chapter ${x.n}">Page ›</button></div></li>`;
       const st = bkState(x), open = BK.exp.has(String(x.k));
-      return `<li><div class="row"><button type="button" class="acc" data-act="acc" data-x="${x.k}" aria-expanded="${open}" aria-controls="bkacc${x.k}"><span class="cn">Ch ${x.n}</span><span class="ct">${esc(x.s.title)}${st.all ? ' <span class="cok" aria-label="all scenes watched">✓</span>' : ''}<small>${esc(x.s.years || x.s.label)}${st.tot ? ' · ' + minShort(st.tot) : ''}${st.done ? ' · <span class="bktick">✓ watched</span>' : st.p ? ' · in progress' : ''}</small></span><span class="ar" aria-hidden="true">▾</span></button>` +
+      return `<li${x.k === cur ? ' class="cur"' : ''}><div class="row"><button type="button" class="acc" data-act="acc" data-x="${x.k}" aria-expanded="${open}" aria-controls="bkacc${x.k}"><span class="cn">Ch ${x.n}</span><span class="ct">${esc(x.s.title)}${st.all ? ' <span class="cok" aria-label="all scenes watched">✓</span>' : ''}<small>${esc(x.s.years || x.s.label)}${st.tot ? ' · ' + minShort(st.tot) : ''}${st.done ? ' · <span class="bktick">✓ watched</span>' : st.p ? ' · in progress' : ''}</small></span><span class="ar" aria-hidden="true">▾</span></button>` +
         `<button type="button" class="pg" data-act="page" data-p="${j + 1}" aria-label="Turn to the page for Chapter ${x.n}">Page ›</button></div>` +
         `<div class="body" id="bkacc${x.k}"${open ? '' : ' hidden'}>${bkSceneList(x)}</div></li>`; }).join('');
     const io = BK.exp.has('intro');
@@ -2113,7 +2137,10 @@ function bkPageHtml(i){
 }
 function bkRender(){
   const P = bkPages(); BK.p = Math.max(0, Math.min(P.length - 1, BK.p));
-  $('bkpage').innerHTML = bkPageHtml(BK.p); $('bkpage').scrollTop = 0;
+  $('bkpage').innerHTML = bkPageHtml(BK.p);
+  const pgEl = $('bkpage'), curLi = BK.p === 0 && pgEl.querySelector('ul.ix li.cur');
+  if (curLi){ pgEl.scrollTop = Math.max(0, curLi.offsetTop - pgEl.clientHeight / 2 + curLi.offsetHeight / 2); }
+  else pgEl.scrollTop = 0;
   const pg = P[BK.p];
   $('bkn').textContent = pg.type === 'index' ? 'Index' : `Chapter ${pg.n} · page ${BK.p} of ${P.length - 1}`;
   $('bkprev').disabled = BK.p === 0; $('bknext').disabled = BK.p === P.length - 1;
