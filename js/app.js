@@ -2155,7 +2155,8 @@ function bkChRow(id, c){
       (c.soon ? `<div class="soonflag2">Coming soon</div>` :
       `<div class="cxacts"><button type="button" class="play cxplay" data-act="cplay" aria-expanded="${BK.cx.play}">▶ Play</button><button type="button" class="cxexp" data-act="cgo" data-w="explore" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}">Explore map</button></div>` +
       (BK.cx.play ? `<div class="cxlen">` + (hasQ ? `<button type="button" class="cxq" data-act="cgo" data-w="quick" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>⚡ Short version${qd}</b><small>Only the big events</small></button>` : '') +
-        `<button type="button" class="cxf" data-act="cgo" data-w="full" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>▶ Long version${fd}</b><small>Every scene, all the details</small></button></div>` : '')) + `</div>`;
+        `<button type="button" class="cxf" data-act="cgo" data-w="full" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>▶ Long version${fd}</b><small>Every scene, all the details</small></button></div>` +
+        `<div class="cxopts"><label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros</label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far'</label></div>` : '')) + `</div>`;
   }
   return `<li class="cxch${here ? ' cur' : ''}${c.soon ? ' soon' : ''}${open ? ' open' : ''}"><button type="button" class="cxrow" data-act="cch" data-key="${esc(key)}" aria-expanded="${open}"${here ? ' aria-current="true"' : ''}><span class="cxn">Ch ${c.n}</span><span class="cxt"><span class="cxl">${esc(label)}</span> · ${esc(tl)}</span></button>${body}</li>`;
 }
@@ -2163,8 +2164,7 @@ function bkIndexHtml(){
   const books = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length ? BOOKS.books : [{id: BOOK, label: STORY.book || 'Book One', title: STORY.title}];
   const ao = BK.cx.about;
   const about = `<li class="cxtop cxabout"><button type="button" class="cxhead" data-act="cabout" aria-expanded="${ao}"><span class="cxi" aria-hidden="true">ⓘ</span><span class="cxbt">Intro / About</span><span class="cxar" aria-hidden="true">▾</span></button>` +
-    (ao ? `<div class="cxbody cxab"><p>${esc(STORY.intro || '')}</p><button type="button" data-act="about">About The Long Map ›</button>` +
-      `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros</label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far'</label></div>` : '') + `</li>`;
+    (ao ? `<div class="cxbody cxab"><p>${esc(STORY.intro || '')}</p><div class="cxacts"><button type="button" class="play cxplay cxabplay" data-act="about">▶ Play</button></div></div>` : '') + `</li>`;
   const bk = books.map(b => {
     const open = BK.cx.books.has(b.id), here = b.id === BOOK, chs = open ? bkBookChapters(b.id) : null;
     const meta = b.chapters ? b.chapters + ' ch' : '';
