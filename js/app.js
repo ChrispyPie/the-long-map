@@ -568,7 +568,7 @@ function openObj(id, fly){
   let zoneParts = '';
   if (o.zone && ERA){
     const lab = {sure:'Solid: core well documented', unsure:'Dashed: extent uncertain', people:'Gold: a people, no border'};
-    zoneParts = '<div class="area">' + ERA.zones.features.concat(FXZ).filter(f => f.properties.zone === o.zone).map(f => `<span>${esc(lab[f.properties.certainty])} · ${esc(f.properties.part)}</span>`).join('') + '</div>';
+    zoneParts = '<div class="area">' + ERA.zones.features.concat(FXZ).filter(f => f.properties.zone === o.zone).map(f => `<span>${esc(lab[f.properties.certainty] || lab.sure)} · ${esc(f.properties.part)}</span>`).join('') + '</div>';
   }
   const stats = [];
   if (o.people) stats.push(`<div class="row"><b>People</b><span>${esc(o.people)}</span></div>`);
