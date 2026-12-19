@@ -967,23 +967,41 @@ function smoothRoute(c, seg = 10){
   return out;
 }
 const SEA = /\b(by sea|sails?|sailed|fleets?|ships?|boats?|voyage)\b/i;   // route labels that mean a sea crossing
-function arrow(layer, coords, cls, ms, label){
-  coords = smoothRoute(coords);
-  const g = layer.append('g').attr('class', 'arrow ' + cls);
+const AIR = /\b(by air|airlifts?|airlifted|airstrike|airstrikes|air raid|air raids|airborne|flights?|flew|fly|flying|sorties?|planes?|jets?|paratroop\w*)\b/i;   // route labels that mean an air route
+const PLANE_D = 'M10 0 Q7.5 -1.3 3 -1.3 L-2.5 -9.5 L-4.4 -9.5 L-1.6 -1.3 L-6.8 -1.1 L-9.2 -4.2 L-10.4 -4.2 L-8.9 0 L-10.4 4.2 L-9.2 4.2 L-6.8 1.1 L-1.6 1.3 L-4.4 9.5 L-2.5 9.5 L3 1.3 Q7.5 1.3 10 0 Z';
+function airArc(c){
+  // a 2-point air route bows gently into a classic atlas flight arc; 3+ point paths keep their authored waypoints
+  if (!c || c.length !== 2) return c;
+  const [a, b] = c, dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  if (d < 0.05) return c;
+  let nx = -dy / d, ny = dx / d;
+  if (ny < 0){ nx = -nx; ny = -ny; }
+  const lift = Math.min(d * 0.13, 3.8);
+  return [a, [(a[0] + b[0]) / 2 + nx * lift, (a[1] + b[1]) / 2 + ny * lift], b];
+}
+function arrow(layer, coords, cls, ms, label, mode){
+  const isAir = mode === 'air' || (!mode && AIR.test(label || ''));
+  const isSea = !isAir && (mode === 'sea' || (!mode && SEA.test(label || '')));
+  coords = smoothRoute(isAir ? airArc(coords) : coords, isAir ? 14 : 10);
+  const g = layer.append('g').attr('class', 'arrow ' + cls + (isAir ? ' air' : isSea ? ' sea' : ''));
   const casing = g.append('path').attr('class','casing');     // a soft light edge so the route reads on any relief
   const line = g.append('path').attr('class','shaft');
   const march = g.append('path').attr('class','march');   // marching dots along a finished route (CSS, only while a film plays)
   const tip = g.append('g').attr('class','tip'); tip.append('path').attr('class','nogeo').attr('d','M-11 -7 L3 0 L-11 7 L-8 0 z');
   const head = ms ? g.append('g').attr('class','tip head').datum({a: coords[0], b: coords[1]}) : null;   // a glow that leads the line while it is drawn
-  // a crossing by sea leads with a small ship and its wake (seen from above, so it reads in any direction)
-  if (head && SEA.test(label || '')){ g.classed('sea', true);
+  // air routes lead with a vintage-atlas aircraft silhouette and soft contrail; sea crossings with a ship and wake
+  if (head && isAir){
+    head.append('path').attr('class','contrail nogeo').attr('d','M-4 -4.2 L-22 -4.8 M-4 4.2 L-22 4.8');
+    head.append('path').attr('class','ashadow nogeo').attr('d', PLANE_D);
+    head.append('path').attr('class','plane nogeo').attr('d', PLANE_D); }
+  else if (head && isSea){
     head.append('path').attr('class','wake nogeo').attr('d','M-5 -2 L-19 -7 M-5 2 L-19 7');
     head.append('path').attr('class','hull nogeo').attr('d','M8.5 0 Q5 -3.4 -1 -3.6 L-6 -2.9 L-6 2.9 L-1 3.6 Q5 3.4 8.5 0 Z'); }
   else if (head) head.append('circle').attr('class','nogeo').attr('r', 7);
   const place = (el, d) => { const a = projection(d.a), b = projection(d.b); el.attr('transform', `translate(${b[0]},${b[1]}) rotate(${Math.atan2(b[1]-a[1], b[0]-a[0]) * 180 / Math.PI}) scale(${1/K})`); };
   const set = f => { const c = partial(coords, Math.max(0.001, f)), geo = {type:'Feature', geometry:{type:'LineString', coordinates:c}};
     casing.datum(geo).attr('d', path); line.datum(geo).attr('d', path); if (f >= 1) march.datum(geo).attr('d', path); const d = {a:c[c.length-2], b:c[c.length-1]}; tip.datum(d); place(tip, d);
-    if (head){ head.datum(d); place(head, d); head.style('opacity', f >= 1 ? 0 : 1); if (g.classed('sea')) tip.style('opacity', f >= 1 ? 1 : 0); } };   // the ship hides the arrow tip until it lands
+    if (head){ head.datum(d); place(head, d); head.style('opacity', f >= 1 ? 0 : 1); if (isSea || isAir) tip.style('opacity', f >= 1 ? 1 : 0); } };   // the ship or aircraft hides the arrow tip until it lands
   let lab = null;
   if (label){ lab = gFxTop.append('g').attr('class','fxm fxlab ' + cls).datum({pt: coords[Math.floor(coords.length/2)]}); lab.append('text').attr('y', -7).text(label); }
   if (!ms){ set(1); return; }
@@ -1018,10 +1036,10 @@ const CERTTXT = c => c === 'disputed' ? ' · Disputed' : '';
 const STEP = {
   year: (x, ms) => tweenYear(x.to, ms),
   focus: (x, ms) => { setHighlight(x.hl || [], !!ms); PLAY.lastFocus = x; if (ms) flyFocus(x, ms / SPEED); },
-  migration: (x, ms) => arrow(gFx, x.path, 'mig' + (x.cert === 'disputed' ? ' unsure' : ''), ms, x.label + CERTTXT(x.cert)),
+  migration: (x, ms) => arrow(gFx, x.path, 'mig' + (x.cert === 'disputed' ? ' unsure' : ''), ms, x.label + CERTTXT(x.cert), x.mode),
   battle: (x, ms) => {
     // the armies' arrows first, then the battle marker
-    (x.arrows || []).forEach(a => arrow(gFx, a.path, 'army side-' + a.side + (a.cert === 'disputed' ? ' unsure' : ''), ms * 0.6));
+    (x.arrows || []).forEach(a => arrow(gFx, a.path, 'army side-' + a.side + (a.cert === 'disputed' ? ' unsure' : ''), ms * 0.6, a.label, a.mode));
     const mark = () => {
       const g = gFxTop.append('g').attr('class','fxm battle' + (x.cert === 'disputed' ? ' unsure' : '')).datum({pt:x.at});
       if (ms) g.classed('pop', true).append('circle').attr('class','shock').attr('r', 10);
