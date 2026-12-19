@@ -471,6 +471,19 @@ S = {
  'biltmore1942': ('primary', 'The Biltmore Program, adopted by the Extraordinary Zionist Conference at the Biltmore Hotel, New York, 11 May 1942.', 'https://en.wikipedia.org/wiki/Biltmore_Conference', 'search'),
  'brenner1997': ('scholarship', 'Brenner, M. (1997). After the Holocaust: Rebuilding Jewish Lives in Postwar Germany. Princeton: Princeton University Press.', 'https://en.wikipedia.org/wiki/Displaced_persons_camps_in_post%E2%80%93World_War_II_Europe', 'search'),
  'neufeld2000': ('scholarship', "Neufeld, M. J. & Berenbaum, M., eds. (2000). The Bombing of Auschwitz: Should the Allies Have Attempted It? New York: St. Martin's Press.", 'https://en.wikipedia.org/wiki/Auschwitz_bombing_debate', 'search'),
+ 'un181': ('primary', 'United Nations General Assembly Resolution 181 (II), Future Government of Palestine, 29 November 1947.', 'https://avalon.law.yale.edu/20th_century/res181.asp', 'search'),
+ 'decl1948': ('primary', 'The Declaration of the Establishment of the State of Israel, Tel Aviv, 14 May 1948.', 'https://avalon.law.yale.edu/20th_century/israel.asp', 'search'),
+ 'morris2008': ('scholarship', 'Morris, B. (2008). 1948: A History of the First Arab-Israeli War. New Haven: Yale University Press.', 'https://en.wikipedia.org/wiki/1948_Arab%E2%80%93Israeli_War', 'search'),
+ 'shlaim2000': ('scholarship', 'Shlaim, A. (2000). The Iron Wall: Israel and the Arab World. New York: W. W. Norton.', 'https://en.wikipedia.org/wiki/Avi_Shlaim', 'search'),
+ 'civil1947': ('scholarship', 'Gelber, Y. (2006). Palestine 1948: War, Escape and the Emergence of the Palestinian Refugee Problem. Brighton: Sussex Academic Press.', 'https://en.wikipedia.org/wiki/1947%E2%80%931948_civil_war_in_Mandatory_Palestine', 'search'),
+ 'burmaroad': ('scholarship', 'Collins, L. & Lapierre, D. (1972). O Jerusalem! / Israeli military engineering records on the Burma Road (1948).', 'https://en.wikipedia.org/wiki/Burma_Road_(Israel)', 'search'),
+ 'kfaretzion': ('scholarship', 'Katz, Y. (1998). Between Jerusalem and Hebron: Jewish Settlement in the Hebron Mountains and the Etzion Bloc in the Pre-State Period. Ramat Gan: Bar-Ilan University Press.', 'https://en.wikipedia.org/wiki/Kfar_Etzion_massacre', 'search'),
+ 'altalena': ('scholarship', 'Nakdimon, S. (1978). Altalena. Jerusalem: Idanim.', 'https://en.wikipedia.org/wiki/Altalena_Affair', 'search'),
+ 'armistice1949': ('primary', 'Egyptian–Israeli, Lebanese–Israeli, Jordanian–Israeli and Syrian–Israeli General Armistice Agreements, Rhodes, Feb–July 1949 (UN Treaty Series).', 'https://en.wikipedia.org/wiki/1949_Armistice_Agreements', 'search'),
+ 'exodus_pal': ('scholarship', 'Morris, B. (2004). The Birth of the Palestinian Refugee Problem Revisited. Cambridge: Cambridge University Press.', 'https://en.wikipedia.org/wiki/1948_Palestinian_expulsion_and_flight', 'search'),
+ 'stillman1991': ('scholarship', 'Stillman, N. A. (1991). The Jews of Arab Lands in Modern Times. Philadelphia: Jewish Publication Society.', 'https://en.wikipedia.org/wiki/Norman_Stillman', 'search'),
+ 'exodus_jew': ('scholarship', 'Aharoni, A. (2003) / Roumani, M. (2008) / UN & scholarly estimates of the Jewish exodus from Arab and Muslim countries, 1948–1970s.', 'https://en.wikipedia.org/wiki/Jewish_exodus_from_the_Muslim_world', 'search'),
+ 'segev1986': ('scholarship', 'Segev, T. (1986). 1949: The First Israelis. New York: Free Press.', 'https://en.wikipedia.org/wiki/1949:_The_First_Israelis', 'search'),
 }
 
 def export():
