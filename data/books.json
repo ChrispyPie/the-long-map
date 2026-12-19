@@ -17,17 +17,19 @@
       "label": "Book Two · Story of the Persians",
       "short": "Book Two",
       "title": "Story of the Persians",
-      "span": "550 BC – 2026",
+      "span": "c. 2700 BC – 2026",
       "story": "data/stories/persians/story.json",
-      "chapters": 23,
+      "chapters": 25,
       "status": "live",
       "live": [
-        1
+        1,
+        2,
+        3
       ],
       "soon": [
-        2
+        4
       ],
-      "badge": "Ch 1 live · Ch 2 coming soon"
+      "badge": "Ch 1–3 live · Ch 4 coming soon"
     }
   ]
 }

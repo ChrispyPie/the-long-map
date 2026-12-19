@@ -68,7 +68,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     const pv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, sbook: document.getElementById('sbook').textContent,
       sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book, h2: document.querySelector('#bkpage h2').textContent,
       first: document.querySelector('#bkpage [data-act="gobook"] .ct').textContent, n: document.querySelectorAll('#bkpage ul.ix > li').length, nextDis: document.getElementById('bknext').disabled }));
-    ok(name + ' Book Two tap keeps drawer open, selected, lists its chapters, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book I' && pv.sel === 'persians' && pv.h2 === 'Book Two: Story of the Persians' && /Cyrus the Great/.test(pv.first) && pv.n === 2 && pv.nextDis);
+    ok(name + ' Book Two tap keeps drawer open, selected, lists its chapters, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book I' && pv.sel === 'persians' && pv.h2 === 'Book Two: Story of the Persians' && /Elam, the Iranian Plateau/.test(pv.first) && pv.n === 4 && pv.nextDis);
     await p.click('#bknext', { force: true }).catch(() => {});
     ok(name + ' page turn while previewing never mixes books', await p.evaluate(() => !!document.querySelector('#bkpage ul.bkother') && !document.querySelector('#bkpage [data-act="acc"]')));
     // tapping Book One again goes back to its own index
@@ -80,7 +80,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       p.waitForNavigation({ waitUntil: 'networkidle' }),
       p.click('#bkpage [data-act="gobook"][data-ch="1"]')
     ]);
-    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && document.querySelectorAll('path.zone').length >= 5, { timeout: 10000 });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && document.querySelectorAll('path.zone').length >= 3, { timeout: 10000 });
     await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
     const b2 = await p.evaluate(() => ({
       url: location.search,
@@ -90,7 +90,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       zones: [...document.querySelectorAll('path.zone')].map(e => e.dataset.zone || e.getAttribute('class')),
       parts: __app.parts().length,
     }));
-    ok(name + ' switched to Book Two (persians, 550 BC)', b2.bookId === 'persians' && b2.sbook === 'Book II' && b2.stitle === 'Story of the Persians' && b2.parts === 1 && b2.zones.length >= 5);
+    ok(name + ' switched to Book Two (persians, 3 live chapters)', b2.bookId === 'persians' && b2.sbook === 'Book II' && b2.stitle === 'Story of the Persians' && b2.parts === 3 && b2.zones.length >= 3);
 
     // 5. Direct ?book=persians&ch=1 deep link + play intro, play, quick + verify all 9 vignettes & sources popup
     await p.goto(base + '?book=persians&ch=1', { waitUntil: 'networkidle' });
@@ -111,7 +111,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     await p.evaluate(() => __app.playStart('play'));
     await p.waitForFunction(() => __app.play && __app.play.reel === 'play', { timeout: 6000 });
     const vigIndices = await p.evaluate(async () => {
-      const d = await (await fetch('data/stories/persians/550bc.json')).json();
+      const d = await (await fetch('data/stories/persians/2700bc.json')).json();
       return d.play.beats.map((bt, i) => bt.vignette ? i : -1).filter(i => i >= 0);
     });
     let vigOk = 0;
@@ -124,7 +124,60 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       }, { timeout: 4500 }).then(() => true, () => false);
       if (loaded) vigOk++;
     }
-    ok(name + ' all ' + vigIndices.length + ' Ch1 vignettes loaded (' + vigOk + '/' + vigIndices.length + ')', vigIndices.length >= 14 && vigOk === vigIndices.length);
+    ok(name + ' all ' + vigIndices.length + ' Ch1 (Elam) vignettes loaded (' + vigOk + '/' + vigIndices.length + ')', vigIndices.length >= 10 && vigOk === vigIndices.length);
+
+    // 5b. Check Ch 2 (Zarathustra & Media) vignettes & zones
+    await p.goto(base + '?book=persians&ch=2', { waitUntil: 'networkidle' });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && document.querySelectorAll('path.zone').length >= 5, { timeout: 10000 });
+    await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
+    await p.evaluate(() => __app.playStart('play'));
+    await p.waitForFunction(() => __app.play && __app.play.reel === 'play', { timeout: 6000 });
+    const vig2 = await p.evaluate(async () => {
+      const d = await (await fetch('data/stories/persians/1000bc.json')).json();
+      return d.play.beats.map((bt, i) => bt.vignette ? i : -1).filter(i => i >= 0);
+    });
+    let vig2Ok = 0;
+    for (const vi of vig2) {
+      await p.evaluate(i => __app.seek(i), vi);
+      const loaded = await p.waitForFunction(() => {
+        const el = document.getElementById('vig');
+        const im = el && el.querySelector('img');
+        return !!(el && !el.hidden && im && im.complete && im.naturalWidth > 0);
+      }, { timeout: 4500 }).then(() => true, () => false);
+      if (loaded) vig2Ok++;
+    }
+    ok(name + ' all ' + vig2.length + ' Ch2 (Zarathustra) vignettes loaded (' + vig2Ok + '/' + vig2.length + ')', vig2.length >= 11 && vig2Ok === vig2.length);
+    await p.evaluate(() => __app.playStop());
+
+    // 5c. Check Ch 3 (Cyrus the Great) vignettes & 5 zones
+    await p.goto(base + '?book=persians&ch=3', { waitUntil: 'networkidle' });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && document.querySelectorAll('path.zone').length >= 5, { timeout: 10000 });
+    await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
+    await p.evaluate(() => __app.playStart('play'));
+    await p.waitForFunction(() => __app.play && __app.play.reel === 'play', { timeout: 6000 });
+    const vig3 = await p.evaluate(async () => {
+      const d = await (await fetch('data/stories/persians/550bc.json')).json();
+      return d.play.beats.map((bt, i) => bt.vignette ? i : -1).filter(i => i >= 0);
+    });
+    let vig3Ok = 0;
+    for (const vi of vig3) {
+      await p.evaluate(i => __app.seek(i), vi);
+      const loaded = await p.waitForFunction(() => {
+        const el = document.getElementById('vig');
+        const im = el && el.querySelector('img');
+        return !!(el && !el.hidden && im && im.complete && im.naturalWidth > 0);
+      }, { timeout: 4500 }).then(() => true, () => false);
+      if (loaded) vig3Ok++;
+    }
+    ok(name + ' all ' + vig3.length + ' Ch3 (Cyrus) vignettes loaded (' + vig3Ok + '/' + vig3.length + ')', vig3.length >= 14 && vig3Ok === vig3.length);
+    await p.evaluate(() => __app.playStop());
+
+    // Return to Ch 1 for sources popup & quick reel checks
+    await p.goto(base + '?book=persians&ch=1', { waitUntil: 'networkidle' });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && __app.cur >= 0, { timeout: 10000 });
+    await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
+    await p.evaluate(() => __app.playStart('play'));
+    await p.waitForFunction(() => __app.play && __app.play.reel === 'play', { timeout: 6000 });
 
     // Open sources popup on a play beat
     await p.click('#capsrc');

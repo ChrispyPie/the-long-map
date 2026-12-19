@@ -8375,6 +8375,394 @@
 "ms": 11128,
 "sha": "a3dbf5a357eb"
 },
+"assets/narration/persians-1000-in-01.mp3": {
+"ms": 9221,
+"sha": "05e0866b9f07"
+},
+"assets/narration/persians-1000-in-02.mp3": {
+"ms": 7811,
+"sha": "40a07724c9f3"
+},
+"assets/narration/persians-1000-in-03.mp3": {
+"ms": 6740,
+"sha": "8f18e14d9bc5"
+},
+"assets/narration/persians-1000-in-04.mp3": {
+"ms": 15151,
+"sha": "242b3962dd62"
+},
+"assets/narration/persians-1000-in-05.mp3": {
+"ms": 9038,
+"sha": "d34245ef3fd7"
+},
+"assets/narration/persians-1000-in-06.mp3": {
+"ms": 8751,
+"sha": "d5a4f22064af"
+},
+"assets/narration/persians-1000-in-07.mp3": {
+"ms": 10606,
+"sha": "f49372e89171"
+},
+"assets/narration/persians-1000-in-08.mp3": {
+"ms": 8568,
+"sha": "b28b3a2d9255"
+},
+"assets/narration/persians-1000-play-01.mp3": {
+"ms": 13349,
+"sha": "92f3442af703"
+},
+"assets/narration/persians-1000-play-02.mp3": {
+"ms": 10789,
+"sha": "9a6905fce1eb"
+},
+"assets/narration/persians-1000-play-03.mp3": {
+"ms": 16144,
+"sha": "ed594247f11e"
+},
+"assets/narration/persians-1000-play-04.mp3": {
+"ms": 11807,
+"sha": "b94fcf132adf"
+},
+"assets/narration/persians-1000-play-05.mp3": {
+"ms": 13218,
+"sha": "7b88741b32e8"
+},
+"assets/narration/persians-1000-play-06.mp3": {
+"ms": 12696,
+"sha": "e9af7f165ad2"
+},
+"assets/narration/persians-1000-play-07.mp3": {
+"ms": 9718,
+"sha": "32ba1a3c8656"
+},
+"assets/narration/persians-1000-play-08.mp3": {
+"ms": 10893,
+"sha": "146eba27735b"
+},
+"assets/narration/persians-1000-play-09.mp3": {
+"ms": 11494,
+"sha": "664f6a901966"
+},
+"assets/narration/persians-1000-play-10.mp3": {
+"ms": 11860,
+"sha": "43d0a835f803"
+},
+"assets/narration/persians-1000-play-11.mp3": {
+"ms": 10606,
+"sha": "2e65d8cb44df"
+},
+"assets/narration/persians-1000-play-12.mp3": {
+"ms": 10710,
+"sha": "74cbc95e841f"
+},
+"assets/narration/persians-1000-play-13.mp3": {
+"ms": 15073,
+"sha": "0baa0e1c2664"
+},
+"assets/narration/persians-1000-play-14.mp3": {
+"ms": 14681,
+"sha": "785d67b6ed6b"
+},
+"assets/narration/persians-1000-play-15.mp3": {
+"ms": 13166,
+"sha": "bc7fb087b9f6"
+},
+"assets/narration/persians-1000-play-16.mp3": {
+"ms": 15935,
+"sha": "1f1b0aa889e5"
+},
+"assets/narration/persians-1000-play-17.mp3": {
+"ms": 16327,
+"sha": "7eb289845a83"
+},
+"assets/narration/persians-1000-play-18.mp3": {
+"ms": 11572,
+"sha": "7640aab6f220"
+},
+"assets/narration/persians-1000-play-19.mp3": {
+"ms": 14681,
+"sha": "05005873680e"
+},
+"assets/narration/persians-1000-play-20.mp3": {
+"ms": 10318,
+"sha": "8139ed0ef1de"
+},
+"assets/narration/persians-1000-play-21.mp3": {
+"ms": 14054,
+"sha": "3877725f96fa"
+},
+"assets/narration/persians-1000-play-22.mp3": {
+"ms": 13166,
+"sha": "ce8f48884fc0"
+},
+"assets/narration/persians-1000-play-23.mp3": {
+"ms": 16457,
+"sha": "7218dbd21694"
+},
+"assets/narration/persians-1000-play-24.mp3": {
+"ms": 13009,
+"sha": "6818dd241d03"
+},
+"assets/narration/persians-1000-play-25.mp3": {
+"ms": 11389,
+"sha": "813571da650d"
+},
+"assets/narration/persians-1000-play-26.mp3": {
+"ms": 11494,
+"sha": "c31d34a65ed0"
+},
+"assets/narration/persians-1000-play-27.mp3": {
+"ms": 11389,
+"sha": "74ce4e39737f"
+},
+"assets/narration/persians-1000-play-28.mp3": {
+"ms": 16457,
+"sha": "8a0dfe4b7721"
+},
+"assets/narration/persians-1000-play-29.mp3": {
+"ms": 11729,
+"sha": "b7bf4fc99d23"
+},
+"assets/narration/persians-1000-play-30.mp3": {
+"ms": 12173,
+"sha": "3f8d42bc1b9a"
+},
+"assets/narration/persians-1000-quick-01.mp3": {
+"ms": 2717,
+"sha": "97e567428235"
+},
+"assets/narration/persians-1000-quick-02.mp3": {
+"ms": 12591,
+"sha": "92f3442af703"
+},
+"assets/narration/persians-1000-quick-03.mp3": {
+"ms": 16039,
+"sha": "ed594247f11e"
+},
+"assets/narration/persians-1000-quick-04.mp3": {
+"ms": 12513,
+"sha": "7b88741b32e8"
+},
+"assets/narration/persians-1000-quick-05.mp3": {
+"ms": 10893,
+"sha": "664f6a901966"
+},
+"assets/narration/persians-1000-quick-06.mp3": {
+"ms": 10136,
+"sha": "74cbc95e841f"
+},
+"assets/narration/persians-1000-quick-07.mp3": {
+"ms": 11912,
+"sha": "bc7fb087b9f6"
+},
+"assets/narration/persians-1000-quick-08.mp3": {
+"ms": 16509,
+"sha": "05005873680e"
+},
+"assets/narration/persians-1000-quick-09.mp3": {
+"ms": 12591,
+"sha": "ce8f48884fc0"
+},
+"assets/narration/persians-1000-quick-10.mp3": {
+"ms": 9874,
+"sha": "c31d34a65ed0"
+},
+"assets/narration/persians-1000-quick-11.mp3": {
+"ms": 15334,
+"sha": "8a0dfe4b7721"
+},
+"assets/narration/persians-1000-quick-12.mp3": {
+"ms": 13767,
+"sha": "3f8d42bc1b9a"
+},
+"assets/narration/persians-2700-in-01.mp3": {
+"ms": 10292,
+"sha": "395488ad8d22"
+},
+"assets/narration/persians-2700-in-02.mp3": {
+"ms": 6661,
+"sha": "ce48b9c09b1d"
+},
+"assets/narration/persians-2700-in-03.mp3": {
+"ms": 9456,
+"sha": "447dc8d1bcab"
+},
+"assets/narration/persians-2700-in-04.mp3": {
+"ms": 11546,
+"sha": "21eb1f9bfdf7"
+},
+"assets/narration/persians-2700-in-05.mp3": {
+"ms": 10005,
+"sha": "966499271307"
+},
+"assets/narration/persians-2700-in-06.mp3": {
+"ms": 9352,
+"sha": "9eded1caf8ce"
+},
+"assets/narration/persians-2700-in-07.mp3": {
+"ms": 12330,
+"sha": "94f0cc730600"
+},
+"assets/narration/persians-2700-in-08.mp3": {
+"ms": 7967,
+"sha": "25e2a116f091"
+},
+"assets/narration/persians-2700-play-01.mp3": {
+"ms": 13218,
+"sha": "ba2811943aae"
+},
+"assets/narration/persians-2700-play-02.mp3": {
+"ms": 10371,
+"sha": "0313b3ec39d5"
+},
+"assets/narration/persians-2700-play-03.mp3": {
+"ms": 12696,
+"sha": "70fcc7d67326"
+},
+"assets/narration/persians-2700-play-04.mp3": {
+"ms": 10083,
+"sha": "6c80d511a8b6"
+},
+"assets/narration/persians-2700-play-05.mp3": {
+"ms": 11677,
+"sha": "0b126e8b3d34"
+},
+"assets/narration/persians-2700-play-06.mp3": {
+"ms": 11729,
+"sha": "94fe03d80015"
+},
+"assets/narration/persians-2700-play-07.mp3": {
+"ms": 14054,
+"sha": "15376f880abe"
+},
+"assets/narration/persians-2700-play-08.mp3": {
+"ms": 11311,
+"sha": "e894f5c4b265"
+},
+"assets/narration/persians-2700-play-09.mp3": {
+"ms": 10371,
+"sha": "47932f5a9a88"
+},
+"assets/narration/persians-2700-play-10.mp3": {
+"ms": 9718,
+"sha": "c080f132bc61"
+},
+"assets/narration/persians-2700-play-11.mp3": {
+"ms": 11207,
+"sha": "de0624370811"
+},
+"assets/narration/persians-2700-play-12.mp3": {
+"ms": 10789,
+"sha": "79d39fd78fe0"
+},
+"assets/narration/persians-2700-play-13.mp3": {
+"ms": 10736,
+"sha": "64304625d59a"
+},
+"assets/narration/persians-2700-play-14.mp3": {
+"ms": 12983,
+"sha": "5ebe89560c71"
+},
+"assets/narration/persians-2700-play-15.mp3": {
+"ms": 12696,
+"sha": "58b0228147df"
+},
+"assets/narration/persians-2700-play-16.mp3": {
+"ms": 12460,
+"sha": "9756cf44004f"
+},
+"assets/narration/persians-2700-play-17.mp3": {
+"ms": 10005,
+"sha": "66e867ad92ed"
+},
+"assets/narration/persians-2700-play-18.mp3": {
+"ms": 10893,
+"sha": "05f780a6b821"
+},
+"assets/narration/persians-2700-play-19.mp3": {
+"ms": 14080,
+"sha": "900c0b58f60e"
+},
+"assets/narration/persians-2700-play-20.mp3": {
+"ms": 10789,
+"sha": "a3d5e7ac6499"
+},
+"assets/narration/persians-2700-play-21.mp3": {
+"ms": 8699,
+"sha": "5a69df71a964"
+},
+"assets/narration/persians-2700-play-22.mp3": {
+"ms": 12225,
+"sha": "ae9e8357df56"
+},
+"assets/narration/persians-2700-play-23.mp3": {
+"ms": 9822,
+"sha": "dac6a465589d"
+},
+"assets/narration/persians-2700-play-24.mp3": {
+"ms": 8516,
+"sha": "24514eb4dc0a"
+},
+"assets/narration/persians-2700-play-25.mp3": {
+"ms": 9665,
+"sha": "15113fff3357"
+},
+"assets/narration/persians-2700-play-26.mp3": {
+"ms": 5878,
+"sha": "2f255bedb2b0"
+},
+"assets/narration/persians-2700-play-27.mp3": {
+"ms": 12983,
+"sha": "bbbb906634e2"
+},
+"assets/narration/persians-2700-play-28.mp3": {
+"ms": 12696,
+"sha": "6ebb9aca30c2"
+},
+"assets/narration/persians-2700-quick-01.mp3": {
+"ms": 2952,
+"sha": "dec0714ede89"
+},
+"assets/narration/persians-2700-quick-02.mp3": {
+"ms": 13767,
+"sha": "ba2811943aae"
+},
+"assets/narration/persians-2700-quick-03.mp3": {
+"ms": 11624,
+"sha": "0b126e8b3d34"
+},
+"assets/narration/persians-2700-quick-04.mp3": {
+"ms": 12513,
+"sha": "15376f880abe"
+},
+"assets/narration/persians-2700-quick-05.mp3": {
+"ms": 10188,
+"sha": "47932f5a9a88"
+},
+"assets/narration/persians-2700-quick-06.mp3": {
+"ms": 11207,
+"sha": "58b0228147df"
+},
+"assets/narration/persians-2700-quick-07.mp3": {
+"ms": 10971,
+"sha": "05f780a6b821"
+},
+"assets/narration/persians-2700-quick-08.mp3": {
+"ms": 11494,
+"sha": "ae9e8357df56"
+},
+"assets/narration/persians-2700-quick-09.mp3": {
+"ms": 8699,
+"sha": "24514eb4dc0a"
+},
+"assets/narration/persians-2700-quick-10.mp3": {
+"ms": 10893,
+"sha": "bbbb906634e2"
+},
+"assets/narration/persians-2700-quick-11.mp3": {
+"ms": 11389,
+"sha": "6ebb9aca30c2"
+},
 "assets/narration/persians-550-in-01.mp3": {
 "ms": 9038,
 "sha": "5e8397a9eacb"
