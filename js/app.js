@@ -2391,7 +2391,16 @@ document.addEventListener('keydown', e => {
 const bkHere = () => MODE === 'soon' ? bkPageOf(cur) : MODE === 'stop' ? bkPageOf(cur) : 0;
 $('capbook').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
 $('bookbtn').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
-if ($('bookpill')) $('bookpill').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
+(() => { // banner header tap -> artwork lightbox (Book Index lives on #bookbtn / #capbook)
+  const lb = $('banlb'), img = $('banlbimg'), x = $('banlbx'), brand = document.querySelector('header.hdr > .brand');
+  if (!lb || !brand) return; let back = null;
+  const close = () => { if (lb.hidden) return; lb.hidden = true; document.removeEventListener('keydown', key, true); if (back && back.focus) back.focus(); };
+  const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } else if (e.key === 'Tab') { e.preventDefault(); x.focus(); } };
+  const open = e => { if (e) e.stopPropagation(); back = document.activeElement; if (!img.src) img.src = 'images/header-banner.webp'; lb.hidden = false; document.addEventListener('keydown', key, true); x.focus(); };
+  brand.addEventListener('click', open); x.onclick = e => { e.stopPropagation(); close(); };
+  lb.addEventListener('click', e => { if (e.target !== img) close(); });
+  window.tlmBannerLb = { open, close };
+})();
 
 // Settings (gear, top-right): holds the text size selector; closes on outside click, Esc, or the close button
 const bookRoman = b => { const R = {one:'I', two:'II', three:'III', four:'IV', five:'V', six:'VI', seven:'VII', eight:'VIII', nine:'IX', ten:'X'}; const m = /^Book\s+(\w+)$/i.exec(b || ''); return m && R[m[1].toLowerCase()] ? 'Book ' + R[m[1].toLowerCase()] : b; };
@@ -2512,4 +2521,3 @@ async function atlasOpen(w){
 addEventListener('resize', () => { if (CINE){ if (CINE.full) refitKeep(); } else { fit(); redrawZones(); } });
 
 // v5 header: tapping the book title opens the Index too
-document.getElementById('stitle')?.addEventListener('click', () => document.getElementById('bookpill')?.click());

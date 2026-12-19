@@ -44,8 +44,8 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     const fb = await p.evaluate(() => __app.bookId);
     ok(name + ' unknown ?book falls back to jews', fb === 'jews');
 
-    // 4. Open the compact Index via header pill (#bookpill): Intro / About + both books collapsed except the current one
-    await p.click('#bookpill');
+    // 4. Open the compact Index via Book icon (#bookbtn): Intro / About + both books collapsed except the current one
+    await p.click('#bookbtn');
     await p.waitForSelector('#bkpage .cxbook[data-book="persians"] .cxhead', { timeout: 6000 });
     await p.waitForTimeout(1200);
     const ix = await p.evaluate(() => {
@@ -220,7 +220,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     ok(name + ' localStorage keys isolated per book', keys.jews === '1' && keys.persians === '1' && keys.seenKey === 'tlm.seen.persians.-550');
 
     // 7. Back to Book One via the Index and verify Book One progress intact
-    await p.click('#bookpill');
+    await p.click('#bookbtn');
     await p.waitForSelector('#bkpage .cxbook[data-book="jews"] > .cxhead', { timeout: 6000 });
     const url2 = await p.evaluate(() => location.href);
     await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
@@ -229,7 +229,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     ok(name + ' from Book Two: Book One tap stays open and lists 28 chapters', rv.open && rv.url === url2 && rv.bookId === 'persians' && rv.pOpen === 'true' && rv.n === 28);
     await p.click('#bkx'); await p.waitForTimeout(700);
     ok(name + ' closing the drawer without a chapter keeps Book Two', await p.evaluate(() => __app.bookId === 'persians' && document.getElementById('sbook').textContent === 'Book II'));
-    await p.click('#bookpill');
+    await p.click('#bookbtn');
     await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
     await p.click('#bkpage .cxrow[data-key="jews:28"]');
     await Promise.all([
