@@ -668,7 +668,7 @@ function showStep(i, fly = true){
         resumeHere('xpresume') + `<p>${esc(STOP.explore.text)}</p>` +
         `<div class="sub xpcount"></div><ul class="checklist"></ul>` +
         `<button type="button" class="linkish" id="xpreset">Reset progress</button>` +
-        (pl ? `<div class="next"><div class="sub">Next</div><p>${esc(STOP.transitionOut.text)}</p>` +
+        (pl ? `<div class="next"><div class="sub">${STOP.transitionOut && STOP.transitionOut.to != null ? 'Next' : 'Book One Finale'}</div>${STOP.transitionOut && STOP.transitionOut.text ? `<p>${esc(STOP.transitionOut.text)}</p>` : ''}` +
               `<button type="button" class="play big" id="playbtn">▶ Play: ${esc(pl.title)}</button><p class="cap">About ${Math.max(1, Math.round(playTotal() / 60000))} minutes, in ${reelChapters('play').length} scenes. ${esc(pl.intro)}</p>` +
               chapterList('play') + '</div>' : '');
   } else {
@@ -1360,13 +1360,14 @@ function chapterEnd(){
   setHighlight([]); flyTo([35.6, 33.2], 3.2, REDUCED() ? 0 : 1400);
   const k = nextOf(), s = k >= 0 ? STORY.stops[k] : null, n = chapNo(cur);
   const c = $('choice'); document.body.classList.add('choosing', 'chapend');
-  c.querySelector('.q').textContent = `End of Chapter ${n}. What next?`;
+  c.querySelector('.q').textContent = s ? `End of Chapter ${n}. What next?` : `End of Chapter ${n} · End of Book One`;
+  $('choicego').hidden = !s;
   $('choicego').textContent = 'Stay with the story ›';
-  $('choicesub').textContent = s ? (s.file ? `Next: Chapter ${chapNo(k)} · ${s.label} · ${s.title}` : `Next: ${s.label} · coming soon`) : '';
+  $('choicesub').textContent = s ? (s.file ? `Next: Chapter ${chapNo(k)} · ${s.label} · ${s.title}` : `Next: ${s.label} · coming soon`) : 'You have reached the end of Book One: The Story of the Jews.';
   c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); wake(); placeChoice();
   $('choicego').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; storyNext(e.currentTarget); };
   $('choicemap').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; exploreEnd(); };
-  setTimeout(() => { if (!c.hidden) $('choicego').focus({preventScroll: true}); }, 50);
+  setTimeout(() => { if (!c.hidden) (s ? $('choicego') : $('choicemap')).focus({preventScroll: true}); }, 50);
 }
 // explore the map as the chapter left it: out of the film, the map kept, the chapter's Explore step with Continue
 function exploreEnd(){

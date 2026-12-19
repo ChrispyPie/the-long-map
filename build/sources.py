@@ -471,6 +471,26 @@ S = {
  'biltmore1942': ('primary', 'The Biltmore Program, adopted by the Extraordinary Zionist Conference at the Biltmore Hotel, New York, 11 May 1942.', 'https://en.wikipedia.org/wiki/Biltmore_Conference', 'search'),
  'brenner1997': ('scholarship', 'Brenner, M. (1997). After the Holocaust: Rebuilding Jewish Lives in Postwar Germany. Princeton: Princeton University Press.', 'https://en.wikipedia.org/wiki/Displaced_persons_camps_in_post%E2%80%93World_War_II_Europe', 'search'),
  'neufeld2000': ('scholarship', "Neufeld, M. J. & Berenbaum, M., eds. (2000). The Bombing of Auschwitz: Should the Allies Have Attempted It? New York: St. Martin's Press.", 'https://en.wikipedia.org/wiki/Auschwitz_bombing_debate', 'search'),
+ # Chapter 27 (2000-2020: Second Intifada, Gaza & Abraham Accords)
+ 'intifada2': ('scholarship', "Pressman, J. (2003). 'The Second Intifada: Background and Causes.' Journal of Conflict Studies; B'Tselem & Israeli MFA casualty databases.", 'https://en.wikipedia.org/wiki/Second_Intifada', 'search'),
+ 'barrier2002': ('primary', 'International Court of Justice Advisory Opinion (9 July 2004); Israeli Supreme Court Beit Sourik ruling (2004).', 'https://en.wikipedia.org/wiki/Israeli_West_Bank_barrier', 'search'),
+ 'disengagement2005': ('primary', 'Israeli Cabinet Resolution on the Disengagement Plan (6 June 2004); evacuation of 21 Gaza settlements (August 2005).', 'https://en.wikipedia.org/wiki/Israeli_disengagement_from_the_Gaza_Strip', 'search'),
+ 'lebanon2006': ('primary', 'UN Security Council Resolution 1701 (11 August 2006); Winograd Commission Final Report (2008).', 'https://en.wikipedia.org/wiki/2006_Lebanon_War', 'search'),
+ 'hamas2007': ('scholarship', 'Palestinian legislative election (January 2006); Battle of Gaza (June 2007); UN OCHA Gaza blockade reports.', 'https://en.wikipedia.org/wiki/Battle_of_Gaza_(2007)', 'search'),
+ 'irondome': ('scholarship', 'Rafael Advanced Defense Systems & IDF Air Defense Command; Rubin, U., Iron Dome operational analyses (2011–2023).', 'https://en.wikipedia.org/wiki/Iron_Dome', 'search'),
+ 'gaza2014': ('primary', 'UN Human Rights Council & Israeli MFA reports on Operations Cast Lead (2008–09), Pillar of Defense (2012), and Protective Edge (2014).', 'https://en.wikipedia.org/wiki/2014_Gaza_War', 'search'),
+ 'startupnation': ('scholarship', 'Senor, D. & Singer, S. (2009). Start-up Nation. New York: Twelve; Israel Central Bureau of Statistics & Innovation Authority reports.', 'https://en.wikipedia.org/wiki/Silicon_Wadi', 'search'),
+ 'embassy2018': ('primary', 'US Presidential Proclamation 9683 (6 December 2017); opening of the US Embassy in Jerusalem (14 May 2018).', 'https://en.wikipedia.org/wiki/United_States_recognition_of_Jerusalem_as_capital_of_Israel', 'search'),
+ 'abraham2020': ('primary', 'Abraham Accords Peace Agreement (Israel–UAE, Israel–Bahrain, 15 September 2020); normalization with Sudan (October 2020) and Morocco (December 2020).', 'https://en.wikipedia.org/wiki/Abraham_Accords', 'search'),
+ # Chapter 28 (2023-2026: October 7 & Where the Story Stands)
+ 'oct7': ('primary', 'Israeli National Insurance Institute & IDF verified casualty records; UN Special Representative on Sexual Violence in Conflict (March 2024); Human Rights Watch report (July 2024).', 'https://en.wikipedia.org/wiki/October_7_attacks', 'search'),
+ 'hostages2023': ('primary', 'Israeli Prime Minister Office hostage registry; Reuters, AP, and UN documentation of Nov 2023, Jan–Feb 2025, and Oct 2025 releases.', 'https://en.wikipedia.org/wiki/Gaza_war_hostage_crisis', 'search'),
+ 'gazawar2023': ('primary', 'UN OCHA Situation Reports; Gaza Ministry of Health & Israeli IDF/MFA casualty and operational statements (2023–2026).', 'https://en.wikipedia.org/wiki/Gaza_war', 'search'),
+ 'lebanon2024': ('primary', 'UNIFIL & Reuters/AP reporting on northern front escalation, killing of Hassan Nasrallah (27 September 2024), and 27 November 2024 ceasefire.', 'https://en.wikipedia.org/wiki/Israel%E2%80%93Hezbollah_conflict_(2023%E2%80%93present)', 'search'),
+ 'iran2025': ('primary', 'Reuters, AP, and IAEA reporting on April/October 2024 exchanges and the June 2025 Twelve-Day War (13–24 June 2025).', 'https://en.wikipedia.org/wiki/Twelve-Day_War', 'search'),
+ 'gazapeace2025': ('primary', 'US-brokered Gaza peace plan (10 October 2025) and UN Security Council Resolution 2803 (17 November 2025).', 'https://en.wikipedia.org/wiki/Gaza_war', 'search'),
+ 'iran2026': ('primary', 'Reuters and AP reporting on the 2026 Iran–US–Israel war beginning 28 February 2026 and regional spillover into Lebanon.', 'https://en.wikipedia.org/wiki/2026_Iran_war', 'search'),
+ 'merneptah': ('scholarship', 'Kitchen, K. A., Ramesside Inscriptions; modern Israeli Central Bureau of Statistics and Jewish People Policy Institute demographics.', 'https://en.wikipedia.org/wiki/Merneptah_Stele', 'search'),
 }
 
 def export():

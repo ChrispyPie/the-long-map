@@ -186,7 +186,32 @@ def recap(n_done):
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20)}
+
+MODERN_ERAS = [
+    B("From the Mishnah through Arab, Crusader, and Ottoman rule, Jewish learning and diaspora life endure across the Mediterranean and Europe, while small communities keep returning to the land.",
+      A, ["shapira2012"], vis=[fo([35.2, 31.8], 4.0)]),
+    B("In the late nineteenth and early twentieth centuries, Zionist pioneers build new towns and farms, Britain issues the Balfour Declaration, and the Shoah murders six million European Jews.",
+      A, ["balfour1917", "friedlander2007"], vis=[fo([35.1, 31.9], 5.0)]),
+    B("In nineteen forty eight, Israel declares independence and absorbs refugees from Europe and the Arab world. In nineteen sixty seven, the Six Day War brings Jerusalem's Old City, the West Bank, Gaza, Sinai, and the Golan under Israeli control.",
+      A, ["shapira2012"], vis=[fo([35.2, 31.8], 5.0)],
+      display="In 1948, Israel declares independence and absorbs refugees from Europe and the Arab world. In 1967, the Six-Day War brings Jerusalem's Old City, the West Bank, Gaza, Sinai, and the Golan under Israeli control."),
+    B("After the Yom Kippur War, Israel makes peace with Egypt and later Jordan, absorbs huge waves of Soviet and Ethiopian Jews, fights in Lebanon, and tries the Oslo Accords — which stall at Camp David in two thousand.",
+      A, ["shapira2012"], vis=[fo([35.2, 31.8], 5.0)],
+      display="After the Yom Kippur War, Israel makes peace with Egypt and later Jordan, absorbs huge waves of Soviet and Ethiopian Jews, fights in Lebanon, and tries the Oslo Accords — which stall at Camp David in 2000."),
+]
+CH27_RECAP = [
+    B("From two thousand to two thousand twenty, Israel endures the Second Intifada, leaves Gaza unilaterally, fights Hezbollah and Hamas behind the shield of Iron Dome, builds a booming tech economy, and signs the Abraham Accords with four Arab states.",
+      A, ["intifada2", "disengagement2005", "abraham2020"], vis=[fo([42.0, 27.0], 3.0)],
+      display="From 2000 to 2020, Israel endures the Second Intifada, leaves Gaza unilaterally, fights Hezbollah and Hamas behind the shield of Iron Dome, builds a booming tech economy, and signs the Abraham Accords with four Arab states."),
+]
+def recap_modern(include_ch27=False):
+    beats = [OPEN()] + ERAS + MODERN_ERAS + (CH27_RECAP if include_ch27 else [])
+    import copy; beats = copy.deepcopy(beats)
+    beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
+    beats[-1]["pauseAfter"] = 1200
+    return beats
+
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20), 2000: recap_modern(False), 2023: recap_modern(True)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:

@@ -365,4 +365,98 @@ INFO = {
  'neufeld2000': {'description': "Collects historians' arguments on both sides of whether Allied air forces could and should have bombed the Auschwitz rail lines and gas chambers in 1944.", 'links': [('Reference', 'https://en.wikipedia.org/wiki/Auschwitz_bombing_debate')], 'images': []},
  'constitutio': {'description': 'Emperor Caracalla\x27s edict of AD 212 (preserved on Papyrus Gissensis 40) granted Roman citizenship to nearly all free inhabitants of the empire, including Jews.', 'links': [('Wikipedia: Constitutio Antoniniana', 'https://en.wikipedia.org/wiki/Constitutio_Antoniniana')], 'images': [{'url': 'images/sources/constitutio.webp', 'alt': 'Fragment of Papyrus Gissensis 40 preserving the Greek text of the Constitutio Antoniniana', 'caption': 'Papyrus Gissensis 40 (Constitutio Antoniniana, AD 212)', 'credit': 'Giessen University Library / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:Gie%C3%9Fen,_MS_Papyrus_Gissensis_40_Constitutio_Antoniniana_crop.jpg'}]},
  'mandate1922': {'description': 'The League of Nations legal instrument of 24 July 1922 entrusting Britain with the administration of Palestine and incorporating the Balfour Declaration.', 'links': [('Wikipedia: Mandate for Palestine', 'https://en.wikipedia.org/wiki/Mandate_for_Palestine')], 'images': [{'url': 'images/sources/mandate1922.webp', 'alt': 'Title page of the League of Nations Mandate for Palestine legal instrument, 1922', 'caption': 'League of Nations Mandate for Palestine (July 1922)', 'credit': 'UK Government / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:Mandate_for_Palestine_(legal_instrument).png'}]},
+
+    'intifada2': {
+        'description': 'Historical and statistical documentation of the Second Intifada (2000–2005), including casualty figures from Israeli and Palestinian monitoring bodies.',
+        'links': [('Wikipedia: Second Intifada', 'https://en.wikipedia.org/wiki/Second_Intifada')],
+        'images': []
+    },
+    'barrier2002': {
+        'description': 'Legal and security records on the West Bank security barrier, including the 2004 ICJ advisory opinion and Israeli Supreme Court rulings.',
+        'links': [('Wikipedia: Israeli West Bank barrier', 'https://en.wikipedia.org/wiki/Israeli_West_Bank_barrier')],
+        'images': []
+    },
+    'disengagement2005': {
+        'description': "Israel's August 2005 unilateral evacuation of all 21 settlements and military bases from the Gaza Strip.",
+        'links': [('Wikipedia: Israeli disengagement from Gaza', 'https://en.wikipedia.org/wiki/Israeli_disengagement_from_the_Gaza_Strip')],
+        'images': [{'url': 'images/sources/disengagement2005.webp', 'alt': 'Map of the Gaza Strip showing Israeli settlements prior to the August 2005 unilateral disengagement', 'caption': "The Gaza Strip in May 2005, before Israel's unilateral disengagement", 'credit': 'US Government / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:Gaza_strip_may_2005.jpg'}]
+    },
+    'lebanon2006': {
+        'description': 'Documentation of the 34-day 2006 Second Lebanon War between Israel and Hezbollah and UN Security Council Resolution 1701.',
+        'links': [('Wikipedia: 2006 Lebanon War', 'https://en.wikipedia.org/wiki/2006_Lebanon_War')],
+        'images': [{'url': 'images/sources/lebanon2006.webp', 'alt': 'Smoke rising after an air strike near Tyre during the 2006 Second Lebanon War', 'caption': 'Fighting in southern Lebanon during the Second Lebanon War, July–August 2006', 'credit': 'Masser / Wikimedia Commons', 'license': 'CC BY-SA 2.0', 'page': 'https://commons.wikimedia.org/wiki/File:Tyre_air_strike.jpg'}]
+    },
+    'hamas2007': {
+        'description': 'Hamas victory in the 2006 Palestinian parliamentary elections, the June 2007 takeover of Gaza, and the ensuing Israeli–Egyptian blockade.',
+        'links': [('Wikipedia: Battle of Gaza (2007)', 'https://en.wikipedia.org/wiki/Battle_of_Gaza_(2007)')],
+        'images': []
+    },
+    'irondome': {
+        'description': "Development and deployment (2011) of Israel's Iron Dome short-range rocket interception system.",
+        'links': [('Wikipedia: Iron Dome', 'https://en.wikipedia.org/wiki/Iron_Dome')],
+        'images': [{'url': 'images/sources/irondome.webp', 'alt': 'Israeli Iron Dome air defence battery launching an interceptor missile', 'caption': 'An IDF Iron Dome air defence battery launching an interceptor', 'credit': "IDF Spokesperson's Unit / Wikimedia Commons", 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:IDF_Iron_Dome_2021.jpg'}]
+    },
+    'gaza2014': {
+        'description': 'UN and Israeli reports on the 2008–09, 2012, and 50-day 2014 Gaza conflicts.',
+        'links': [('Wikipedia: 2014 Gaza War', 'https://en.wikipedia.org/wiki/2014_Gaza_War')],
+        'images': []
+    },
+    'startupnation': {
+        'description': "Economic and demographic studies of Israel's high-tech sector ('Silicon Wadi') and infrastructure growth.",
+        'links': [('Wikipedia: Silicon Wadi', 'https://en.wikipedia.org/wiki/Silicon_Wadi')],
+        'images': [{'url': 'images/sources/telaviv_skyline.webp', 'alt': "Modern skyline of Tel Aviv, hub of Israel's high-tech economy ('Silicon Wadi')", 'caption': "Modern Tel Aviv skyline, centre of Israel's 'Silicon Wadi' tech economy", 'credit': 'Ynhockey / Wikimedia Commons', 'license': 'CC BY-SA 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Tel_Aviv_Skyline_03.jpg'}]
+    },
+    'embassy2018': {
+        'description': 'Opening of the United States Embassy in Jerusalem on 14 May 2018.',
+        'links': [('Wikipedia: US recognition of Jerusalem', 'https://en.wikipedia.org/wiki/United_States_recognition_of_Jerusalem_as_capital_of_Israel')],
+        'images': [{'url': 'images/sources/embassy2018.webp', 'alt': 'Dedication ceremony of the United States Embassy in Jerusalem, 14 May 2018', 'caption': 'Dedication ceremony of the US Embassy in Jerusalem, 14 May 2018', 'credit': 'The White House / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:US_Embassy_Jerusalem_Dedication_Ceremony,_May_2018_(78).jpg'}]
+    },
+    'abraham2020': {
+        'description': 'The 2020 Abraham Accords normalizing relations between Israel and the UAE, Bahrain, Sudan, and Morocco.',
+        'links': [('Wikipedia: Abraham Accords', 'https://en.wikipedia.org/wiki/Abraham_Accords')],
+        'images': [{'url': 'images/sources/abraham2020.webp', 'alt': 'Signing ceremony of the Abraham Accords at the White House, 15 September 2020', 'caption': 'Signing of the Abraham Accords at the White House, 15 September 2020', 'credit': 'The White House / Wikimedia Commons', 'license': 'Public domain', 'page': 'https://commons.wikimedia.org/wiki/File:President_Trump_and_The_First_Lady_Participate_in_an_Abraham_Accords_Signing_Ceremony_(cropped).jpg'}]
+    },
+    'oct7': {
+        'description': 'Verified casualty and investigative records of the 7 October 2023 Hamas-led attack on southern Israel.',
+        'links': [('Wikipedia: October 7 attacks', 'https://en.wikipedia.org/wiki/October_7_attacks')],
+        'images': [{'url': 'images/sources/oct7_aftermath.webp', 'alt': "Damage in Israel's Gaza envelope communities after the 7 October 2023 Hamas-led attack", 'caption': "Aftermath of the 7 October 2023 Hamas-led attack in southern Israel's Gaza envelope", 'credit': 'Kobi Gideon / Israeli GPO / Wikimedia Commons', 'license': 'CC BY-SA 3.0', 'page': 'https://commons.wikimedia.org/wiki/File:Gaza_envelope_after_coordinated_surprise_offensive_on_Israel,_October_2023_(KBG_GPO05).jpg'}]
+    },
+    'hostages2023': {
+        'description': 'Documentation of the 251 hostages taken to Gaza on 7 October 2023 and the negotiations that led to releases through October 2025.',
+        'links': [('Wikipedia: Gaza war hostage crisis', 'https://en.wikipedia.org/wiki/Gaza_war_hostage_crisis')],
+        'images': [{'url': 'images/sources/hostages_square.webp', 'alt': 'Hostages Square in Tel Aviv with installations calling for the release of hostages held in Gaza, November 2023', 'caption': 'Hostages Square in Tel Aviv, November 2023', 'credit': 'Oren Rozen / Wikimedia Commons', 'license': 'CC BY-SA 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Hostages_Square_071123_01.jpg'}]
+    },
+    'gazawar2023': {
+        'description': 'UN, Gaza Health Ministry, Israeli, and independent documentation of the Gaza war and its humanitarian toll (2023–2026).',
+        'links': [('Wikipedia: Gaza war', 'https://en.wikipedia.org/wiki/Gaza_war')],
+        'images': [
+            {'url': 'images/sources/gaza_destruction.webp', 'alt': 'Destroyed buildings in the Gaza Strip during the Gaza war', 'caption': 'Destruction in the Gaza Strip during the Gaza war', 'credit': 'Saleh Najm and Anas Sharif / Wikimedia Commons', 'license': 'CC BY 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Fars_Photo_of_Destruction_in_Gaza_Strip_during_2023_War_08.jpg'},
+            {'url': 'images/sources/gaza_war_map.webp', 'alt': 'Map of the Gaza Strip and surrounding southern Israel during the Gaza war', 'caption': 'Map of the Gaza Strip and surrounding communities during the Gaza war', 'credit': 'Ecrusized / Wikimedia Commons', 'license': 'CC BY-SA 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:October_2023_Gaza%E2%88%92Israel_conflict.svg'}
+        ]
+    },
+    'lebanon2024': {
+        'description': 'UNIFIL and news documentation of the 2023–2024 Israel–Hezbollah conflict and the November 2024 ceasefire.',
+        'links': [('Wikipedia: Israel–Hezbollah conflict', 'https://en.wikipedia.org/wiki/Israel%E2%80%93Hezbollah_conflict_(2023%E2%80%93present)')],
+        'images': []
+    },
+    'iran2025': {
+        'description': 'Reporting on the April and October 2024 Iran–Israel exchanges and the June 2025 Twelve-Day War.',
+        'links': [('Wikipedia: Twelve-Day War', 'https://en.wikipedia.org/wiki/Twelve-Day_War')],
+        'images': []
+    },
+    'gazapeace2025': {
+        'description': 'The October 2025 US-brokered Gaza ceasefire and hostage release agreement, endorsed by UNSCR 2803.',
+        'links': [('Wikipedia: Gaza war', 'https://en.wikipedia.org/wiki/Gaza_war')],
+        'images': []
+    },
+    'iran2026': {
+        'description': 'Reporting on the renewed US–Israel–Iran conflict beginning in February 2026.',
+        'links': [('Wikipedia: 2026 Iran war', 'https://en.wikipedia.org/wiki/2026_Iran_war')],
+        'images': []
+    },
+    'merneptah': {
+        'description': 'Closing reflection on 3,200+ years of Jewish history from the Merneptah Stele (c. 1207 BC) to modern Jerusalem.',
+        'links': [('Wikipedia: Jerusalem', 'https://en.wikipedia.org/wiki/Jerusalem')],
+        'images': [{'url': 'images/sources/jerusalem_finale.webp', 'alt': "Panorama of Jerusalem's Old City seen from the Mount of Olives", 'caption': "Jerusalem's Old City seen from the Mount of Olives", 'credit': 'askii / Wikimedia Commons', 'license': 'CC BY-SA 2.0', 'page': 'https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg'}]
+    },
 }
