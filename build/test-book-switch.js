@@ -44,41 +44,48 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     const fb = await p.evaluate(() => __app.bookId);
     ok(name + ' unknown ?book falls back to jews', fb === 'jews');
 
-    // 4. Open Book Switcher via header pill (#bookpill) and switch to Book Two
+    // 4. Open the compact Index via header pill (#bookpill): Intro / About + both books collapsed except the current one
     await p.click('#bookpill');
-    await p.waitForSelector('#bkpage .bksw-row[data-book="persians"]', { timeout: 6000 });
-    const swCount = await p.locator('#bkpage .bksw-row').count();
-    ok(name + ' header pill opens Book Switcher with 2 books', swCount === 2);
-
+    await p.waitForSelector('#bkpage .cxbook[data-book="persians"] .cxhead', { timeout: 6000 });
     await p.waitForTimeout(1200);
-    // 4a. compact rows: small book icon + title on one readable line, picker short, nothing under the bottom nav
-    const lay = await p.evaluate(() => {
-      const rows = [...document.querySelectorAll('#bkpage .bksw-row')].map(r => { const t = r.querySelector('.bksw-t'), ic = r.querySelector('svg.bksw-ic'), rb = r.getBoundingClientRect(), tb = t.getBoundingClientRect(), ib = ic && ic.getBoundingClientRect();
-        return { full: t.scrollWidth <= t.clientWidth + 1, h: rb.height, tw: tb.width, th: tb.height, lh: parseFloat(getComputedStyle(t).lineHeight) || 18, icw: ib ? ib.width : 0, txt: t.textContent }; });
-      const sw = document.querySelector('#bkpage .bksw').getBoundingClientRect(), nav = document.querySelector('.bknav').getBoundingClientRect();
-      const sk = document.querySelector('#bkpage label.skipi').getBoundingClientRect();
-      return { rows, swH: sw.height, skBottom: sk.bottom, navTop: nav.top };
+    const ix = await p.evaluate(() => {
+      const heads = [...document.querySelectorAll('#bkpage li.cxtop > .cxhead')], nav = document.querySelector('.bknav').getBoundingClientRect();
+      return { labels: heads.map(h => h.querySelector('.cxbt').textContent), exp: heads.map(h => h.getAttribute('aria-expanded')), bottoms: heads.map(h => h.getBoundingClientRect().bottom), hs: heads.map(h => h.getBoundingClientRect().height), navTop: nav.top,
+        chRows: document.querySelectorAll('#bkpage .cxbook[data-book="jews"] li.cxch').length, open: [...document.querySelectorAll('#bkpage li.cxch.open')].map(l => l.querySelector('.cxrow').dataset.key),
+        oneLine: [...document.querySelectorAll('#bkpage li.cxch:not(.open) .cxrow')].every(r => r.getBoundingClientRect().height <= 44), sum: (document.querySelector('#bkpage li.cxch.open .cxsum') || {}).textContent || '',
+        acts: [...document.querySelectorAll('#bkpage li.cxch.open .cxacts button')].map(b => b.textContent) };
     });
-    ok(name + ' compact book rows: icon + one-line title (' + lay.rows.map(r => Math.round(r.tw) + 'x' + Math.round(r.th)).join(', ') + ')', lay.rows.length === 2 && lay.rows.every(r => r.full && r.icw > 10 && r.icw <= 24 && r.tw >= 110 && r.th <= r.lh * 1.3 && r.h <= 48));
-    ok(name + ' book picker is short (' + Math.round(lay.swH) + 'px) and Skip intros sits above the bottom nav', lay.swH <= 110 && lay.skBottom <= lay.navTop);
-    // 4b. tapping Book Two only marks it and lists its chapters; drawer stays open, URL and map unchanged
+    ok(name + ' Index: Intro / About first, then both books (' + ix.labels.join(' | ') + ')', ix.labels.length === 3 && ix.labels[0] === 'Intro / About' && /Story of the Jews/.test(ix.labels[1]) && /Story of the Persians/.test(ix.labels[2]));
+    ok(name + ' only the current book is expanded; Intro/About + other book collapsed', ix.exp.join() === 'false,true,false');
+    ok(name + ' compact rows: all top-level rows short (' + ix.hs.map(Math.round).join(',') + ')', ix.hs.every(h => h <= 64));
+    ok(name + ' current book lists its 28 chapters as compact one-line rows', ix.chRows === 28 && ix.oneLine);
+    ok(name + ' current chapter (Ch 1) is expanded inline with a description + Play/Explore', ix.open.join() === 'jews:1' && ix.sum.length > 20 && ix.acts.length === 2 && /Play/.test(ix.acts[0]) && /Explore map/.test(ix.acts[1]));
+    // collapse Book One -> Intro/About and both books visible at a glance
+    await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
+    const glance = await p.evaluate(() => { const nav = document.querySelector('.bknav').getBoundingClientRect(); return [...document.querySelectorAll('#bkpage li.cxtop > .cxhead')].every(h => h.getBoundingClientRect().bottom <= nav.top) && !document.querySelector('#bkpage .cxbook[data-book="jews"] li.cxch'); });
+    ok(name + ' tapping the expanded book collapses it; all rows visible without scrolling', glance);
+    // Intro / About expands in place
+    await p.click('#bkpage .cxabout > .cxhead');
+    ok(name + ' Intro / About expands with intro text and About button', await p.evaluate(() => { const b = document.querySelector('#bkpage .cxab'); return !!b && b.querySelector('p').textContent.length > 20 && !!b.querySelector('[data-act="about"]') && !document.getElementById('bkwrap').hidden; }));
+    await p.click('#bkpage .cxabout > .cxhead');
+    // 4b. tapping Book Two expands its chapters underneath; drawer stays open, URL and map unchanged
     const url0 = await p.evaluate(() => location.href);
-    await p.click('#bkpage .bksw-row[data-book="persians"]');
-    await p.waitForSelector('#bkpage ul.bkother[data-book="persians"] [data-act="gobook"]', { timeout: 6000 });
+    await p.click('#bkpage .cxbook[data-book="persians"] > .cxhead');
+    await p.waitForSelector('#bkpage .cxbook[data-book="persians"] li.cxch', { timeout: 6000 });
     const pv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, sbook: document.getElementById('sbook').textContent,
-      sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book, h2: document.querySelector('#bkpage h2').textContent,
-      first: document.querySelector('#bkpage [data-act="gobook"] .ct').textContent, n: document.querySelectorAll('#bkpage ul.ix > li').length, nextDis: document.getElementById('bknext').disabled }));
-    ok(name + ' Book Two tap keeps drawer open, selected, lists its chapters, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book I' && pv.sel === 'persians' && pv.h2 === 'Book Two: Story of the Persians' && /Elam, the Iranian Plateau/.test(pv.first) && pv.n === 4 && pv.nextDis);
-    await p.click('#bknext', { force: true }).catch(() => {});
-    ok(name + ' page turn while previewing never mixes books', await p.evaluate(() => !!document.querySelector('#bkpage ul.bkother') && !document.querySelector('#bkpage [data-act="acc"]')));
-    // tapping Book One again goes back to its own index
-    await p.click('#bkpage .bksw-row[data-book="jews"]');
-    ok(name + ' tapping current book restores its 28 chapters', await p.evaluate(() => document.querySelectorAll('#bkpage ul.ix li [data-act="acc"][data-x]:not([data-x="intro"])').length === 28));
-    await p.click('#bkpage .bksw-row[data-book="persians"]');
-    await p.waitForSelector('#bkpage [data-act="gobook"]');
+      rows: [...document.querySelectorAll('#bkpage .cxbook[data-book="persians"] li.cxch .cxrow')].map(r => r.textContent) }));
+    ok(name + ' Book Two tap keeps drawer open, lists its 4 chapters compactly, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book I' && pv.rows.length === 4 && /^Ch 1c\. 2700.* · Elam, the Iranian Plateau/.test(pv.rows[0]));
+    // tapping another chapter expands it and collapses the previous one; Play reveals Short / Long
+    await p.click('#bkpage .cxbook[data-book="persians"] .cxrow[data-key="persians:2"]');
+    const sw2 = await p.evaluate(() => [...document.querySelectorAll('#bkpage li.cxch.open')].map(l => l.querySelector('.cxrow').dataset.key).join());
+    ok(name + ' tapping Book Two Ch 2 expands it alone (' + sw2 + ')', sw2 === 'persians:2');
+    await p.click('#bkpage li.cxch.open [data-act="cplay"]');
+    const len = await p.evaluate(() => [...document.querySelectorAll('#bkpage li.cxch.open .cxlen button')].map(b => b.querySelector('b').textContent));
+    ok(name + ' Play reveals Short / Long version (' + len.join(' / ') + ')', len.length === 2 && /Short version/.test(len[0]) && /Long version/.test(len[1]));
+    await p.click('#bkpage .cxrow[data-key="persians:1"]');
     await Promise.all([
       p.waitForNavigation({ waitUntil: 'networkidle' }),
-      p.click('#bkpage [data-act="gobook"][data-ch="1"]')
+      p.click('#bkpage li.cxch.open [data-w="explore"]')
     ]);
     await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && document.querySelectorAll('path.zone').length >= 3, { timeout: 10000 });
     await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
@@ -205,22 +212,22 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     });
     ok(name + ' localStorage keys isolated per book', keys.jews === '1' && keys.persians === '1' && keys.seenKey === 'tlm.seen.persians.-550');
 
-    // 7. Switch back to Book One via Book Switcher and verify Book One progress intact
+    // 7. Back to Book One via the Index and verify Book One progress intact
     await p.click('#bookpill');
-    await p.waitForSelector('#bkpage .bksw-row[data-book="jews"]', { timeout: 6000 });
+    await p.waitForSelector('#bkpage .cxbook[data-book="jews"] > .cxhead', { timeout: 6000 });
     const url2 = await p.evaluate(() => location.href);
-    await p.click('#bkpage .bksw-row[data-book="jews"]');
-    await p.waitForSelector('#bkpage ul.bkother[data-book="jews"]', { timeout: 6000 });
-    const rv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, h2: document.querySelector('#bkpage h2').textContent, n: document.querySelectorAll('#bkpage [data-act="gobook"]').length, sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book }));
-    ok(name + ' from Book Two: Book One tap stays open and lists 28 chapters', rv.open && rv.url === url2 && rv.bookId === 'persians' && rv.sel === 'jews' && /^Book One: Story of the Jews$/.test(rv.h2) && rv.n === 28);
+    await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
+    await p.waitForSelector('#bkpage .cxbook[data-book="jews"] li.cxch', { timeout: 6000 });
+    const rv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, n: document.querySelectorAll('#bkpage .cxbook[data-book="jews"] li.cxch').length, pOpen: document.querySelector('#bkpage .cxbook[data-book="persians"] > .cxhead').getAttribute('aria-expanded') }));
+    ok(name + ' from Book Two: Book One tap stays open and lists 28 chapters', rv.open && rv.url === url2 && rv.bookId === 'persians' && rv.pOpen === 'true' && rv.n === 28);
     await p.click('#bkx'); await p.waitForTimeout(700);
     ok(name + ' closing the drawer without a chapter keeps Book Two', await p.evaluate(() => __app.bookId === 'persians' && document.getElementById('sbook').textContent === 'Book II'));
     await p.click('#bookpill');
-    await p.click('#bkpage .bksw-row[data-book="jews"]');
-    await p.waitForSelector('#bkpage [data-act="gobook"][data-ch="28"]');
+    await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
+    await p.click('#bkpage .cxrow[data-key="jews:28"]');
     await Promise.all([
       p.waitForNavigation({ waitUntil: 'networkidle' }),
-      p.click('#bkpage [data-act="gobook"][data-ch="28"]')
+      p.click('#bkpage li.cxch.open [data-w="explore"]')
     ]);
     await p.waitForFunction(() => { try { return __app.bookId === 'jews' && __app.parts().length === 28 && __app.cur === __app.parts()[27].k; } catch(e){ return false; } }, { timeout: 15000 });
     ok(name + ' Book One chapter 28 opens from the preview', true);
