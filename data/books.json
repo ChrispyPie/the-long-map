@@ -1,0 +1,33 @@
+{
+  "default": "jews",
+  "books": [
+    {
+      "id": "jews",
+      "label": "Book One · Story of the Jews",
+      "short": "Book One",
+      "title": "Story of the Jews",
+      "span": "1207 BC – 2026",
+      "story": "data/stories/jews/story.json",
+      "chapters": 28,
+      "status": "live",
+      "badge": "28 chapters"
+    },
+    {
+      "id": "persians",
+      "label": "Book Two · Story of the Persians",
+      "short": "Book Two",
+      "title": "Story of the Persians",
+      "span": "550 BC – 2026",
+      "story": "data/stories/persians/story.json",
+      "chapters": 23,
+      "status": "live",
+      "live": [
+        1
+      ],
+      "soon": [
+        2
+      ],
+      "badge": "Ch 1 live · Ch 2 coming soon"
+    }
+  ]
+}

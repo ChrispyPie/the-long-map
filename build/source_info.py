@@ -574,4 +574,20 @@ INFO = {
         'links': [('Wikipedia: Jerusalem', 'https://en.wikipedia.org/wiki/Jerusalem')],
         'images': [{'url': 'images/sources/jerusalem_finale.webp', 'alt': "Panorama of Jerusalem's Old City seen from the Mount of Olives", 'caption': "Jerusalem's Old City seen from the Mount of Olives", 'credit': 'askii / Wikimedia Commons', 'license': 'CC BY-SA 2.0', 'page': 'https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg'}]
     },
+    'unesco_pasargadae': {
+        'description': 'UNESCO World Heritage dossier for Pasargadae in Fars, southern Iran — the first dynastic capital of the Achaemenid Empire, founded by Cyrus II around 546 BC, preserving his stepped limestone tomb and the earliest known Persian royal garden (pairidaeza).',
+        'links': [('UNESCO: Pasargadae', 'https://whc.unesco.org/en/list/1106/')],
+        'images': [{'url': 'images/sources/pasargadae-tomb.webp', 'alt': 'The limestone Tomb of Cyrus the Great standing on the plain of Pasargadae, Iran', 'caption': 'Tomb of Cyrus the Great at Pasargadae, Fars, Iran', 'credit': 'Diego Delso / Wikimedia Commons', 'license': 'CC BY-SA 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Pasargadae,_Ir%C3%A1n,_2016-09-24,_DD_02.jpg'}]
+    },
+    'iranica_cyrus': {
+        'description': 'Encyclopaedia Iranica biographical article on Cyrus II the Great (c. 600–530 BC) by M. A. Dandamayev, synthesising Babylonian chronicles, the Cyrus Cylinder, Achaemenid inscriptions, and classical Greek accounts.',
+        'links': [('Encyclopaedia Iranica: Cyrus II', 'https://www.iranicaonline.org/articles/cyrus-iii')],
+        'images': []
+    },
+    'stronach1978': {
+        'description': "David Stronach's landmark excavation report on Pasargadae (1961–1963), documenting the palaces, the four-winged guardian relief, the Tomb of Cyrus, and the geometric stone water channels of the royal paradise garden.",
+        'links': [('Encyclopaedia Iranica: Pasargadae', 'https://www.iranicaonline.org/articles/pasargadae')],
+        'images': [{'url': 'images/sources/pasargadae-genie.webp', 'alt': 'Four-winged guardian relief carved in limestone at Gate R of Pasargadae', 'caption': 'Four-winged guardian relief at Pasargadae (Gate R)', 'credit': 'Nima Boroumand / Wikimedia Commons', 'license': 'CC BY-SA 4.0', 'page': 'https://commons.wikimedia.org/wiki/File:Cyrus_Great.jpg'}]
+    },
+
 }

@@ -4,7 +4,16 @@
    Sources come from a shared registry (data/sources.json). */
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const STORY_URL = 'data/stories/jews/story.json';
+const Q_INIT = new URLSearchParams(location.search);
+const REQ_BOOK = /^[a-z]{2,20}$/.test(Q_INIT.get('book') || '') ? Q_INIT.get('book') : null;
+let BOOKS = null, BOOK = REQ_BOOK || 'jews', STORY_URL = 'data/stories/jews/story.json';
+const bookQs = () => (BOOK && BOOK !== 'jews' ? 'book=' + encodeURIComponent(BOOK) + '&' : '');
+const bookHref = id => location.pathname + (id && id !== 'jews' ? '?book=' + encodeURIComponent(id) : '');
+function switchBook(id){
+  if (!id || id === BOOK) return;
+  try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
+  location.assign(bookHref(id));
+}
 let STORY = null, STOP = null, ERA = null, SRC = {}, SRC_OK = false, OBJ = {}, OBJS = [];
 // sources.json is fetched on first pointer or when idle, so it stays off the first load; popups wait for it
 let SRC_READY = null;
@@ -1979,16 +1988,16 @@ function timeTag(force){
   if (force || e.textContent !== s){ e.textContent = s; e.setAttribute('aria-label', 'Chapter time ' + s + '. Copy a link to this moment'); }
 }
 const snip = (t, n = 80) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n); const w = c.lastIndexOf(' '); return (w > n * 0.6 ? c.slice(0, w) : c).replace(/[\s,;:.]+$/, '') + '…'; };
-function timeRef(){ const n = chapNo(cur), t = timeNow();
-  if (PLAY && PLAY.reel === 'recap') return {text: `The Long Map – Chapter ${n}, the story so far ${SITE_URL}?ch=${n}`, ref: `Chapter ${n}, the story so far at ${mss(t)}`, short: `Correction for Chapter ${n}, the story so far at ${mss(t)}: ${SITE_URL}?ch=${n}`};
-  if (PLAY && PLAY.reel === 'quick'){ const u = `${SITE_URL}?ch=${n}&quick=1&t=${Math.floor(t / 1000)}`; return {text: `The Long Map – Chapter ${n} (quick) at ${mss(t)} ${u}`, ref: `Chapter ${n} (quick) at ${mss(t)}`, short: `Correction for Chapter ${n} (quick) at ${mss(t)}: ${u}`}; }
-  return {text: `The Long Map – Chapter ${n} at ${mss(t)} ${SITE_URL}?ch=${n}&t=${Math.floor(t / 1000)}`, ref: `Chapter ${n} at ${mss(t)}`, short: `Correction for Chapter ${n} at ${mss(t)}: ${SITE_URL}?ch=${n}&t=${Math.floor(t / 1000)}`}; }
+function timeRef(){ const n = chapNo(cur), t = timeNow(), bq = bookQs();
+  if (PLAY && PLAY.reel === 'recap') return {text: `The Long Map – Chapter ${n}, the story so far ${SITE_URL}?${bq}ch=${n}`, ref: `Chapter ${n}, the story so far at ${mss(t)}`, short: `Correction for Chapter ${n}, the story so far at ${mss(t)}: ${SITE_URL}?${bq}ch=${n}`};
+  if (PLAY && PLAY.reel === 'quick'){ const u = `${SITE_URL}?${bq}ch=${n}&quick=1&t=${Math.floor(t / 1000)}`; return {text: `The Long Map – Chapter ${n} (quick) at ${mss(t)} ${u}`, ref: `Chapter ${n} (quick) at ${mss(t)}`, short: `Correction for Chapter ${n} (quick) at ${mss(t)}: ${u}`}; }
+  return {text: `The Long Map – Chapter ${n} at ${mss(t)} ${SITE_URL}?${bq}ch=${n}&t=${Math.floor(t / 1000)}`, ref: `Chapter ${n} at ${mss(t)}`, short: `Correction for Chapter ${n} at ${mss(t)}: ${SITE_URL}?${bq}ch=${n}&t=${Math.floor(t / 1000)}`}; }
 function lineRef(ln){
-  const n = chapNo(cur), r = /^i/.test(ln) ? 'intro' : /^q/.test(ln) ? 'quick' : /^r/.test(ln) ? 'recap' : 'play', i = parseInt(String(ln).replace(/^[iqr]/, ''), 10) - 1;
+  const n = chapNo(cur), bq = bookQs(), r = /^i/.test(ln) ? 'intro' : /^q/.test(ln) ? 'quick' : /^r/.test(ln) ? 'recap' : 'play', i = parseInt(String(ln).replace(/^[iqr]/, ''), 10) - 1;
   const b = (reelBeats(r) || [])[i], x = b && b.steps.find(y => y.type === 'caption');
-  if (r === 'recap') return {text: `The Long Map – Chapter ${n}, the story so far, line #${ln}: "${snip(x ? x.display || x.text : '')}" ${SITE_URL}?ch=${n}`, ref: `Chapter ${n}, the story so far, line #${ln}`, short: `Correction for Chapter ${n}, the story so far, line #${ln}: ${SITE_URL}?ch=${n}`};
-  if (r === 'quick') return {text: `The Long Map – Chapter ${n} (quick), line #${ln}: "${snip(x ? x.display || x.text : '')}" ${SITE_URL}?ch=${n}&line=${ln}`, ref: `Chapter ${n} (quick), line #${ln}`, short: `Correction for Chapter ${n} (quick), #line ${ln}: ${SITE_URL}?ch=${n}&line=${ln}`};
-  return {text: `The Long Map – Chapter ${n}, line #${ln}: "${snip(x ? x.display || x.text : '')}" ${SITE_URL}?ch=${n}&line=${ln}`, ref: `Chapter ${n}, line #${ln}`, short: `Correction for Chapter ${n}, #line ${ln}: ${SITE_URL}?ch=${n}&line=${ln}`};
+  if (r === 'recap') return {text: `The Long Map – Chapter ${n}, the story so far, line #${ln}: "${snip(x ? x.display || x.text : '')}" ${SITE_URL}?${bq}ch=${n}`, ref: `Chapter ${n}, the story so far, line #${ln}`, short: `Correction for Chapter ${n}, the story so far, line #${ln}: ${SITE_URL}?${bq}ch=${n}`};
+  if (r === 'quick') return {text: `The Long Map – Chapter ${n} (quick), line #${ln}: "${snip(x ? x.display || x.text : '')}" ${SITE_URL}?${bq}ch=${n}&line=${ln}`, ref: `Chapter ${n} (quick), line #${ln}`, short: `Correction for Chapter ${n} (quick), #line ${ln}: ${SITE_URL}?${bq}ch=${n}&line=${ln}`};
+  return {text: `The Long Map – Chapter ${n}, line #${ln}: "${snip(x ? x.display || x.text : '')}" ${SITE_URL}?${bq}ch=${n}&line=${ln}`, ref: `Chapter ${n}, line #${ln}`, short: `Correction for Chapter ${n}, #line ${ln}: ${SITE_URL}?${bq}ch=${n}&line=${ln}`};
 }
 function clipCopy(s){
   const old = () => { try { const t = document.createElement('textarea'); t.value = s; t.setAttribute('readonly', '');
@@ -2022,7 +2031,7 @@ function refCopy(ref, ev){
 let LASTREF = null;
 // the footer's "Report an error": in the film it reports the moment on screen, otherwise the chapter; without a
 // reportUrl it falls back to reportPost (the pinned corrections post)
-function chapRef(){ const n = chapNo(cur); return n > 0 ? {text: `${SITE_URL}?ch=${n}`, ref: `Chapter ${n}`, short: `Correction for Chapter ${n}: ${SITE_URL}?ch=${n}`} : {text: SITE_URL, ref: 'The Long Map', short: `Correction: ${SITE_URL}`}; }
+function chapRef(){ const n = chapNo(cur), bq = bookQs(); return n > 0 ? {text: `${SITE_URL}?${bq}ch=${n}`, ref: `Chapter ${n}`, short: `Correction for Chapter ${n}: ${SITE_URL}?${bq}ch=${n}`} : {text: SITE_URL + (bq ? '?' + bq.slice(0, -1) : ''), ref: 'The Long Map', short: `Correction: ${SITE_URL}${bq ? '?' + bq.slice(0, -1) : ''}`}; }
 function reportNow(){ return reportHref(PLAY && STOP ? timeRef() : chapRef()) || (typeof SITE.reportPost === 'string' && /^https:\/\//.test(SITE.reportPost) ? SITE.reportPost : null); }
 $('report').addEventListener('click', () => { let h = null; try { h = reportNow(); } catch(e){} if (h) $('report').href = h; });
 $('captime').onclick = e => refCopy(timeRef(), e);
@@ -2115,7 +2124,14 @@ function bkPageHtml(i){
         `<button type="button" class="pg" data-act="page" data-p="${j + 1}" aria-label="Turn to the page for Chapter ${x.n}">Page ›</button></div>` +
         `<div class="body" id="bkacc${x.k}"${open ? '' : ' hidden'}>${bkSceneList(x)}</div></li>`; }).join('');
     const io = BK.exp.has('intro');
-    return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(STORY.book || 'Book One')}: ${esc(STORY.title)}</h2>` +
+    const swHtml = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length > 1
+      ? `<div class="bksw" role="navigation" aria-label="Choose a book">` + BOOKS.books.map(b => {
+          const isCur = b.id === BOOK;
+          const badgeTxt = isCur ? 'Reading' : (b.badge || (b.chapters + ' chapters'));
+          return `<button type="button" class="bksw-row${isCur ? ' cur' : ''}" data-act="book" data-book="${esc(b.id)}"${isCur ? ' aria-current="true"' : ''}><span class="bksw-main"><span class="bksw-t">${esc(b.label)}</span><span class="bksw-s">${esc(b.span || '')}</span></span><span class="bksw-b">${esc(badgeTxt)}</span></button>`;
+        }).join('') + `</div>`
+      : '';
+    return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(STORY.book || 'Book One')}: ${esc(STORY.title)}</h2>` + swHtml +
       `<p class="yrs">Tap a chapter to see its scenes, or turn to its page.</p>` + `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros <small>start at the first scene</small></label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far' <small>a short recap before later chapters</small></label>` + `<ul class="ix">` +
       `<li class="bkintro"><div class="row"><button type="button" class="acc" data-act="acc" data-x="intro" aria-expanded="${io}" aria-controls="bkaccintro"><span class="cn" aria-hidden="true">✦</span><span class="ct">${esc(STORY.book || 'Book One')} intro<small>What this book is, before Chapter 1</small></span><span class="ar" aria-hidden="true">▾</span></button></div>` +
       `<div class="body" id="bkaccintro"${io ? '' : ' hidden'}><p>${esc(STORY.intro)}</p><p>${esc(STORY.perspective || '')}</p><button type="button" data-act="about">About The Long Map ›</button></div></li>` +
@@ -2243,6 +2259,7 @@ $('bkpages').addEventListener('click', e => {
   else if (a === 'resume') bookPlay(k, null);
   else if (a === 'scene') bookPlay(k, b.dataset.r, +b.dataset.i);
   else if (a === 'read' || a === 'explore') bookShow(k, a);
+  else if (a === 'book') switchBook(b.dataset.book);
 });
 $('bkpages').addEventListener('change', e => { if (e.target.matches && e.target.matches('input[data-skipintro]')) setSkipIntro(e.target.checked); if (e.target.matches && e.target.matches('input[data-recaps]')) setRecaps(e.target.checked); });
 $('bkprev').onclick = e => { e.stopPropagation(); bkGo(BK.p - 1); };
@@ -2320,6 +2337,7 @@ document.addEventListener('keydown', e => {
 const bkHere = () => MODE === 'soon' ? bkPageOf(cur) : MODE === 'stop' ? bkPageOf(cur) : 0;
 $('capbook').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, bkHere()); };
 $('bookbtn').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, bkHere()); };
+if ($('bookpill')) $('bookpill').onclick = e => { e.stopPropagation(); bkOpen(e.currentTarget, 0); };
 
 window.__app = { get regions(){ return {...REGION}; }, viewBox, get scaleExtent(){ return zoom.scaleExtent(); }, fly: (c, k) => { svg.interrupt(); const p = projection(c), [w, h] = size(); svg.call(zoom.transform, d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-p[0], -p[1])); },
   get relief(){ return RELIEF ? [...gRelief.node().querySelectorAll('image.relief:not(.old)')].map(e => e.dataset.k) : null; }, srcOpen, srcClose, get srcIsOpen(){ return SP.open; }, camTarget, vigSlot: () => VIGSLOT, get vigBig(){ return VIG_BIG; }, openObj, closeObj, showStep, go, playStart, playPause, playStop, seek: i => PLAY && seek(i), vigZoom,
@@ -2339,7 +2357,7 @@ window.__app = { get regions(){ return {...REGION}; }, viewBox, get scaleExtent(
   get time(){ return $('captime').textContent; }, timeRef: () => timeRef().text, lineRef: ln => lineRef(String(ln)).text, get lastRef(){ return LASTREF ? LASTREF.text : null; }, reportNow: () => reportNow(), reportFor: ln => reportHref(ln == null ? timeRef() : lineRef(String(ln))),
   get deep(){ return DEEPAT; }, bookPlay, get lenPick(){ return LP.open; }, get xend(){ return XEND; }, get ended(){ return !!(PLAY && PLAY.ended); }, exploreEnd, storyNext, quickLen: () => quickBeats() ? playTotal('quick') : 0, get skipIntro(){ return SKIPI; }, setSkipIntro, get recaps(){ return RECAPS; }, setRecaps, recapDue, chapStart, capMenu,
   get book(){ const P = bkPages(); return {open: BK.open, page: BK.p, pages: P.length, type: P[BK.p] && P[BK.p].type, k: P[BK.p] && P[BK.p].k, turning: !!BK.anim}; },
-  seenKey, seen: y => [...seenGet(y == null ? STOP.year : y)], bookOpen: p => bkOpen($('bookbtn'), p), bookClose: () => bkClose(), bookGo: p => bkGo(p) };
+  seenKey, seen: y => [...seenGet(y == null ? STOP.year : y)], bookOpen: p => bkOpen($('bookbtn'), p), bookClose: () => bkClose(), bookGo: p => bkGo(p), get bookId(){ return BOOK; }, get books(){ return BOOKS; }, switchBook };
 
 // donations: hidden until data/site.json has a donateUrl (https only)
 // "Report an error" works the same way with reportUrl
@@ -2362,12 +2380,37 @@ async function atlasOpen(w){
   mapReady();
 }
 (async function init(){
+  BOOKS = await getJSON('data/books.json').catch(() => null);
+  const bList = BOOKS && Array.isArray(BOOKS.books) ? BOOKS.books : [];
+  const defBook = (BOOKS && BOOKS.default) || 'jews';
+  const bMeta = bList.find(b => b.id === BOOK) || bList.find(b => b.id === defBook);
+  if (bMeta){ BOOK = bMeta.id; STORY_URL = bMeta.story; } else { BOOK = 'jews'; STORY_URL = 'data/stories/jews/story.json'; }
+  if (REQ_BOOK) { try { localStorage.setItem('tlm.lastbook', BOOK); } catch(e){} }
   const [base, story, lib] = await Promise.all([getJSON('data/base.topo.json'), getJSON(STORY_URL), getJSON('data/objects/near-east.json')]);
   STORY = story; OBJS = lib.objects; OBJS.forEach(o => OBJ[o.id] = o);
   document.title = `${STORY.site} · ${STORY.title}`; $('stitle').textContent = STORY.title;
   // each book in the series brings its own accent colours (story.json "theme"), on the shared leather-and-paper look
   Object.entries(STORY.theme || {}).forEach(([k, v]) => { if (/^[a-z-]+$/.test(k) && /^#[0-9a-f]{3,8}$/i.test(v)) document.documentElement.style.setProperty('--' + k, v); });
   if (STORY.book) $('sbook').textContent = STORY.book;
+  // Sync the About notice (#intro) to the active book
+  const notice = $('notice');
+  if (notice){
+    const kSpans = notice.querySelectorAll('.kicker span');
+    if (kSpans.length >= 3){ kSpans[1].textContent = STORY.book || 'Book One'; kSpans[2].textContent = STORY.title; }
+    const nlead = notice.querySelector('.nlead');
+    if (nlead && STORY.intro && BOOK !== 'jews') nlead.textContent = STORY.intro;
+    const ib = $('introbooks');
+    if (ib){
+      [...ib.querySelectorAll('li[data-book]')].forEach(li => {
+        const isHere = li.dataset.book === BOOK;
+        li.classList.toggle('here', isHere);
+        const tag = li.querySelector('.tag');
+        if (tag) tag.textContent = isHere ? 'You are here' : 'Switch book ›';
+        li.style.cursor = isHere ? '' : 'pointer';
+        li.onclick = isHere ? null : () => switchBook(li.dataset.book);
+      });
+    }
+  }
   const wj = await getJSON('data/world.json').catch(() => null);
   // ?world=americas: a second map world with its own projection, coast and relief (data/world.json "worlds"), shown
   // as a plain map for now (no story stops there yet); the story always runs on the main world
@@ -2375,6 +2418,7 @@ async function atlasOpen(w){
   if (alt) return atlasOpen(alt);
   const o = base.objects;
   applyWorld(wj);
+  if (Array.isArray(STORY.home)) VIEW.coordinates = STORY.home;
   const tcfg = await getJSON((wj && wj.terrain) || 'data/terrain.json').catch(() => null);
   // the relief tiles are baked in one projection: only use them when the map is in the same one
   const near1 = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-6);
