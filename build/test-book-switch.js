@@ -4,6 +4,7 @@
 // Usage: node build/test-book-switch.js [url]
 const { chromium } = require('playwright');
 const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
+const D = process.argv[3] || '';
 
 (async () => {
   const notes = [], errs = [];
@@ -69,8 +70,15 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     ok(name + ' tapping the expanded book collapses it; all rows visible without scrolling', glance);
     // Intro / About expands in place
     await p.click('#bkpage .cxabout > .cxhead');
-    ok(name + ' Intro / About: intro text + one clean Play button, no checkboxes, no About button', await p.evaluate(() => { const b = document.querySelector('#bkpage .cxab'); const bs = b ? [...b.querySelectorAll('button')] : []; return !!b && b.querySelector('p').textContent.length > 20 && bs.length === 1 && bs[0].textContent.trim() === '▶ Play' && bs[0].matches('.play.cxplay[data-act="about"]') && !b.querySelector('input') && !/About The Long Map/.test(b.textContent) && !document.getElementById('bkwrap').hidden; }));
-    await p.click('#bkpage .cxabout > .cxhead');
+    ok(name + ' Intro / About: full inlined About text (series, books, What this is / is not, source labels) + one clean Play button, no checkboxes, no sideways scroll', await p.evaluate(() => { const b = document.querySelector('#bkpage .cxab'); const bs = b ? [...b.querySelectorAll('button')] : []; const t = b ? b.textContent : ''; const pg = document.getElementById('bkpage'); return !!b && b.querySelector('p').textContent.length > 20 && /What this is/.test(t) && /What this is not/.test(t) && /Attested/.test(t) && /Disputed/.test(t) && /Tradition/.test(t) && /Imagine/.test(t) && /Book Two/.test(t) && !/Before you begin/.test(t) && bs.length === 1 && bs[0].textContent.trim() === '▶ Play' && bs[0].matches('.play.cxplay[data-act="about"]') && !b.querySelector('input') && !/About The Long Map/.test(t) && !document.getElementById('bkwrap').hidden && pg.scrollWidth <= pg.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1 && [...b.querySelectorAll('*')].every(e => e.getBoundingClientRect().right <= innerWidth + 1); }));
+    if (D && name === '390') { await p.evaluate(() => document.querySelector('#bkpage .cxab').scrollIntoView({block: 'start'})); await p.screenshot({ path: D + '/inline-about-390.png' }); }
+    // Play inside Intro / About: closes the Index, never shows "Before you begin", starts playing right away
+    await p.click('#bkpage .cxab [data-act="about"]'); await p.waitForTimeout(1500);
+    ok(name + ' Intro / About Play closes the Index, no "Before you begin" notice, playback starts', await p.evaluate(() => document.getElementById('bkwrap').hidden && document.getElementById('intro').hidden && document.body.classList.contains('playing')));
+    await p.goto(p.url(), {waitUntil: 'networkidle'}); await p.waitForTimeout(2500);
+    if (await p.evaluate(() => { const i = document.getElementById('intro'); return i && !i.hidden; })) { await p.click('#begin'); await p.waitForTimeout(3600); }
+    await p.click('#bookbtn'); await p.waitForTimeout(900);
+    await p.click('#bkpage .cxbook[data-book="jews"] > .cxhead');
     // 4b. tapping Book Two expands its chapters underneath; drawer stays open, URL and map unchanged
     const url0 = await p.evaluate(() => location.href);
     await p.click('#bkpage .cxbook[data-book="persians"] > .cxhead');
