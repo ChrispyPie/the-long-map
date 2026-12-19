@@ -2084,7 +2084,7 @@ let DEEPAT = null;
 // "Page ›" turns the book to that chapter. ✕, a tap beside the book, Esc or the Back button close it
 // (history state, so Android's back closes the book and not the site).
 const BKICO = '<svg class="bkico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.1" width="15.6" height="18.6" rx="1.4" fill="#e6d3a6" stroke="#8a6a3a" stroke-width=".5"/><path d="M6.4 20.4h13.6M6.4 19.3h13.8" stroke="#bfa575" stroke-width=".4"/><rect x="3.2" y="1.8" width="16" height="18.6" rx="1.8" fill="#5a3820" stroke="#24140a" stroke-width=".7"/><path d="M3.2 3.6a1.8 1.8 0 0 1 1.8-1.8h1.6v18.6H5a1.8 1.8 0 0 1-1.8-1.8z" fill="#3e2413"/><path d="M4.1 5.2h2.2M4.1 16.9h2.2" stroke="#e0bd72" stroke-width=".7"/><path d="M17.6 2.4l1 1M3.9 19.6l.9-.9M18.2 19.4l-.8-.8" stroke="#9a6a42" stroke-width=".9" stroke-linecap="round" opacity=".8"/><rect x="8.2" y="4" width="9" height="14.2" rx=".9" fill="none" stroke="#e0bd72" stroke-width=".55" stroke-dasharray="1.05 .8" opacity=".9"/><path d="M12.7 7.6l1.7 3.5-1.7 3.5-1.7-3.5z" fill="#e0bd72"/><path d="M12.7 9.4l.8 1.7-.8 1.7-.8-1.7z" fill="#5a3820"/><path d="M15.3 20.4v3l.9-.8.9.8v-3z" fill="#a5342a"/></svg>';
-const BK = {open: false, p: 0, data: {}, from: null, resume: false, skipPop: false, exp: new Set(), anim: null, view: null, ob: {}, cx: {about: false, books: new Set(), ch: null, play: false}};
+const BK = {open: false, p: 0, data: {}, from: null, resume: false, skipPop: false, exp: new Set(), anim: null, view: null, ob: {}, cd: {}, cx: {about: false, books: new Set(), ch: null, play: false}};
 // BK.view = another book previewed in the open Index (the map keeps the current book until a chapter is chosen)
 const bkViewing = () => !!(BK.view && BK.view !== BOOK && BK.ob[BK.view]);
 const BOOK_IC = '<svg class="bksw-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.4-1 4.8-1 7 .6v11c-2.2-1.6-4.6-1.6-7-.6z" fill="currentColor" opacity=".85"/><path d="M17 4.5c-2.4-1-4.8-1-7 .6v11c2.2-1.6 4.6-1.6 7-.6z" fill="currentColor" opacity=".55"/></svg>';
@@ -2148,12 +2148,14 @@ function bkChRow(id, c){
   const label = c.s.years || c.s.label || '', tl = c.s.title || (c.s.soon && c.s.soon.title) || '';
   let body = '';
   if (open){
-    const d = id === BOOK ? BK.data[c.k] : null, hasQ = id === BOOK ? !!(d && d.quick && d.quick.beats && d.quick.beats.length) : true;
+    const d = id === BOOK ? BK.data[c.k] : (c.s.file && BK.cd[c.s.file]) || null, hasQ = d ? !!(d.quick && d.quick.beats && d.quick.beats.length) : id !== BOOK;
+    if (!d && BK.cx.play && c.s.file && !(c.s.file in BK.cd)) { BK.cd[c.s.file] = null; getJSON(c.s.file).then(x => { BK.cd[c.s.file] = x; if (id === BOOK) BK.data[c.k] = BK.data[c.k] || x; if (BK.open && !BK.anim) bkRerender(); }).catch(() => {}); }
+    const qd = d && hasQ ? ' <span class="cxd">(' + minShort(dBeats(d, 'quick').reduce((t, b) => t + beatPlan(b), 0)) + ')</span>' : '', fd = d ? ' <span class="cxd">(' + minShort(dTotal(d)) + ')</span>' : '';
     body = `<div class="cxcard"><p class="cxsum">${esc(c.s.summary || (c.s.soon && c.s.soon.text) || '')}</p>` +
       (c.soon ? `<div class="soonflag2">Coming soon</div>` :
       `<div class="cxacts"><button type="button" class="play cxplay" data-act="cplay" aria-expanded="${BK.cx.play}">▶ Play</button><button type="button" class="cxexp" data-act="cgo" data-w="explore" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}">Explore map</button></div>` +
-      (BK.cx.play ? `<div class="cxlen">` + (hasQ ? `<button type="button" class="cxq" data-act="cgo" data-w="quick" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>⚡ Short version</b><small>Only the big events</small></button>` : '') +
-        `<button type="button" class="cxf" data-act="cgo" data-w="full" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>▶ Long version</b><small>Every scene, all the details</small></button></div>` : '')) + `</div>`;
+      (BK.cx.play ? `<div class="cxlen">` + (hasQ ? `<button type="button" class="cxq" data-act="cgo" data-w="quick" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>⚡ Short version${qd}</b><small>Only the big events</small></button>` : '') +
+        `<button type="button" class="cxf" data-act="cgo" data-w="full" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>▶ Long version${fd}</b><small>Every scene, all the details</small></button></div>` : '')) + `</div>`;
   }
   return `<li class="cxch${here ? ' cur' : ''}${c.soon ? ' soon' : ''}${open ? ' open' : ''}"><button type="button" class="cxrow" data-act="cch" data-key="${esc(key)}" aria-expanded="${open}"${here ? ' aria-current="true"' : ''}><span class="cxn">Ch ${c.n}</span><span class="cxt"><span class="cxl">${esc(label)}</span> · ${esc(tl)}</span></button>${body}</li>`;
 }
