@@ -1860,6 +1860,7 @@ $('capskip').onclick = e => { e.stopPropagation(); if (PLAY && PLAY.ended) retur
 
 // a stop that is not built yet, reached at the end of Play: the map keeps the end state
 // header chapter line: 'Chapter N - title' for live chapters (N counts live stops, as ?ch=N does)
+const setCh = t => { const e = $('chapter'), m = /^(Chapter \d+)( - [\s\S]*)$/.exec(t || ''); e.textContent = ''; if (m){ const b = document.createElement('b'); b.textContent = m[1]; e.append(b, m[2]); } else e.textContent = t || ''; };
 const chLine = (k, t) => { const s = STORY.stops[k]; if (!s || !s.file) return t || ''; const n = STORY.stops.slice(0, k + 1).filter(x => x.file).length; return 'Chapter ' + n + ' - ' + (t || s.title || ''); };
 const liveBefore = k => { for (let j = k; j >= 0; j--) if (STORY.stops[j].file) return j; return 0; };
 function arriveSoon(k, rebuild){
@@ -1873,7 +1874,7 @@ function arriveSoon(k, rebuild){
   const f = s.soon.focus || {c: [35.0, 31.95], k: 4.6};
   flyTo(f.c, f.k, rebuild ? 0 : 1400);
   timelineState(s);
-  $('chapter').textContent = chLine(k, s.title); $('ev').hidden = false; $('soon').hidden = true;
+  setCh(chLine(k, s.title)); $('ev').hidden = false; $('soon').hidden = true;
   const recap = STOP.play.beats.map(b => b.steps.find(x => x.type === 'caption')).filter(c => c && c.cert !== 'scene' && c.cert !== 'frame');
   const all = [...new Set(recap.flatMap(c => c.src))];
   $('evbody').innerHTML = `<div class="kicker">${esc(STORY.title)} · ${esc(s.label)}</div><h2>${esc(s.soon.title)}</h2>` +
@@ -1963,7 +1964,7 @@ async function go(i){
     const ghost = mapGhost();
     clearFx(); drawZones(ERA); drawObjects(); loadExplored();
     mapFadeIn(ghost);
-    if (s.file){ MODE = 'stop'; $('chapter').textContent = chLine(cur, STOP.title); $('ev').hidden = false; drawKeys(); showStep(0); }
+    if (s.file){ MODE = 'stop'; setCh(chLine(cur, STOP.title)); $('ev').hidden = false; drawKeys(); showStep(0); }
     else if (STOP.play && STOP.play.to === s.year) arriveSoon(cur, true);
     else { MODE = 'none'; drawKeys(); }
   } else {
@@ -2156,7 +2157,7 @@ function bkPageHtml(i){
       `<p class="yrs">Tap a chapter to open it on the map.</p><ul class="ix bkother" data-book="${esc(BK.view)}">` + bkOtherIndex() + `</ul></div>`;
     return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(HS.book || 'Book One')}: ${esc(HS.title)}</h2>` + swHtml +
       `<p class="yrs">Tap a chapter to see its scenes, or turn to its page.</p>` + `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros <small>start at the first scene</small></label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far' <small>a short recap before later chapters</small></label>` + `<ul class="ix">` +
-      `<li class="bkintro"><div class="row"><button type="button" class="acc" data-act="acc" data-x="intro" aria-expanded="${io}" aria-controls="bkaccintro"><span class="cn" aria-hidden="true">✦</span><span class="ct">${esc(STORY.book || 'Book One')} intro<small>What this book is, before Chapter 1</small></span><span class="ar" aria-hidden="true">▾</span></button></div>` +
+      `<li class="bkabout"><div class="row"><button type="button" class="acc bkab" data-act="about"><span class="cn" aria-hidden="true">ⓘ</span><span class="ct">About The Long Map<small>What this is, and how every claim is sourced</small></span><span class="ar" aria-hidden="true">›</span></button></div></li>` + `<li class="bkintro"><div class="row"><button type="button" class="acc" data-act="acc" data-x="intro" aria-expanded="${io}" aria-controls="bkaccintro"><span class="cn" aria-hidden="true">✦</span><span class="ct">${esc(STORY.book || 'Book One')} intro<small>What this book is, before Chapter 1</small></span><span class="ar" aria-hidden="true">▾</span></button></div>` +
       `<div class="body" id="bkaccintro"${io ? '' : ' hidden'}><p>${esc(STORY.intro)}</p><p>${esc(STORY.perspective || '')}</p><button type="button" data-act="about">About The Long Map ›</button></div></li>` +
       rows + `</ul></div>`;
   }

@@ -1,4 +1,4 @@
-// Header v3: settings gear (text size inside), eyebrow "The Long Map - Book I/II", one-line title, "Chapter N - title", year in the corner
+// Header v4: big centered 'The Long Map', 'Book I/II' below, full-width title line, bare icons, no About, '?' map key. (was v3: settings gear (text size inside), eyebrow "The Long Map - Book I/II", one-line title, "Chapter N - title", year in the corner
 // Usage: node build/test-header.js [url] [shotDir]
 const { chromium } = require('playwright');
 const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
@@ -11,30 +11,38 @@ const D = process.argv[3] || '';
     await ctx.addInitScript(() => { localStorage.setItem('tlm.notice', '1'); localStorage.setItem('tlm.intro', '1'); });
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(name + ': ' + e.message));
     const tap = s => mobile ? p.tap(s) : p.click(s);
-    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'The Long Map - Book I', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'The Long Map - Book II', 'Story of the Persians', /^Chapter 1 - Elam, the Iranian Plateau, and the Indo-Iranian Migration$/]]) {
+    for (const [bk, q, eb, tt, chRe] of [['b1', '?ch=1', 'The Long Map Book I', 'Story of the Jews', /^Chapter 1 - \S/], ['b2', '?book=persians&ch=1', 'The Long Map Book II', 'Story of the Persians', /^Chapter 1 - Elam, the Iranian Plateau, and the Indo-Iranian Migration$/]]) {
       const n = name + ' ' + bk;
       await p.goto(base + q, {waitUntil: 'networkidle'}); await p.waitForTimeout(2500);
       if (await p.evaluate(() => { const i = document.getElementById('intro'); return i && !i.hidden; })) { await tap('#begin'); await p.waitForTimeout(3000); }
       const h = await p.evaluate(() => {
         const r = s => { const e = document.querySelector(s); const q = e.getBoundingClientRect(); return {l:q.left, t:q.top, r:q.right, b:q.bottom, h:q.height, w:q.width}; };
         const lh = s => parseFloat(getComputedStyle(document.querySelector(s)).lineHeight) || parseFloat(getComputedStyle(document.querySelector(s)).fontSize) * 1.25;
-        const pill = r('#bookpill'), st = r('#stitle'), gear = r('#setbtn'), yr = r('#pill'), ch = r('#chapter'), ab = r('#about'), hd = r('header'), vpq = r('#vp');
+        const pill = r('#bookpill'), st = r('#stitle'), gear = r('#setbtn'), yr = r('#pill'), ch = r('#chapter'), hd = r('header'), vpq = r('#vp');
         const ov = (a, c) => !(a.r <= c.l || c.r <= a.l || a.b <= c.t || c.b <= a.t);
         return { eb: document.getElementById('bookpill').innerText.replace(/\s*▾\s*$/, '').replace(/\s+/g, ' ').trim(), title: document.getElementById('stitle').textContent,
           ch: document.getElementById('chapter').textContent, year: document.getElementById('pill').textContent,
-          ebOneLine: pill.h < lh('#bookpill .sname') * 1.6 + 8, titleOneLine: st.h < lh('#stitle') * 1.5, titleFull: document.getElementById('stitle').scrollWidth <= document.getElementById('stitle').clientWidth + 1,
+          ebOneLine: (() => { const fs = x => parseFloat(getComputedStyle(document.querySelector(x)).fontSize); const nm = r('#bookpill .sname'), bk = r('#sbook'), mid = innerWidth / 2; return fs('#bookpill .sname') > fs('#stitle') && fs('#stitle') > fs('#sbook') && Math.abs((nm.l + nm.r) / 2 - mid) < 6 && Math.abs((st.l + st.r) / 2 - mid) < 6 && bk.t > nm.b - 2 && st.t > bk.b - 2 && st.l >= 0 && st.r <= innerWidth && !document.getElementById('about') && getComputedStyle(document.getElementById('setbtn')).borderTopWidth === '0px' && getComputedStyle(document.getElementById('bookbtn')).borderTopWidth === '0px' && getComputedStyle(document.querySelector('#chapter b')).fontWeight === '700' && document.querySelector('#chapter b').textContent === 'Chapter 1' && getComputedStyle(document.getElementById('chapter')).fontStyle === 'italic'; })(), titleOneLine: st.h < lh('#stitle') * 1.5, titleFull: document.getElementById('stitle').scrollWidth <= document.getElementById('stitle').clientWidth + 1,
           gearTopRight: gear.r > innerWidth - 60 && gear.t < hd.t + 40 && gear.w >= 36, closed: document.getElementById('setpop').hidden, noTsInHeader: !document.querySelector('header > .ts'),
-          yearRight: yr.r > innerWidth - (innerWidth > 900 ? 500 : 30) && yr.r <= innerWidth, noOverlap: !ov(yr, ch) && !ov(ab, ch) && !ov(gear, st) && !ov(pill, gear) && !ov(yr, ab),
+          yearRight: yr.r > innerWidth - (innerWidth > 900 ? 500 : 30) && yr.r <= innerWidth, noOverlap: !ov(yr, ch) && !ov(gear, st) && !ov(pill, gear),
           hdrH: Math.round(hd.h), mapTop: Math.round(vpq.t), sw: document.documentElement.scrollWidth <= innerWidth };
       });
       ok(n + ' eyebrow "' + h.eb + '"', h.eb === eb);
       ok(n + ' title "' + h.title + '"', h.title === tt);
       ok(n + ' chapter line "' + h.ch + '"', chRe.test(h.ch));
-      ok(n + ' eyebrow on one line, title on one line, not clipped', h.ebOneLine && h.titleOneLine && h.titleFull);
+      ok(n + ' hierarchy: The Long Map largest & centred, Book below, title centred line 3, no circles, no About, bold Chapter N', h.ebOneLine && h.titleOneLine && h.titleFull);
       ok(n + ' gear top-right, settings closed, no text-size bar in header', h.gearTopRight && h.closed && h.noTsInHeader);
       ok(n + ' year "' + h.year + '" in the right corner, nothing overlaps', h.yearRight && h.noOverlap);
-      ok(n + ' compact header (' + h.hdrH + 'px, map at ' + h.mapTop + 'px), no sideways scroll', (mobile ? h.hdrH <= 150 : h.hdrH <= 140) && h.sw);
+      ok(n + ' compact header (' + h.hdrH + 'px, map at ' + h.mapTop + 'px), no sideways scroll', (mobile ? h.hdrH <= 175 : h.hdrH <= 170) && h.sw);
       if (bk === 'b2' && name === '360' && D) await p.screenshot({path: D + '/mobile_map_header_book2.png'});
+      if (mobile) {
+        const k0 = await p.evaluate(() => { const b = document.getElementById('legbtn'), q = b.getBoundingClientRect(); return {txt: b.innerText.trim(), w: q.width, open: document.getElementById('legend').classList.contains('open')}; });
+        await tap('#legbtn'); await p.waitForTimeout(200);
+        const k1 = await p.evaluate(() => ({open: document.getElementById('legend').classList.contains('open'), body: getComputedStyle(document.getElementById('legbody')).display !== 'none'}));
+        await tap('#legbtn'); await p.waitForTimeout(150);
+        ok(n + ' "?" map key button opens the legend ' + JSON.stringify([k0, k1]), k0.txt === '?' && k0.w <= 40 && !k0.open && k1.open && k1.body);
+        if (bk === 'b2' && name === '390' && D) { await tap('#legbtn'); await p.waitForTimeout(200); await p.screenshot({path: D + '/mobile390_legend_open.png'}); await tap('#legbtn'); await p.waitForTimeout(150); await p.screenshot({path: D + '/mobile390_book2.png'}); }
+      }
       // settings: open with gear, change size, persists, close via X, outside click, Escape
       await tap('#setbtn'); await p.waitForTimeout(250);
       const o = await p.evaluate(() => { const s = document.getElementById('setpop'), q = s.getBoundingClientRect(); return {open: !s.hidden && q.width > 0, inScreen: q.left >= 0 && q.right <= innerWidth + .5, btns: [...s.querySelectorAll('.ts button[data-ts]')].map(x => x.textContent).join(' '), exp: document.getElementById('setbtn').getAttribute('aria-expanded')}; });
@@ -53,7 +61,7 @@ const D = process.argv[3] || '';
       ok(n + ' close button hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden && document.getElementById('setbtn').getAttribute('aria-expanded') === 'false'));
       await tap('#setbtn'); await p.waitForTimeout(150); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
       ok(n + ' Escape hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden));
-      await tap('#setbtn'); await p.waitForTimeout(150); await tap('#stitle'); await p.waitForTimeout(150);
+      await tap('#setbtn'); await p.waitForTimeout(150); await (mobile ? p.tap('#vp', {position: {x: 12, y: 200}}) : p.click('#vp', {position: {x: 12, y: 200}})); await p.waitForTimeout(150);
       ok(n + ' outside tap hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden));
     }
     await ctx.close();

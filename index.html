@@ -991,19 +991,47 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   header.hdr .setpop .ts .tsl { display:block; }
   body:has(#intro:not([hidden])) header.hdr .setpop .ts { visibility:visible; }
   @media (min-width:900px){ header.hdr { padding-top:14px; } header.hdr h1.stitle { font-size:calc(28px * var(--ts)); } header.hdr .chapter { font-size:calc(15px * var(--ts)); } header.hdr > .setpop { top:62px; right:22px; } }
+
+  /* header v4: The Long Map big, Book II below, book title full-width; bare book & gear; ? map key */
+  header.hdr { grid-template-columns:40px minmax(0,1fr) 40px; grid-template-areas:"bk brand gear" "title title title" "chap chap chap"; gap:2px 6px; }
+  header.hdr > .brand { grid-area:brand; display:contents; }
+  header.hdr .series { grid-area:brand; display:flex; justify-content:center; text-align:center; }
+  header.hdr .htools { display:contents; }
+  header.hdr #bookbtn { grid-area:bk; justify-self:start; align-self:start; }
+  header.hdr #setbtn { grid-area:gear; justify-self:end; align-self:start; }
+  header.hdr .hbook, header.hdr .setbtn { width:40px; min-width:40px; height:40px; min-height:40px; padding:0; border:0 !important; border-radius:8px; background:transparent; box-shadow:none; }
+  header.hdr .bookpill { display:flex; flex-direction:column; align-items:center; gap:2px; text-transform:none; letter-spacing:0; }
+  header.hdr .bookpill .sname { font:700 calc(26px * var(--ts))/1.1 var(--serif); color:var(--on-leather, #f3e6c8); letter-spacing:.01em; white-space:nowrap; }
+  header.hdr .bookpill .sdash { display:none; }
+  header.hdr .bookpill .sbrow { display:inline-flex; align-items:center; font:600 calc(13px * var(--ts))/1.2 var(--sans); letter-spacing:.08em; }
+  header.hdr h1.stitle { grid-area:title; justify-self:stretch; text-align:center; margin:2px 0 4px; white-space:nowrap; overflow:visible; text-overflow:clip; font-size:min(calc(20px * var(--ts)), 5.6vw); }
+  header.hdr #bookbtn, header.hdr #setbtn, header.hdr #bookpill { outline:none !important; }
+  header.hdr #bookbtn:focus-visible, header.hdr #setbtn:focus-visible, header.hdr #bookpill:focus-visible { outline:2px solid var(--accent-ink, #e0bd72) !important; outline-offset:2px; }
+  header.hdr .chrow { gap:8px; }
+  header.hdr .chapter { font-style:italic; font-weight:400; }
+  header.hdr .chapter b { font-weight:700; }
+  header.hdr .yearpill { padding:6px 9px; font-size:calc(12px * var(--ts)); }
+  @media (min-width:900px){ header.hdr .bookpill .sname { font-size:calc(32px * var(--ts)); } header.hdr h1.stitle { font-size:calc(24px * var(--ts)); } }
+  @media (max-width:899px){
+    .legend:not(.open) { padding:0; border-radius:50%; }
+    .legbtn .legt { display:none; }
+    .legbtn::after, .legend.open .legbtn::after { content:none; }
+    .legbtn { width:34px !important; height:34px; min-height:34px !important; padding:0 !important; text-align:center !important; font:700 calc(17px * var(--tsm))/34px var(--serif) !important; color:var(--accent-ink, #6a4a1e); }
+    .legend.open .legbtn { margin:0 0 2px auto !important; display:block; }
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#vp">Skip to the map</a>
 <header class="hdr">
   <div class="brand">
-    <div class="series"><button type="button" class="bookpill" id="bookpill" aria-label="Switch book"><span class="sname">The Long Map</span><span class="sdash" aria-hidden="true"> - </span><span class="sbook" id="sbook">Book I</span><span class="bp-caret" aria-hidden="true">▾</span></button></div>
+    <div class="series"><button type="button" class="bookpill" id="bookpill" aria-label="Switch book"><span class="sname">The Long Map</span><span class="sdash" aria-hidden="true"> - </span><span class="sbrow"><span class="sbook" id="sbook">Book I</span><span class="bp-caret" aria-hidden="true">▾</span></span></button></div>
     <h1 class="stitle" id="stitle">Story of the Jews</h1>
   </div>
   <div class="htools"><button type="button" class="bkbtn hbook" id="bookbtn" aria-label="Open the book: chapters and scenes" title="Chapters and scenes"><svg class="bkico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.1" width="15.6" height="18.6" rx="1.4" fill="#e6d3a6" stroke="#8a6a3a" stroke-width=".5"/><path d="M6.4 20.4h13.6M6.4 19.3h13.8" stroke="#bfa575" stroke-width=".4"/><rect x="3.2" y="1.8" width="16" height="18.6" rx="1.8" fill="#5a3820" stroke="#24140a" stroke-width=".7"/><path d="M3.2 3.6a1.8 1.8 0 0 1 1.8-1.8h1.6v18.6H5a1.8 1.8 0 0 1-1.8-1.8z" fill="#3e2413"/><path d="M4.1 5.2h2.2M4.1 16.9h2.2" stroke="#e0bd72" stroke-width=".7"/><path d="M17.6 2.4l1 1M3.9 19.6l.9-.9M18.2 19.4l-.8-.8" stroke="#9a6a42" stroke-width=".9" stroke-linecap="round" opacity=".8"/><rect x="8.2" y="4" width="9" height="14.2" rx=".9" fill="none" stroke="#e0bd72" stroke-width=".55" stroke-dasharray="1.05 .8" opacity=".9"/><path d="M12.7 7.6l1.7 3.5-1.7 3.5-1.7-3.5z" fill="#e0bd72"/><path d="M12.7 9.4l.8 1.7-.8 1.7-.8-1.7z" fill="#5a3820"/><path d="M15.3 20.4v3l.9-.8.9.8v-3z" fill="#a5342a"/></svg></button><button type="button" class="setbtn" id="setbtn" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="setpop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8c.1.6.1 1.2 0 1.8l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.8a6 6 0 0 1 0-1.8l-2-1.8 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" transform="translate(0 0)"/></svg></button></div>
   <div class="setpop" id="setpop" role="dialog" aria-label="Settings" hidden><div class="sphead"><span class="sptitle">Settings</span><button type="button" class="spclose" id="setclose" aria-label="Close settings">&times;</button></div>
   <div class="ts" role="group" aria-label="Text size"><span class="tsl" aria-hidden="true">Text size</span><span class="tsg"><button type="button" data-ts="s" aria-label="Small text" aria-pressed="false" title="Small text">A&minus;</button><button type="button" data-ts="m" aria-label="Normal text" aria-pressed="true" title="Normal text">A</button><button type="button" data-ts="l" aria-label="Large text" aria-pressed="false" title="Large text">A+</button><button type="button" data-ts="xl" aria-label="Extra large text" aria-pressed="false" title="Extra large text">A++</button></span></div></div>
-  <div class="chrow"><p class="chapter" id="chapter"></p><div class="hright"><button type="button" class="about" id="about" aria-haspopup="dialog">About</button><div class="yearpill" id="pill">1207 BC</div></div></div>
+  <div class="chrow"><p class="chapter" id="chapter"></p><div class="hright"><div class="yearpill" id="pill">1207 BC</div></div></div>
 </header>
 <main class="layout">
 <div class="mapcol">
@@ -1013,7 +1041,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   <div class="vpshade" aria-hidden="true"></div>
   <div class="cyear" id="cyear" aria-hidden="true"></div>
   <div class="legend" id="legend">
-    <button type="button" class="legbtn" id="legbtn" aria-expanded="false" aria-controls="legbody">Map key</button>
+    <button type="button" class="legbtn" id="legbtn" aria-expanded="false" aria-controls="legbody" aria-label="Map key" title="Map key"><span class="legq" aria-hidden="true">?</span><span class="legt">Map key</span></button>
     <div class="legbody" id="legbody">
       <div><i></i>Core, well documented</div>
       <div><i class="d"></i>Extent uncertain</div>
