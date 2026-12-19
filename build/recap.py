@@ -160,9 +160,53 @@ ERAS = [B("In twelve oh seven BC, an Egyptian stone names a people called Israel
         B("In the year seventy Rome destroys the Temple, and after Bar Kokhba's revolt Jerusalem is closed to Jews.",
           A, ["josephuswar6", "dio66", "dio69"], vis=[fo([35.235, 31.777], 8)],
           display="In AD 70 Rome destroys the Temple, and after Bar Kokhba's revolt Jerusalem is closed to Jews.")]
+CH21 = [B("In nineteen thirty nine Britain shuts the gates of Palestine just as Nazi Germany murders six million European Jews in the Shoah, leaving survivors demanding a state.",
+          A, ["whitepaper1939", "yadvashem", "ushmm"], vis=[fo([19.2, 50.0], 2.2)],
+          display="In 1939 Britain shuts the gates of Palestine just as Nazi Germany murders six million European Jews in the Shoah, leaving survivors demanding a state.")]
+CH22 = [B("After the United Nations votes for partition, Israel declares independence in nineteen forty eight and survives the war that follows.",
+          A, ["shapira2012", "shlaim2000"], vis=[fo([35.0, 31.8], 5)],
+          display="After the UN votes for partition, Israel declares independence in 1948 and survives the war that follows.")]
+CH23 = [B("Through the nineteen fifties and sixties, mass immigration from Europe and Arab lands doubles Israel's population as it builds a state and fights in Sinai.",
+          A, ["lawofreturn", "stillman1991", "suez1956"], vis=[fo([35.0, 31.5], 4)],
+          display="Through the 1950s and 1960s, mass immigration from Europe and Arab lands doubles Israel's population as it builds a state and fights in Sinai.")]
+
+CH21_M = [B("In nineteen thirty nine Britain closes Palestine's doors just before the Holocaust murders six million European Jews.",
+          A, ["whitepaper1939", "yadvashem", "ushmm"], vis=[fo([21.0, 50.5], 2.5)],
+          display="In 1939 Britain closes Palestine's doors just before the Holocaust murders six million European Jews.")]
+CH22_M = [B("After the United Nations votes for partition, Israel declares independence in nineteen forty eight and survives the war that follows.",
+          A, ["shapira2012", "shlaim2000"], vis=[fo([35.0, 31.8], 5)],
+          display="After the UN votes for partition, Israel declares independence in 1948 and survives the war that follows.")]
+CH23_M = [B("Through the nineteen fifties and sixties, mass immigration from Europe and Arab lands doubles Israel's population as it builds a state.",
+          A, ["shapira2012", "shlaim2000"], vis=[fo([35.0, 31.5], 4)],
+          display="Through the 1950s and 1960s, mass immigration from Europe and Arab lands doubles Israel's population as it builds a state.")]
+CH24 = [B("In June nineteen sixty seven, Israel defeats Egypt, Jordan, and Syria in six days, taking Sinai, the West Bank, East Jerusalem, and the Golan Heights.",
+          A, ["shapira2012", "shlaim2000"], vis=[fo([35.0, 31.5], 4.5)],
+          display="In June 1967, Israel defeats Egypt, Jordan, and Syria in six days, taking Sinai, the West Bank, East Jerusalem, and the Golan Heights.")]
+CH25 = [B("In October nineteen seventy three Egypt and Syria strike on Yom Kippur; Israel turns the tide, and in nineteen seventy nine signs peace with Egypt.",
+          A, ["rabinovich2004", "peacetreaty1979"], vis=[fo([33.5, 30.8], 4.5)],
+          display="In October 1973 Egypt and Syria strike on Yom Kippur; Israel turns the tide, and in 1979 signs peace with Egypt.")]
+
+# Compressed medieval-to-modern bridge for chapters 25+ so the recap stays well under 200 seconds
+ERAS_LATE = [
+    B("Through Roman, Arab, Crusader, and Ottoman rule, Jewish learning endures in the Talmud, Safed, and communities across the diaspora.",
+      A, ["mishnah", "gil1992", "cohen1984"], vis=[fo([35.2, 31.8], 4.5)]),
+    B("From the eighteen eighties pioneers revive Hebrew and build new towns, and in nineteen seventeen Britain issues the Balfour Declaration.",
+      A, ["shapira2012", "balfour1917"], vis=[fo([35.0, 32.0], 5)],
+      display="From the 1880s pioneers revive Hebrew and build new towns, and in 1917 Britain issues the Balfour Declaration."),
+]
+
+def recap_modern(n_done):
+    """from Chapter 25: ancient eras + compressed medieval/modern bridge + one beat per chapter from 21 on"""
+    blocks = [CH21_M, CH22_M, CH23_M, CH24, CH25][:n_done - 20]
+    beats = [OPEN()] + ERAS + ERAS_LATE + [b for blk in blocks for b in blk]
+    import copy; beats = copy.deepcopy(beats)
+    beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
+    beats[-1]["pauseAfter"] = 1200
+    return beats
+
 def recap_eras(n_done):
     """from Chapter 18: eras for Chapters 1-13, then one block per later chapter"""
-    blocks = [CH14, CH15, CH16, CH17, CH18, CH19, CH20][:n_done - 13]
+    blocks = [CH14, CH15, CH16, CH17, CH18, CH19, CH20, CH21, CH22, CH23][:n_done - 13]
     beats = [OPEN()] + ERAS + [b for blk in blocks for b in blk]
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
@@ -204,14 +248,14 @@ CH27_RECAP = [
       A, ["intifada2", "disengagement2005", "abraham2020"], vis=[fo([42.0, 27.0], 3.0)],
       display="From 2000 to 2020, Israel endures the Second Intifada, leaves Gaza unilaterally, fights Hezbollah and Hamas behind the shield of Iron Dome, builds a booming tech economy, and signs the Abraham Accords with four Arab states."),
 ]
-def recap_modern(include_ch27=False):
+def recap_finale(include_ch27=False):
     beats = [OPEN()] + ERAS + MODERN_ERAS + (CH27_RECAP if include_ch27 else [])
     import copy; beats = copy.deepcopy(beats)
     beats[0]["chapter"] = "The story so far"; beats[0]["ambient"] = "desert"
     beats[-1]["pauseAfter"] = 1200
     return beats
 
-RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20), 2000: recap_modern(False), 2023: recap_modern(True)}
+RECAPS = {1150: recap(1), 1000: recap(2), 930: recap(3), 722: recap(4), 701: recap(5), 586: recap(6), 538: recap(7), 167: recap(8), 63: recap(9), 37: recap(10), 70: recap(11), 135: recap(12), 200: recap(13), 638: recap(14), 1099: recap(15), 1517: recap(16), 1665: recap_eras(17), 1882: recap_eras(18), 1917: recap_eras(19), 1939: recap_eras(20), 1948: recap_eras(21), 1950: recap_eras(22), 1967: recap_eras(23), 1973: recap_modern(24), 1982: recap_modern(25), 2000: recap_finale(False), 2023: recap_finale(True)}
 speech = lambda b: b["steps"][-1]["text"]
 for bs in RECAPS.values():
     for b in bs:
