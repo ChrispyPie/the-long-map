@@ -471,6 +471,30 @@ S = {
  'biltmore1942': ('primary', 'The Biltmore Program, adopted by the Extraordinary Zionist Conference at the Biltmore Hotel, New York, 11 May 1942.', 'https://en.wikipedia.org/wiki/Biltmore_Conference', 'search'),
  'brenner1997': ('scholarship', 'Brenner, M. (1997). After the Holocaust: Rebuilding Jewish Lives in Postwar Germany. Princeton: Princeton University Press.', 'https://en.wikipedia.org/wiki/Displaced_persons_camps_in_post%E2%80%93World_War_II_Europe', 'search'),
  'neufeld2000': ('scholarship', "Neufeld, M. J. & Berenbaum, M., eds. (2000). The Bombing of Auschwitz: Should the Allies Have Attempted It? New York: St. Martin's Press.", 'https://en.wikipedia.org/wiki/Auschwitz_bombing_debate', 'search'),
+ 'shlaim2000': ('scholarship', 'Shlaim, A. (2000). The Iron Wall: Israel and the Arab World. New York: W. W. Norton.', 'https://en.wikipedia.org/wiki/Avi_Shlaim', 'search'),
+ # Chapter 25 (1973-1979)
+ 'rabinovich2004': ('scholarship', 'Rabinovich, A. (2004). The Yom Kippur War: The Epic Encounter That Transformed the Middle East. New York: Schocken Books.', 'https://en.wikipedia.org/wiki/Abraham_Rabinovich', 'search'),
+ 'yomkippur': ('scholarship', 'Military and diplomatic histories of the October 1973 Yom Kippur War.', 'https://en.wikipedia.org/wiki/Yom_Kippur_War', 'search'),
+ 'barlev': ('scholarship', "Accounts of the Bar-Lev Line fortifications and Egypt's Operation Badr crossing, 6 October 1973.", 'https://en.wikipedia.org/wiki/Bar_Lev_Line', 'search'),
+ 'valleyoftears': ('scholarship', "Kahalani, A. (1984). The Heights of Courage: A Tank Leader's War on the Golan. Westport: Greenwood Press.", 'https://en.wikipedia.org/wiki/Battle_of_the_Valley_of_Tears', 'search'),
+ 'chinesefarm': ('scholarship', 'Operational histories of the Battle of the Chinese Farm and the IDF Suez Canal crossing, October 1973.', 'https://en.wikipedia.org/wiki/Battle_of_the_Chinese_Farm', 'search'),
+ 'agranat': ('primary', 'Reports of the Agranat Commission of Inquiry into the Yom Kippur War, 1974–1975.', 'https://en.wikipedia.org/wiki/Agranat_Commission', 'search'),
+ 'entebbe': ('scholarship', "Dunstan, S. (2009). Israel's Lightning Strike: The Raid on Entebbe 1976. Oxford: Osprey Publishing.", 'https://en.wikipedia.org/wiki/Entebbe_raid', 'search'),
+ 'sadat1977': ('primary', 'Address of Egyptian President Anwar Sadat to the Israeli Knesset, Jerusalem, 20 November 1977.', 'https://en.wikipedia.org/wiki/Anwar_Sadat', 'search'),
+ 'campdavid1978': ('primary', 'The Camp David Accords: Frameworks for Peace in the Middle East, 17 September 1978.', 'https://avalon.law.yale.edu/20th_century/campdav.asp', 'search'),
+ 'peacetreaty1979': ('primary', 'Treaty of Peace between the Arab Republic of Egypt and the State of Israel, Washington D.C., 26 March 1979.', 'https://avalon.law.yale.edu/20th_century/isregypt.asp', 'search'),
+ # Chapter 26 (1982-2000)
+ 'lebanon1982': ('scholarship', "Schiff, Z. & Ya'ari, E. (1984). Israel's Lebanon War. New York: Simon & Schuster.", 'https://en.wikipedia.org/wiki/1982_Lebanon_War', 'search'),
+ 'kahan1983': ('primary', 'Final Report of the Commission of Inquiry into the Events at the Refugee Camps in Beirut (Kahan Commission), February 1983.', 'https://en.wikipedia.org/wiki/Kahan_Commission', 'search'),
+ 'moses1984': ('scholarship', 'Histories of Operation Moses (1984–1985), the covert airlift of Ethiopian Jews via Sudan.', 'https://en.wikipedia.org/wiki/Operation_Moses', 'search'),
+ 'solomon1991': ('scholarship', 'Spector, S. (2005). Operation Solomon: The Daring Rescue of the Ethiopian Jews. Oxford University Press.', 'https://en.wikipedia.org/wiki/Operation_Solomon', 'search'),
+ 'soviet_aliyah': ('scholarship', 'Remennick, L. (2007). Russian Jews on Three Continents: Identity, Integration, and Conflict. Transaction Publishers.', 'https://en.wikipedia.org/wiki/1990s_post-Soviet_aliyah', 'search'),
+ 'intifada1': ('scholarship', "Schiff, Z. & Ya'ari, E. (1990). Intifada: The Palestinian Uprising — Israel's Third Front. New York: Simon & Schuster.", 'https://en.wikipedia.org/wiki/First_Intifada', 'search'),
+ 'gulfwar1991': ('scholarship', 'Historical accounts of Iraqi Scud missile attacks on Israel during the 1991 Gulf War.', 'https://en.wikipedia.org/wiki/Iraqi_rocket_attacks_on_Israel', 'search'),
+ 'oslo1993': ('primary', 'Declaration of Principles on Interim Self-Government Arrangements (Oslo I Accords), Washington D.C., 13 September 1993.', 'https://avalon.law.yale.edu/20th_century/isrplo.asp', 'search'),
+ 'jordan1994': ('primary', 'Treaty of Peace between the State of Israel and the Hashemite Kingdom of Jordan, 26 October 1994.', 'https://avalon.law.yale.edu/20th_century/jordan_treaty.asp', 'search'),
+ 'rabin1995': ('scholarship', 'Karpin, M. & Friedman, I. (1998). Murder in the Name of God: The Plot to Kill Yitzhak Rabin. New York: Metropolitan Books.', 'https://en.wikipedia.org/wiki/Assassination_of_Yitzhak_Rabin', 'search'),
+ 'campdavid2000': ('scholarship', 'Ross, D. (2004). The Missing Peace; and Malley, R. & Agha, H. (2001), "Camp David: The Tragedy of Errors", New York Review of Books.', 'https://en.wikipedia.org/wiki/2000_Camp_David_Summit', 'search'),
 }
 
 def export():

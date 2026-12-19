@@ -520,6 +520,28 @@ later('salonica', 1939, "Almost the entire Ladino-speaking Sephardi community of
 # later chapters (stop year > until), so a chapter's map does not show places that were gone by then. If a later
 # chapter names it (a focus or key object of that stop), it is drawn dimmed, as a ruin. Only clear, well-known ends
 # are listed (sources already on each fact box); places that lived on in a smaller form are left on every map.
+# ---------- Modern states & places needed by Chapters 25-26 (1973-2000) ----------
+o("israel","state","State of Israel",{"zone":"israel"},1,"Independent Jewish state proclaimed in May 1948; defended itself in the 1973 Yom Kippur War and signed peace treaties with Egypt (1979) and Jordan (1994).",["shapira2012","peacetreaty1979","jordan1994"],people="Jews and Arabs",since=1948)
+o("west_bank","region","West Bank",{"zone":"west_bank"},2,"Hill country of Judea and Samaria held by Jordan from 1948 to 1967 and administered by Israel after June 1967; divided into Oslo Areas A, B, and C in the 1990s.",["shapira2012","oslo1993"],people="Palestinian Arabs and Jews",since=1948)
+o("syria","state","Syria",{"zone":"syria"},1,"Independent Arab republic north-east of Israel; attacked Israel on the Golan Heights in October 1973 and clashed with Israeli forces in Lebanon in 1982.",["shlaim2000","rabinovich2004","lebanon1982"],people="Syrians",since=1948)
+o("eilat","city","Eilat",{"at":[34.95,29.56]},3,"Israel's southernmost port on the Gulf of Aqaba (Red Sea), assured free passage through the Straits of Tiran under the 1979 peace treaty.",["peacetreaty1979"],people="Jews",since=1948)
+o("cairo","city","Cairo",{"at":[31.24,30.04]},2,"Capital of Egypt and seat of President Anwar Sadat, who launched the 1973 canal crossing and later signed the 1979 peace treaty with Israel.",["rabinovich2004","peacetreaty1979"],people="Egyptians",since=1948)
+o("amman","city","Amman",{"at":[35.93,31.95]},2,"Capital of Jordan; seat of King Hussein, who signed the 1994 Israel–Jordan Peace Treaty.",["shlaim2000","jordan1994"],people="Jordanians",since=1948)
+o("suez","city","Suez Canal",{"at":[32.55,29.97]},2,"Strategic waterway linking the Mediterranean and Red Sea; crossed by Egypt on 6 October 1973 and counter-crossed by Israel on 15–16 October, then reopened under the 1979 peace treaty.",["barlev","chinesefarm","peacetreaty1979"],people="Egyptians",since=1950)
+o("sharm","city","Sharm el-Sheikh",{"at":[34.33,27.91]},3,"Coastal outpost at the southern tip of Sinai commanding the Straits of Tiran; returned to Egypt under the 1979 peace treaty.",["peacetreaty1979"],people="Egyptians",since=1950)
+o("kinneret","city","Sea of Galilee",{"at":[35.58,32.82]},2,"Israel's primary freshwater lake (Lake Kinneret), lying immediately west of the Golan Heights.",["valleyoftears"],people="Jews",since=1950)
+o("golan","region","Golan Heights",{"at":[35.75,33.00]},2,"Basalt plateau overlooking the Sea of Galilee and northern Israel; scene of the Valley of Tears tank battle in October 1973.",["valleyoftears","rabinovich2004"],people="Syrians, Druze, and Jews",since=1967)
+o("beirut","city","Beirut",{"at":[35.50,33.89]},2,"Capital of Lebanon; besieged by Israeli forces in 1982, forcing the PLO evacuation to Tunis, and site of the Sabra and Shatila massacre (Sept 1982).",["lebanon1982","kahan1983"],people="Lebanese and Palestinians",since=1948)
+o("entebbe","city","Entebbe",{"at":[32.44,0.04]},3,"Airport on Lake Victoria in Uganda where Israeli commandos rescued 102 hijacked Air France hostages in Operation Thunderbolt on 4 July 1976.",["entebbe"],people="Ugandans",since=1973)
+o("yamit","city","Yamit",{"at":[34.17,31.28]},3,"Israeli town built in northeastern Sinai in the 1970s and evacuated and dismantled in 1982 under the Egypt–Israel Peace Treaty.",["peacetreaty1979"],people="Jews",since=1973)
+o("addisababa","city","Addis Ababa",{"at":[38.75,9.03]},3,"Capital of Ethiopia, departure point for the 36-hour Operation Solomon airlift of 14,325 Ethiopian Jews to Israel in May 1991.",["solomon1991"],people="Ethiopians and Jews",since=1982)
+o("moscow","city","Moscow",{"at":[37.62,55.75]},3,"Capital of the USSR and Russia; departure hub for the ~1 million post-Soviet Jewish aliyah wave to Israel (1989–2000).",["soviet_aliyah"],people="Russians and Jews",since=1982)
+o("arava","region","Arava Valley",{"at":[35.02,29.59]},3,"Desert border valley between Israel and Jordan where Yitzhak Rabin and King Hussein signed the Israel–Jordan Peace Treaty on 26 October 1994.",["jordan1994"],people="Israelis and Jordanians",since=1982)
+later("jerusalem", 1973, "Scene of the Agranat Commission protests (1974), the 1977 Likud election victory, and President Anwar Sadat's historic address to the Knesset on 20 November 1977.",["agranat","sadat1977"],people="Jews and Arabs")
+later("suez", 1973, "Crossed by Egyptian forces on 6 October 1973 and counter-crossed by Israeli forces on 15–16 October; reopened to Israeli shipping under the 1979 peace treaty.",["barlev","chinesefarm","peacetreaty1979"],people="Egyptians")
+later("beirut", 1982, "Besieged by Israeli forces in 1982, forcing the PLO evacuation to Tunis; site of the Sabra and Shatila massacre (Sept 1982).",["lebanon1982","kahan1983"],people="Lebanese and Palestinians")
+later("telaviv", 1982, "Site of the 400,000-strong 1982 protest, target of 1991 Iraqi Scud missiles, and scene of Yitzhak Rabin's assassination on 4 November 1995.",["kahan1983","gulfwar1991","rabin1995"],people="Jews and Arabs")
+
 UNTIL = {
     "piramesses": -1070,    # abandoned at the end of the 20th dynasty; its stones reused at Tanis (Bietak; Kitchen)
     "hattusa": -1180,       # the Hittite capital burned and was abandoned c. 1180 BC (Bryce; Schachner)
