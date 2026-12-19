@@ -958,6 +958,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .bkpg .cxrow { display:flex; align-items:center; gap:6px; width:100%; min-height:36px; padding:4px 6px; border:0; border-radius:0; background:none; box-shadow:none; text-shadow:none; color:var(--ink); text-align:left; font:calc(14px * var(--ts))/1.25 var(--serif); cursor:pointer; }
   .bkpg .cxrow:hover, .bkpg .cxrow:focus-visible { background:rgba(184,137,58,.14); }
   .bkpg .cxrow .cxn { flex:none; width:2.8em; font:600 calc(12px * var(--ts))/1.2 var(--sans); color:var(--accent-ink); }
+  .bkpg li.cxch.cxpre > .cxrow .cxn { width:auto; min-width:2.8em; padding:1px 6px; border-radius:4px; background:rgba(184,137,58,.18); }
   .bkpg .cxrow .cxt { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .bkpg .cxrow .cxl { font:600 calc(12px * var(--ts))/1.2 var(--sans); color:var(--ink2); }
   .bkpg li.cxch.cur > .cxrow { box-shadow:inset 3px 0 0 #9a6a2a; }

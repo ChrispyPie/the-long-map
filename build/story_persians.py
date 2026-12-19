@@ -21,6 +21,7 @@ STORY = {
         "accent-map": "#c9973b",
     },
     "home": [[44, 25], [62, 25], [44, 40], [62, 40], [53, 32.5]],
+    "prelude": {"title":"The Plateau Between East and West","label":"Prelude","years":"c. 2700 BC – 2026","file":"data/stories/persians/prelude.json","durationMs":113400,"summary":"Before Chapter 1 begins: a brief orientation to the Iranian Plateau, its mountain walls and salt deserts, and the 4,700-year journey of the Persian and Iranian people."},
     "stops": [
         {
             "year": -2700,

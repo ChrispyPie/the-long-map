@@ -729,7 +729,8 @@ const tinBeats = () => STOP && STOP.transitionIn && typeof STOP.transitionIn ===
 // next to the full film when a chapter starts (lenPick), and opens directly with ?ch=1&quick=1.
 const quickBeats = () => STOP && STOP.quick && STOP.quick.beats && STOP.quick.beats.length ? STOP.quick.beats : null;
 const recapBeats = () => STOP && STOP.recap && STOP.recap.beats && STOP.recap.beats.length ? STOP.recap.beats : null;
-const reelBeats = r => r === 'intro' ? tinBeats() : r === 'quick' ? quickBeats() : r === 'recap' ? recapBeats() : STOP && STOP.play ? STOP.play.beats : null;
+let SITE_INTRO = null, PRELUDE = null;
+const reelBeats = r => r === 'siteintro' ? (SITE_INTRO && SITE_INTRO.beats || null) : r === 'prelude' ? (PRELUDE && PRELUDE.beats || null) : r === 'intro' ? tinBeats() : r === 'quick' ? quickBeats() : r === 'recap' ? recapBeats() : STOP && STOP.play ? STOP.play.beats : null;
 const reelAmbient = r => r === 'intro' ? (STOP.transitionIn.ambient || null) : r === 'quick' ? (STOP.quick.ambient || null) : r === 'recap' ? (STOP.recap.ambient || null) : (STOP.play.ambient || null);
 const minsOf = ms => ms < 90000 ? 'about ' + Math.max(1, Math.round(ms / 60000)) + ' minute' : 'about ' + Math.round(ms / 60000) + ' minutes';
 // chapters: a beat with "chapter" opens one; each runs to the next. ms = planned length at 1x.
@@ -1105,7 +1106,7 @@ const STEP = {
 };
 // one subtitle: badge + text + its line number ('#57', tap copies a link to the line), and the source line at the bottom of the same box.
 // Subtitles show digits ("display") while the voice reads the words ("text").
-const lineNo = (r, i) => (r === 'intro' ? 'i' : r === 'quick' ? 'q' : r === 'recap' ? 'r' : '') + (i + 1);
+const lineNo = (r, i) => (r === 'siteintro' ? 'm' : r === 'prelude' ? 'p' : r === 'intro' ? 'i' : r === 'quick' ? 'q' : r === 'recap' ? 'r' : '') + (i + 1);
 function capFill(x, ln){
   $('captext').innerHTML = (badge(x.cert) ? badge(x.cert) + ' ' : '') + esc(x.display || x.text) +
     (ln ? `<button type="button" class="lnum" data-ln="${ln}" aria-label="Copy a link to line ${ln}" title="Copy a link to this line">#${ln}</button>` : '');
@@ -1125,7 +1126,7 @@ function capFit(){
   const keep = {h: tx.innerHTML, s: sr.textContent, t: sr.title, k: sr.dataset.k, d: sr.disabled, f: cap.classList.contains('frame'), ch: b.classList.contains('choosing'), cc: b.classList.contains('cc-off')};
   b.classList.remove('choosing', 'cc-off'); sub.style.setProperty('--caph', '0px');
   let h = 0;
-  (PLAY.reel === 'quick' ? ['quick'] : PLAY.reel === 'recap' ? ['recap'] : ['intro', 'play']).forEach(r => (reelBeats(r) || []).forEach((bt, i) => {
+  (PLAY.reel === 'siteintro' || PLAY.reel === 'prelude' || PLAY.reel === 'quick' || PLAY.reel === 'recap' ? [PLAY.reel] : ['intro', 'play']).forEach(r => (reelBeats(r) || []).forEach((bt, i) => {
     const x = bt.steps.find(y => y.type === 'caption'); if (!x) return;
     capFill(x, lineNo(r, i)); h = Math.max(h, sub.getBoundingClientRect().height);
   }));
@@ -1165,8 +1166,9 @@ function clearFx(){ gFx.selectAll('*').interrupt().remove(); gFxTop.selectAll('*
 function resetMap(){ clearFx(); drawZones(ERA); drawObjects(); }
 function applyInstant(i){ PLAY.beats[i].steps.forEach(x => { if (x.type !== 'caption') STEP[x.type](x, 0); }); }
 function runBeat(i){
-  if (PLAY.reel !== 'quick' && PLAY.reel !== 'recap') seenMark(i);
-  if (i >= PLAY.beats.length) return PLAY.reel === 'intro' ? introEnd() : PLAY.reel === 'quick' ? quickEnd() : PLAY.reel === 'recap' ? recapEnd() : playEnd();
+  const specialReel = PLAY.reel === 'siteintro' || PLAY.reel === 'prelude';
+  if (!specialReel && PLAY.reel !== 'quick' && PLAY.reel !== 'recap') seenMark(i);
+  if (i >= PLAY.beats.length) return PLAY.reel === 'siteintro' ? siteIntroEnd() : PLAY.reel === 'prelude' ? preludeEnd() : PLAY.reel === 'intro' ? introEnd() : PLAY.reel === 'quick' ? quickEnd() : PLAY.reel === 'recap' ? recapEnd() : playEnd();
   const b = PLAY.beats[i], t0 = PLAY.clock;
   PLAY.i = i; PLAY.events = []; PLAY.hold = false; PLAY.wait = false; PLAY.sndUsed = new Set(); hideChoice();
   PLAY.tok = (PLAY.tok || 0) + 1;
@@ -1175,7 +1177,7 @@ function runBeat(i){
   const ch = chapterAt(PLAY.reel, i);
   if (b.chapter || i === PLAY.from){ showChapter(ch, PLAY.reel); }
   // the quick version keeps no resume point of its own (it is short) and leaves the full film's place alone
-  if (PLAY.reel !== 'quick' && PLAY.reel !== 'recap'){ resumeSet(PLAY.reel, i); if (i > 0 || PLAY.reel === 'play') posSet(PLAY.reel, i); } drawChapters();
+  if (!specialReel && PLAY.reel !== 'quick' && PLAY.reel !== 'recap'){ resumeSet(PLAY.reel, i); if (i > 0 || PLAY.reel === 'play') posSet(PLAY.reel, i); } drawChapters();
   // sound: last beat's effects fade, the scene's ambient loop continues, everything ducks under the new line
   sndFadeShots(1.5); sndAmbient(ambAt(i)); sndLevel('voice');
   // earlier beats' arrows and markers step back so the new ones read clearly
@@ -1239,6 +1241,8 @@ async function playStart(reel = 'play', from = 0, after = null){
   PLAY = {reel, beats, from, i: 0, paused: false, clock: 0, clockOn: true, anims: [], events: [], after: reel === 'recap' ? after : null};
   vigHide(true); vigPreload(from);
   document.body.classList.toggle('reel-intro', reel === 'intro'); document.body.classList.toggle('reel-quick', reel === 'quick'); document.body.classList.toggle('reel-recap', reel === 'recap');
+  if (reel === 'siteintro') $('cyear').textContent = 'The Long Map';
+  else if (reel === 'prelude') $('cyear').textContent = 'Prelude';
   document.body.classList.add('playing'); placeCap(); $('cap').hidden = false; drawKeys();
   if (NARROW()) scrollTo({top:0, behavior:'smooth'});
   $('ev').classList.add('dim');
@@ -1284,7 +1288,7 @@ let chapT = 0;
 function showChapter(c, r){
   const el = $('chapcard'); if (!c || !c.title) return;
   const n = reelChapters(r).length;
-  el.innerHTML = r === 'recap' ? `<span class="k">Before Chapter ${chapNo(cur)} · ${mmss(playTotal('recap'))} min</span><span class="t">The story so far</span>` : r === 'quick' ? `<span class="k">Quick version · ${mmss(playTotal('quick'))} min</span><span class="t">${esc(STOP.title)}</span>` : `<span class="k">Scene ${c.n} of ${n}</span><span class="t">${esc(c.title)}</span>`;
+  el.innerHTML = r === 'siteintro' ? `<span class="k">The Long Map · ${mmss(playTotal('siteintro'))} min</span><span class="t">${esc(c.title)}</span>` : r === 'prelude' ? `<span class="k">${esc(STORY.book || 'Book One')} · Prelude · ${mmss(playTotal('prelude'))} min</span><span class="t">${esc(c.title)}</span>` : r === 'recap' ? `<span class="k">Before Chapter ${chapNo(cur)} · ${mmss(playTotal('recap'))} min</span><span class="t">The story so far</span>` : r === 'quick' ? `<span class="k">Quick version · ${mmss(playTotal('quick'))} min</span><span class="t">${esc(STOP.title)}</span>` : `<span class="k">Scene ${c.n} of ${n}</span><span class="t">${esc(c.title)}</span>`;
   el.hidden = false; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
   clearTimeout(chapT); chapT = setTimeout(() => { el.hidden = true; }, 3600);
 }
@@ -1363,6 +1367,69 @@ function storyNext(from){
   const start = w => { filmHalt(); XEND = -1; partStart(k, 'over', w || 'full'); };
   stopData(k).then(d => { if (d && d.quick && d.quick.beats && d.quick.beats.length) lenPick(d, k, start, from); else start('full'); });
 }
+function bookEndView(){
+  if (Array.isArray(STORY.home) && STORY.home.length){
+    const xs = STORY.home.map(p => p[0]), ys = STORY.home.map(p => p[1]);
+    return {c: [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2], k: 2.2};
+  }
+  return {c: [35.6, 33.2], k: 3.2};
+}
+function siteIntroEnd(){
+  const P = PLAY; if (!P) return;
+  P.wait = true; P.ended = true; P.clockOn = false; P.events = [];
+  if (P.audio){ P.audio.onended = P.audio.onerror = null; P.audio.pause(); P.audio = null; }
+  vigHide(); $('chapcard').hidden = true; sndStop(0.8);
+  gFx.selectAll('*').interrupt().transition().duration(700).style('opacity', 0).remove();
+  gFxTop.selectAll('*').transition().duration(700).style('opacity', 0).remove();
+  const ev = bookEndView(); setHighlight([]); flyTo(ev.c, ev.k, REDUCED() ? 0 : 1400);
+  const c = $('choice'); document.body.classList.add('choosing', 'chapend');
+  c.querySelector('.q').textContent = 'Welcome to The Long Map.';
+  $('choicego').textContent = 'Open the Book Index ›';
+  $('choicesub').textContent = 'Pick a book and start with its Prelude or Chapter 1.';
+  c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); wake(); placeChoice();
+  $('choicego').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; const btn = e.currentTarget; playStop(true).then(() => bkOpen(btn, 0)); };
+  $('choicemap').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; playStop(false); };
+  setTimeout(() => { if (!c.hidden) $('choicego').focus({preventScroll: true}); }, 50);
+}
+function preludeEnd(){
+  const P = PLAY; if (!P) return;
+  P.wait = true; P.ended = true; P.clockOn = false; P.events = [];
+  if (P.audio){ P.audio.onended = P.audio.onerror = null; P.audio.pause(); P.audio = null; }
+  vigHide(); $('chapcard').hidden = true; sndStop(0.8);
+  gFx.selectAll('*').interrupt().transition().duration(700).style('opacity', 0).remove();
+  gFxTop.selectAll('*').transition().duration(700).style('opacity', 0).remove();
+  const ev = bookEndView(); setHighlight([]); flyTo(ev.c, ev.k, REDUCED() ? 0 : 1400);
+  const k = STORY.stops.findIndex(s => s.file), s = k >= 0 ? STORY.stops[k] : null;
+  const c = $('choice'); document.body.classList.add('choosing', 'chapend');
+  c.querySelector('.q').textContent = 'End of Prelude. What next?';
+  $('choicego').textContent = s ? 'Stay with the story ›' : 'Open the book ›';
+  $('choicesub').textContent = s ? `Next: Chapter 1 · ${s.label} · ${s.title}` : '';
+  c.hidden = false; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); wake(); placeChoice();
+  $('choicego').onclick = e => {
+    e.stopPropagation(); if (PLAY !== P) return;
+    if (k < 0) return playStop(true).then(() => bkOpen(e.currentTarget, 0));
+    const from = e.currentTarget;
+    const start = w => { filmHalt(); XEND = -1; partStart(k, 'over', w || 'full'); };
+    stopData(k).then(d => { if (d && d.quick && d.quick.beats && d.quick.beats.length) lenPick(d, k, start, from); else start('full'); });
+  };
+  $('choicemap').onclick = e => { e.stopPropagation(); if (PLAY !== P) return; exploreEnd(); };
+  setTimeout(() => { if (!c.hidden) $('choicego').focus({preventScroll: true}); }, 50);
+}
+async function playSiteIntro(){
+  sndEnsure(); filmHalt();
+  SITE_INTRO = SITE_INTRO || await getJSON('data/site-intro.json').catch(() => null);
+  if (!SITE_INTRO || !SITE_INTRO.beats || !SITE_INTRO.beats.length) return;
+  reliefFor(SITE_INTRO);
+  return playStart('siteintro', 0);
+}
+async function playPrelude(){
+  if (!STORY || !STORY.prelude || !STORY.prelude.file) return;
+  sndEnsure(); filmHalt();
+  PRELUDE = await getJSON(STORY.prelude.file).catch(() => null);
+  if (!PRELUDE || !PRELUDE.beats || !PRELUDE.beats.length) return;
+  reliefFor(PRELUDE);
+  return playStart('prelude', 0);
+}
 function chapterEnd(){
   const P = PLAY; if (!P) return;
   P.wait = true; P.ended = true; P.clockOn = false; P.events = [];
@@ -1371,7 +1438,7 @@ function chapterEnd(){
   // the map steps back to show the whole region as the chapter leaves it; arrows and battle markers belong to the film
   gFx.selectAll('*').interrupt().transition().duration(700).style('opacity', 0).remove();
   gFxTop.selectAll('*').transition().duration(700).style('opacity', 0).remove();
-  setHighlight([]); flyTo([35.6, 33.2], 3.2, REDUCED() ? 0 : 1400);
+  const ev = bookEndView(); setHighlight([]); flyTo(ev.c, ev.k, REDUCED() ? 0 : 1400);
   const k = nextOf(), s = k >= 0 ? STORY.stops[k] : null, n = chapNo(cur);
   const c = $('choice'); document.body.classList.add('choosing', 'chapend');
   c.querySelector('.q').textContent = s ? `End of Chapter ${n}. What next?` : `End of ${STORY.title}. What next?`;
@@ -1856,7 +1923,7 @@ function setVoice(on){
 }
 $('capvoice').onclick = e => { e.stopPropagation(); setVoice(!VOICE); };
 setVoice(VOICE);
-$('capskip').onclick = e => { e.stopPropagation(); if (PLAY && PLAY.ended) return; if (PLAY && PLAY.reel === 'recap') return recapEnd(); if (PLAY && PLAY.reel === 'intro'){ resumeSet('intro', 0); if (STOP.play){ posSet('play', 0); playStart('play'); } else { posClear(STOP.year); playStop(false); } return; } if (PLAY){ svg.interrupt(); PLAY.anims = []; PLAY.events = []; resetMap(); YEAR = STOP.year; PLAY.clockOn = false; PLAY.beats.forEach((b, j) => applyInstant(j)); playEnd(); } };
+$('capskip').onclick = e => { e.stopPropagation(); if (PLAY && PLAY.ended) return; if (PLAY && PLAY.reel === 'siteintro') return siteIntroEnd(); if (PLAY && PLAY.reel === 'prelude') return preludeEnd(); if (PLAY && PLAY.reel === 'recap') return recapEnd(); if (PLAY && PLAY.reel === 'intro'){ resumeSet('intro', 0); if (STOP.play){ posSet('play', 0); playStart('play'); } else { posClear(STOP.year); playStop(false); } return; } if (PLAY){ svg.interrupt(); PLAY.anims = []; PLAY.events = []; resetMap(); YEAR = STOP.year; PLAY.clockOn = false; PLAY.beats.forEach((b, j) => applyInstant(j)); playEnd(); } };
 // a tap on the map never pauses Play (too easy by accident); tapping an object opens its box, which pauses
 
 // a stop that is not built yet, reached at the end of Play: the map keeps the end state
@@ -1984,7 +2051,7 @@ const camTarget = () => { if (!FLY) return null; const q = TR.apply(projection(F
 // data/site.json the toast also offers "Report an error here", with the reference filled in where the form allows.
 const SITE_URL = 'https://thelongmap.com/';
 let SITE = {};
-const chapTotal = () => PLAY && (PLAY.reel === 'quick' || PLAY.reel === 'recap') ? playTotal(PLAY.reel) : (tinBeats() ? playTotal('intro') : 0) + (STOP && STOP.play ? playTotal('play') : 0);
+const chapTotal = () => PLAY && (PLAY.reel === 'siteintro' || PLAY.reel === 'prelude' || PLAY.reel === 'quick' || PLAY.reel === 'recap') ? playTotal(PLAY.reel) : (tinBeats() ? playTotal('intro') : 0) + (STOP && STOP.play ? playTotal('play') : 0);
 function timeNow(){ if (!PLAY || !STOP) return 0; const b = PLAY.beats[PLAY.i]; return posMs(PLAY.reel, PLAY.i) + (b ? Math.min(beatPlan(b), Math.max(0, PLAY.clock - (PLAY.t0 || 0))) : 0); }
 function timeTag(force){
   if (!PLAY || !STOP) return;
@@ -1993,6 +2060,8 @@ function timeTag(force){
 }
 const snip = (t, n = 80) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n); const w = c.lastIndexOf(' '); return (w > n * 0.6 ? c.slice(0, w) : c).replace(/[\s,;:.]+$/, '') + '…'; };
 function timeRef(){ const n = chapNo(cur), t = timeNow(), bq = bookQs();
+  if (PLAY && PLAY.reel === 'siteintro') return {text: `The Long Map – Main Intro ${SITE_URL}`, ref: `Main Intro at ${mss(t)}`, short: `Correction for Main Intro at ${mss(t)}: ${SITE_URL}`};
+  if (PLAY && PLAY.reel === 'prelude') return {text: `The Long Map – ${STORY.book || 'Book One'} Prelude ${SITE_URL}?${bq}prelude=1`, ref: `${STORY.book || 'Book One'} Prelude at ${mss(t)}`, short: `Correction for ${STORY.book || 'Book One'} Prelude at ${mss(t)}: ${SITE_URL}?${bq}prelude=1`};
   if (PLAY && PLAY.reel === 'recap') return {text: `The Long Map – Chapter ${n}, the story so far ${SITE_URL}?${bq}ch=${n}`, ref: `Chapter ${n}, the story so far at ${mss(t)}`, short: `Correction for Chapter ${n}, the story so far at ${mss(t)}: ${SITE_URL}?${bq}ch=${n}`};
   if (PLAY && PLAY.reel === 'quick'){ const u = `${SITE_URL}?${bq}ch=${n}&quick=1&t=${Math.floor(t / 1000)}`; return {text: `The Long Map – Chapter ${n} (quick) at ${mss(t)} ${u}`, ref: `Chapter ${n} (quick) at ${mss(t)}`, short: `Correction for Chapter ${n} (quick) at ${mss(t)}: ${u}`}; }
   return {text: `The Long Map – Chapter ${n} at ${mss(t)} ${SITE_URL}?${bq}ch=${n}&t=${Math.floor(t / 1000)}`, ref: `Chapter ${n} at ${mss(t)}`, short: `Correction for Chapter ${n} at ${mss(t)}: ${SITE_URL}?${bq}ch=${n}&t=${Math.floor(t / 1000)}`}; }
@@ -2172,6 +2241,13 @@ function bkAboutHtml(){
   c.querySelectorAll('li[data-book]').forEach(li => { li.removeAttribute('style'); if (li.dataset.book !== BOOK){ li.setAttribute('data-act', 'gobook'); li.setAttribute('data-ch', '1'); li.setAttribute('role', 'button'); li.setAttribute('tabindex', '0'); } });
   return `<div class="cxabfull">${c.innerHTML}</div>`;
 }
+function bkPreludeRow(id, pr){
+  if (!pr || !pr.file) return '';
+  const key = id + ':prelude', open = BK.cx.ch === key;
+  const dur = pr.durationMs ? ' <span class="cxd">(' + minShort(pr.durationMs) + ')</span>' : '';
+  const body = open ? `<div class="cxcard"><p class="cxsum">${esc(pr.summary || '')}</p><div class="cxacts"><button type="button" class="play cxplay" data-act="cpre" data-book="${esc(id)}">▶ Play Prelude${dur}</button></div></div>` : '';
+  return `<li class="cxch cxpre${open ? ' open' : ''}"><button type="button" class="cxrow" data-act="cch" data-key="${esc(key)}" aria-expanded="${open}"><span class="cxn">Prelude</span><span class="cxt"><span class="cxl">${esc(pr.years || '')}</span> · ${esc(pr.title || 'Prelude')}</span></button>${body}</li>`;
+}
 function bkIndexHtml(){
   const books = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length ? BOOKS.books : [{id: BOOK, label: STORY.book || 'Book One', title: STORY.title}];
   const ao = BK.cx.about;
@@ -2181,7 +2257,7 @@ function bkIndexHtml(){
     const open = BK.cx.books.has(b.id), here = b.id === BOOK, chs = open ? bkBookChapters(b.id) : null;
     const meta = b.chapters ? b.chapters + ' ch' : '';
     return `<li class="cxtop cxbook${here ? ' here' : ''}" data-book="${esc(b.id)}"><button type="button" class="cxhead" data-act="cbook" data-book="${esc(b.id)}" aria-expanded="${open}"${here ? ' aria-current="true"' : ''}>${BOOK_IC}<span class="cxbt">${esc(b.short || '')}${b.short ? ' · ' : ''}${esc(b.title || b.label)}</span><span class="cxm">${esc(meta)}</span><span class="cxar" aria-hidden="true">▾</span></button>` +
-      (open ? `<ul class="cxchs">` + (chs ? chs.map(c => bkChRow(b.id, c)).join('') : `<li class="cxload">Opening…</li>`) + `</ul>` : '') + `</li>`;
+      (open ? `<ul class="cxchs">` + (chs ? bkPreludeRow(b.id, (b.id === BOOK ? STORY : BK.ob[b.id]) && (b.id === BOOK ? STORY : BK.ob[b.id]).prelude) + chs.map(c => bkChRow(b.id, c)).join('') : `<li class="cxload">Opening…</li>`) + `</ul>` : '') + `</li>`;
   }).join('');
   return `<div class="bkpg idx cx"><div class="k">Index</div><ul class="cxl0">` + about + bk + `</ul></div>`;
 }
@@ -2322,9 +2398,13 @@ $('bkpages').addEventListener('click', e => {
   if (a === 'book') return bkSetView(b.dataset.book);   // only marks the book and lists its chapters; the map stays
   if (a === 'gobook'){ const id = b.dataset.book; try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
     bkClose('nav'); location.assign(location.pathname + '?' + (id && id !== 'jews' ? 'book=' + encodeURIComponent(id) + '&' : '') + 'ch=' + (+b.dataset.ch || 1)); return; }
-  if (a === 'about'){   // Play under Intro / About: close the Index and start the current chapter right away (no notice)
+  if (a === 'cpre'){ const id = b.dataset.book;
+    if (id !== BOOK){ try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
+      bkClose('nav'); location.assign(location.pathname + '?' + (id !== 'jews' ? 'book=' + encodeURIComponent(id) + '&' : '') + 'prelude=1'); return; }
+    bkClose('nav'); playPrelude(); return; }
+  if (a === 'about'){   // Play under Intro / About: close the Index and play the site-wide Main Intro
     try { localStorage.setItem((window.__intro && window.__intro.KEY) || 'tlm.notice.v1', 'seen'); } catch(e){}
-    bkClose('nav'); bookPlay(cur, 'start', 0); return; }
+    bkClose('nav'); playSiteIntro(); return; }
   if (a === 'resume' && PLAY && k === cur){ bkClose(); return; }   // the film that was paused for the book goes on
   bkClose('nav');
   if (a === 'play'){ const d = BK.data[k]; if (d && d.quick && d.quick.beats && d.quick.beats.length) lenPick(d, k, w => bookPlay(k, w === 'quick' ? 'quick' : 'start', 0)); else bookPlay(k, 'start', 0); }
@@ -2445,7 +2525,7 @@ window.__app = { get regions(){ return {...REGION}; }, viewBox, get scaleExtent(
   get time(){ return $('captime').textContent; }, timeRef: () => timeRef().text, lineRef: ln => lineRef(String(ln)).text, get lastRef(){ return LASTREF ? LASTREF.text : null; }, reportNow: () => reportNow(), reportFor: ln => reportHref(ln == null ? timeRef() : lineRef(String(ln))),
   get deep(){ return DEEPAT; }, bookPlay, get lenPick(){ return LP.open; }, get xend(){ return XEND; }, get ended(){ return !!(PLAY && PLAY.ended); }, exploreEnd, storyNext, quickLen: () => quickBeats() ? playTotal('quick') : 0, get skipIntro(){ return SKIPI; }, setSkipIntro, get recaps(){ return RECAPS; }, setRecaps, recapDue, chapStart, capMenu,
   get book(){ const P = bkPages(); return {open: BK.open, page: BK.p, pages: P.length, type: P[BK.p] && P[BK.p].type, k: P[BK.p] && P[BK.p].k, turning: !!BK.anim}; },
-  seenKey, seen: y => [...seenGet(y == null ? STOP.year : y)], bookOpen: p => bkOpen($('bookbtn'), p), bookClose: () => bkClose(), bookGo: p => bkGo(p), get bookId(){ return BOOK; }, get books(){ return BOOKS; }, switchBook };
+  seenKey, seen: y => [...seenGet(y == null ? STOP.year : y)], bookOpen: p => bkOpen($('bookbtn'), p), bookClose: () => bkClose(), bookGo: p => bkGo(p), get bookId(){ return BOOK; }, get books(){ return BOOKS; }, switchBook, get fly(){ return FLY; }, playSiteIntro, playPrelude };
 
 // donations: hidden until data/site.json has a donateUrl (https only)
 // "Report an error" works the same way with reportUrl
@@ -2516,6 +2596,7 @@ async function atlasOpen(w){
   const dk = DEEP && parts()[DEEP.ch - 1];
   await go(dk ? dk.k : STORY.stops.findIndex(s => s.file));
   if (DEEP) deepOpen();
+  else if (new URLSearchParams(location.search).get('prelude') === '1' && STORY.prelude) playPrelude();
   setTimeout(() => sourcesReady(), 2500);
   addEventListener('pointerdown', () => sourcesReady(), {once: true, capture: true});
 })();

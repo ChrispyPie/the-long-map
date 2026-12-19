@@ -8375,6 +8375,38 @@
 "ms": 11128,
 "sha": "a3dbf5a357eb"
 },
+"assets/narration/jews-prelude-01.mp3": {
+"ms": 10736,
+"sha": "5adf23b0217d"
+},
+"assets/narration/jews-prelude-02.mp3": {
+"ms": 11624,
+"sha": "670d97273790"
+},
+"assets/narration/jews-prelude-03.mp3": {
+"ms": 12800,
+"sha": "418f911c5e3a"
+},
+"assets/narration/jews-prelude-04.mp3": {
+"ms": 14655,
+"sha": "bd085590c3fd"
+},
+"assets/narration/jews-prelude-05.mp3": {
+"ms": 14315,
+"sha": "869140850643"
+},
+"assets/narration/jews-prelude-06.mp3": {
+"ms": 13714,
+"sha": "0f48a3946fde"
+},
+"assets/narration/jews-prelude-07.mp3": {
+"ms": 13218,
+"sha": "b3d893bd95ad"
+},
+"assets/narration/jews-prelude-08.mp3": {
+"ms": 6949,
+"sha": "e256eb658e87"
+},
 "assets/narration/persians-1000-in-01.mp3": {
 "ms": 9221,
 "sha": "05e0866b9f07"
@@ -8962,5 +8994,65 @@
 "assets/narration/persians-550-quick-12.mp3": {
 "ms": 16222,
 "sha": "fc95bf152029"
+},
+"assets/narration/persians-prelude-01.mp3": {
+"ms": 13009,
+"sha": "5fd661a6f614"
+},
+"assets/narration/persians-prelude-02.mp3": {
+"ms": 15334,
+"sha": "ad60fadb5ca4"
+},
+"assets/narration/persians-prelude-03.mp3": {
+"ms": 13061,
+"sha": "572ec1f385ea"
+},
+"assets/narration/persians-prelude-04.mp3": {
+"ms": 14550,
+"sha": "6a34b915e297"
+},
+"assets/narration/persians-prelude-05.mp3": {
+"ms": 15099,
+"sha": "64f7c46e9a2c"
+},
+"assets/narration/persians-prelude-06.mp3": {
+"ms": 15099,
+"sha": "52f3c127fd63"
+},
+"assets/narration/persians-prelude-07.mp3": {
+"ms": 13427,
+"sha": "800ac7a6d4e2"
+},
+"assets/narration/persians-prelude-08.mp3": {
+"ms": 8411,
+"sha": "7e23aa73790a"
+},
+"assets/narration/site-intro-01.mp3": {
+"ms": 9064,
+"sha": "1504b168c28c"
+},
+"assets/narration/site-intro-02.mp3": {
+"ms": 14080,
+"sha": "556ba63ff48f"
+},
+"assets/narration/site-intro-03.mp3": {
+"ms": 13845,
+"sha": "33b93fb5ac4d"
+},
+"assets/narration/site-intro-04.mp3": {
+"ms": 8568,
+"sha": "fb586a20da5f"
+},
+"assets/narration/site-intro-05.mp3": {
+"ms": 11389,
+"sha": "d891153adeeb"
+},
+"assets/narration/site-intro-06.mp3": {
+"ms": 12042,
+"sha": "da23a7a018d3"
+},
+"assets/narration/site-intro-07.mp3": {
+"ms": 14550,
+"sha": "b334d644e367"
 }
 }
