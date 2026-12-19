@@ -2084,7 +2084,7 @@ let DEEPAT = null;
 // "Page ›" turns the book to that chapter. ✕, a tap beside the book, Esc or the Back button close it
 // (history state, so Android's back closes the book and not the site).
 const BKICO = '<svg class="bkico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.1" width="15.6" height="18.6" rx="1.4" fill="#e6d3a6" stroke="#8a6a3a" stroke-width=".5"/><path d="M6.4 20.4h13.6M6.4 19.3h13.8" stroke="#bfa575" stroke-width=".4"/><rect x="3.2" y="1.8" width="16" height="18.6" rx="1.8" fill="#5a3820" stroke="#24140a" stroke-width=".7"/><path d="M3.2 3.6a1.8 1.8 0 0 1 1.8-1.8h1.6v18.6H5a1.8 1.8 0 0 1-1.8-1.8z" fill="#3e2413"/><path d="M4.1 5.2h2.2M4.1 16.9h2.2" stroke="#e0bd72" stroke-width=".7"/><path d="M17.6 2.4l1 1M3.9 19.6l.9-.9M18.2 19.4l-.8-.8" stroke="#9a6a42" stroke-width=".9" stroke-linecap="round" opacity=".8"/><rect x="8.2" y="4" width="9" height="14.2" rx=".9" fill="none" stroke="#e0bd72" stroke-width=".55" stroke-dasharray="1.05 .8" opacity=".9"/><path d="M12.7 7.6l1.7 3.5-1.7 3.5-1.7-3.5z" fill="#e0bd72"/><path d="M12.7 9.4l.8 1.7-.8 1.7-.8-1.7z" fill="#5a3820"/><path d="M15.3 20.4v3l.9-.8.9.8v-3z" fill="#a5342a"/></svg>';
-const BK = {open: false, p: 0, data: {}, from: null, resume: false, skipPop: false, exp: new Set(), anim: null, view: null, ob: {}};
+const BK = {open: false, p: 0, data: {}, from: null, resume: false, skipPop: false, exp: new Set(), anim: null, view: null, ob: {}, cx: {about: false, books: new Set(), ch: null, play: false}};
 // BK.view = another book previewed in the open Index (the map keeps the current book until a chapter is chosen)
 const bkViewing = () => !!(BK.view && BK.view !== BOOK && BK.ob[BK.view]);
 const BOOK_IC = '<svg class="bksw-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.4-1 4.8-1 7 .6v11c-2.2-1.6-4.6-1.6-7-.6z" fill="currentColor" opacity=".85"/><path d="M17 4.5c-2.4-1-4.8-1-7 .6v11c2.2-1.6 4.6-1.6 7-.6z" fill="currentColor" opacity=".55"/></svg>';
@@ -2135,32 +2135,51 @@ function bkSceneList(x){
     const cl = [isNow ? 'now' : '', ok ? 'seen' : ''].filter(Boolean).join(' ');
     return `<li${cl ? ` class="${cl}"` : ''}><button type="button" data-act="scene" data-k="${x.k}" data-r="${c.r}" data-i="${c.i}" aria-label="${esc(c.title)}, starts at ${mss(c.at)}${ok ? ', watched' : ''}"><span class="n">${j + 1}</span><span class="t">${c.r === 'intro' ? '<span class="tag">Intro</span>' : ''}${esc(c.title)}</span><span class="m">${mss(c.at)}</span><span class="ok" aria-hidden="true">${ok ? '✓' : ''}</span></button></li>`; }).join('') + '</ol>';
 }
+// The Index: a compact accordion. Intro / About first, then every book on one line; a book opens its chapters
+// as one-line rows underneath, and one chapter at a time opens in place (by default the one being read) with a
+// short description, Play (which reveals Short / Long) and Explore map.
+function bkBookChapters(id){
+  const S = id === BOOK ? STORY : BK.ob[id]; if (!S) return null;
+  let n = 0;
+  return S.stops.map((st, k) => { if (!st.file && !st.soon) return null; n++; return {n, k, s: st, soon: !st.file}; }).filter(Boolean);
+}
+function bkChRow(id, c){
+  const key = id + ':' + c.n, open = BK.cx.ch === key, here = id === BOOK && c.k === cur;
+  const label = c.s.years || c.s.label || '', tl = c.s.title || (c.s.soon && c.s.soon.title) || '';
+  let body = '';
+  if (open){
+    const d = id === BOOK ? BK.data[c.k] : null, hasQ = id === BOOK ? !!(d && d.quick && d.quick.beats && d.quick.beats.length) : true;
+    body = `<div class="cxcard"><p class="cxsum">${esc(c.s.summary || (c.s.soon && c.s.soon.text) || '')}</p>` +
+      (c.soon ? `<div class="soonflag2">Coming soon</div>` :
+      `<div class="cxacts"><button type="button" class="play cxplay" data-act="cplay" aria-expanded="${BK.cx.play}">▶ Play</button><button type="button" class="cxexp" data-act="cgo" data-w="explore" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}">Explore map</button></div>` +
+      (BK.cx.play ? `<div class="cxlen">` + (hasQ ? `<button type="button" class="cxq" data-act="cgo" data-w="quick" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>⚡ Short version</b><small>Only the big events</small></button>` : '') +
+        `<button type="button" class="cxf" data-act="cgo" data-w="full" data-book="${esc(id)}" data-ch="${c.n}" data-k="${c.k}"><b>▶ Long version</b><small>Every scene, all the details</small></button></div>` : '')) + `</div>`;
+  }
+  return `<li class="cxch${here ? ' cur' : ''}${c.soon ? ' soon' : ''}${open ? ' open' : ''}"><button type="button" class="cxrow" data-act="cch" data-key="${esc(key)}" aria-expanded="${open}"${here ? ' aria-current="true"' : ''}><span class="cxn">Ch ${c.n}</span><span class="cxt"><span class="cxl">${esc(label)}</span> · ${esc(tl)}</span></button>${body}</li>`;
+}
+function bkIndexHtml(){
+  const books = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length ? BOOKS.books : [{id: BOOK, label: STORY.book || 'Book One', title: STORY.title}];
+  const ao = BK.cx.about;
+  const about = `<li class="cxtop cxabout"><button type="button" class="cxhead" data-act="cabout" aria-expanded="${ao}"><span class="cxi" aria-hidden="true">ⓘ</span><span class="cxbt">Intro / About</span><span class="cxar" aria-hidden="true">▾</span></button>` +
+    (ao ? `<div class="cxbody cxab"><p>${esc(STORY.intro || '')}</p><button type="button" data-act="about">About The Long Map ›</button>` +
+      `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros</label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far'</label></div>` : '') + `</li>`;
+  const bk = books.map(b => {
+    const open = BK.cx.books.has(b.id), here = b.id === BOOK, chs = open ? bkBookChapters(b.id) : null;
+    const meta = b.chapters ? b.chapters + ' ch' : '';
+    return `<li class="cxtop cxbook${here ? ' here' : ''}" data-book="${esc(b.id)}"><button type="button" class="cxhead" data-act="cbook" data-book="${esc(b.id)}" aria-expanded="${open}"${here ? ' aria-current="true"' : ''}>${BOOK_IC}<span class="cxbt">${esc(b.short || '')}${b.short ? ' · ' : ''}${esc(b.title || b.label)}</span><span class="cxm">${esc(meta)}</span><span class="cxar" aria-hidden="true">▾</span></button>` +
+      (open ? `<ul class="cxchs">` + (chs ? chs.map(c => bkChRow(b.id, c)).join('') : `<li class="cxload">Opening…</li>`) + `</ul>` : '') + `</li>`;
+  }).join('');
+  return `<div class="bkpg idx cx"><div class="k">Index</div><ul class="cxl0">` + about + bk + `</ul></div>`;
+}
+function bkLoadBook(id){
+  if (id === BOOK || BK.ob[id]) return;
+  const b = (BOOKS && BOOKS.books || []).find(x => x.id === id); if (!b) return;
+  getJSON(b.story).then(d => { BK.ob[id] = d; if (BK.open) bkRerender(); }).catch(() => {});
+}
+function bkRerender(){ const pg = $('bkpage'), s = pg.scrollTop; bkRender(true); pg.scrollTop = s; }
 function bkPageHtml(i){
   const P = bkPages(), pg = P[i]; if (!pg) return '';
-  if (pg.type === 'index'){
-    const rows = P.slice(1).map((x, j) => {
-      if (x.type === 'soon') return `<li class="soon"><div class="row"><button type="button" class="acc" data-act="page" data-p="${j + 1}"><span class="cn">Ch ${x.n}</span><span class="ct">${esc(x.s.title)}<small>${esc(x.s.label)} · coming soon</small></span></button><button type="button" class="pg" data-act="page" data-p="${j + 1}" aria-label="Turn to the page for Chapter ${x.n}">Page ›</button></div></li>`;
-      const st = bkState(x), open = BK.exp.has(String(x.k));
-      return `<li${x.k === cur ? ' class="cur"' : ''}><div class="row"><button type="button" class="acc" data-act="acc" data-x="${x.k}" aria-expanded="${open}" aria-controls="bkacc${x.k}"><span class="cn">Ch ${x.n}</span><span class="ct">${esc(x.s.title)}${st.all ? ' <span class="cok" aria-label="all scenes watched">✓</span>' : ''}<small>${esc(x.s.years || x.s.label)}${st.tot ? ' · ' + minShort(st.tot) : ''}${st.done ? ' · <span class="bktick">✓ watched</span>' : st.p ? ' · in progress' : ''}</small></span><span class="ar" aria-hidden="true">▾</span></button>` +
-        `<button type="button" class="pg" data-act="page" data-p="${j + 1}" aria-label="Turn to the page for Chapter ${x.n}">Page ›</button></div>` +
-        `<div class="body" id="bkacc${x.k}"${open ? '' : ' hidden'}>${bkSceneList(x)}</div></li>`; }).join('');
-    const io = BK.exp.has('intro');
-    const swHtml = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length > 1
-      ? `<div class="bksw" role="navigation" aria-label="Choose a book">` + BOOKS.books.map(b => {
-          const sel = b.id === (bkViewing() ? BK.view : BOOK), here = b.id === BOOK;
-          const meta = Array.isArray(b.live) ? 'Ch ' + b.live.join(', ') : (b.chapters ? b.chapters + ' ch' : '');
-          return `<button type="button" class="bksw-row${sel ? ' cur' : ''}" data-act="book" data-book="${esc(b.id)}" aria-pressed="${sel}"${here ? ' aria-current="true"' : ''} aria-label="${esc(b.label)}${here ? ', reading now' : ''}">${BOOK_IC}<span class="bksw-t">${esc(b.title || b.label)}</span><span class="bksw-s">${esc(meta)}</span></button>`;
-        }).join('') + `</div>`
-      : '';
-    const HS = bkViewing() ? BK.ob[BK.view] : STORY;
-    if (bkViewing()) return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(HS.book || '')}: ${esc(HS.title)}</h2>` + swHtml +
-      `<p class="yrs">Tap a chapter to open it on the map.</p><ul class="ix bkother" data-book="${esc(BK.view)}">` + bkOtherIndex() + `</ul></div>`;
-    return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(HS.book || 'Book One')}: ${esc(HS.title)}</h2>` + swHtml +
-      `<p class="yrs">Tap a chapter to see its scenes, or turn to its page.</p>` + `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros <small>start at the first scene</small></label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far' <small>a short recap before later chapters</small></label>` + `<ul class="ix">` +
-      `<li class="bkabout"><div class="row"><button type="button" class="acc bkab" data-act="about"><span class="cn" aria-hidden="true">ⓘ</span><span class="ct">About The Long Map<small>What this is, and how every claim is sourced</small></span><span class="ar" aria-hidden="true">›</span></button></div></li>` + `<li class="bkintro"><div class="row"><button type="button" class="acc" data-act="acc" data-x="intro" aria-expanded="${io}" aria-controls="bkaccintro"><span class="cn" aria-hidden="true">✦</span><span class="ct">${esc(STORY.book || 'Book One')} intro<small>What this book is, before Chapter 1</small></span><span class="ar" aria-hidden="true">▾</span></button></div>` +
-      `<div class="body" id="bkaccintro"${io ? '' : ' hidden'}><p>${esc(STORY.intro)}</p><p>${esc(STORY.perspective || '')}</p><button type="button" data-act="about">About The Long Map ›</button></div></li>` +
-      rows + `</ul></div>`;
-  }
+  if (pg.type === 'index') return bkIndexHtml();
   if (pg.type === 'soon') return `<div class="bkpg soon"><div class="k">Chapter ${pg.n}</div><h2>${esc(pg.s.title)}</h2><div class="yrs">${esc(pg.s.years || pg.s.label)}</div>` +
     `<div class="soonflag2">Coming soon</div><p class="sum">${esc(pg.s.summary || (pg.s.soon && pg.s.soon.text) || '')}</p></div>`;
   const x = pg, d = BK.data[x.k];
@@ -2175,11 +2194,11 @@ function bkPageHtml(i){
     `<button type="button" data-act="explore" data-k="${x.k}">Explore the map</button></div>` + (dBeats(d, 'intro').length ? `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros <small>start at the first scene</small></label>` : '') +
     `<div class="sub">Scenes</div>${bkSceneList(x)}</div>`;
 }
-function bkRender(){
+function bkRender(keep){
   const P = bkPages(); BK.p = Math.max(0, Math.min(P.length - 1, BK.p));
   $('bkpage').innerHTML = bkPageHtml(BK.p);
-  const pgEl = $('bkpage'), curLi = BK.p === 0 && pgEl.querySelector('ul.ix li.cur');
-  if (curLi){ pgEl.scrollTop = Math.max(0, curLi.offsetTop - pgEl.clientHeight / 2 + curLi.offsetHeight / 2); }
+  const pgEl = $('bkpage'), curLi = !keep && BK.p === 0 && pgEl.querySelector('li.cxch.open');
+  if (keep) {} else if (curLi){ const top = curLi.getBoundingClientRect().top - pgEl.getBoundingClientRect().top + pgEl.scrollTop; pgEl.scrollTop = top + curLi.offsetHeight > pgEl.clientHeight ? Math.max(0, top - pgEl.clientHeight / 2 + curLi.offsetHeight / 2) : 0; }
   else pgEl.scrollTop = 0;
   const pg = P[BK.p];
   $('bkn').textContent = pg.type === 'index' ? 'Index' : `Chapter ${pg.n} · page ${BK.p} of ${P.length - 1}`;
@@ -2216,8 +2235,8 @@ function bkOpen(from, page){
   const el = $('bkwrap'), bk = $('bkbook'), cv = $('bkcover');
   $('bkc1').textContent = STORY.book || 'Book One'; $('bkc2').textContent = STORY.title;
   el.hidden = false; el.style.pointerEvents = ''; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in');
-  BK.p = page == null ? 0 : page; bkRender();
-  bkLoad().then(() => { if (BK.open && !BK.anim) { const s = $('bkpage').scrollTop; bkRender(); $('bkpage').scrollTop = s; } });
+  BK.p = page == null ? 0 : page; BK.view = null; BK.cx = {about: false, books: new Set([BOOK]), ch: BOOK + ':' + Math.max(1, chapNo(cur)), play: false}; bkRender();
+  bkLoad().then(() => { if (BK.open && !BK.anim) bkRerender(); });
   try { history.pushState({tlmBook: 1}, ''); } catch(e){}
   document.body.classList.add('bookopen');
   const s = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
@@ -2276,6 +2295,16 @@ $('bkpages').addEventListener('click', e => {
   if (a === 'acc'){ const x = b.dataset.x, open = b.getAttribute('aria-expanded') !== 'true', body = $('bkacc' + x);
     b.setAttribute('aria-expanded', String(open)); if (body) body.hidden = !open; open ? BK.exp.add(x) : BK.exp.delete(x); return; }
   if (a === 'page') return bkGo(+b.dataset.p);
+  if (a === 'cabout'){ BK.cx.about = !BK.cx.about; return bkRerender(); }
+  if (a === 'cbook'){ const id = b.dataset.book; if (BK.cx.books.has(id)) BK.cx.books.delete(id); else { BK.cx.books.add(id); bkLoadBook(id); } return bkRerender(); }
+  if (a === 'cch'){ const key = b.dataset.key; BK.cx.ch = BK.cx.ch === key ? null : key; BK.cx.play = false; return bkRerender(); }
+  if (a === 'cplay'){ BK.cx.play = !BK.cx.play; return bkRerender(); }
+  if (a === 'cgo'){ const id = b.dataset.book, w = b.dataset.w, n = +b.dataset.ch || 1;
+    if (id !== BOOK){ try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
+      bkClose('nav'); location.assign(location.pathname + '?' + (id !== 'jews' ? 'book=' + encodeURIComponent(id) + '&' : '') + 'ch=' + n + (w === 'quick' ? '&quick=1' : w === 'full' ? '&t=0' : '')); return; }
+    bkClose('nav');
+    if (w === 'explore') bookShow(k, 'explore'); else bookPlay(k, w === 'quick' ? 'quick' : 'start', 0);
+    return; }
   if (a === 'book') return bkSetView(b.dataset.book);   // only marks the book and lists its chapters; the map stays
   if (a === 'gobook'){ const id = b.dataset.book; try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
     bkClose('nav'); location.assign(location.pathname + '?' + (id && id !== 'jews' ? 'book=' + encodeURIComponent(id) + '&' : '') + 'ch=' + (+b.dataset.ch || 1)); return; }

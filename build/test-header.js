@@ -64,6 +64,20 @@ const D = process.argv[3] || '';
       await tap('#setbtn'); await p.waitForTimeout(150); await (mobile ? p.tap('#vp', {position: {x: 12, y: 200}}) : p.click('#vp', {position: {x: 12, y: 200}})); await p.waitForTimeout(150);
       ok(n + ' outside tap hides Settings', await p.evaluate(() => document.getElementById('setpop').hidden));
     }
+    // compact Index launches: current chapter expanded -> Play reveals Short / Long, each starts the chapter; Explore map opens the map
+    for (const w of ['quick', 'full', 'explore']) {
+      const n = name + ' index ' + w;
+      await p.goto(base + '?book=persians&ch=1', {waitUntil: 'networkidle'}); await p.waitForTimeout(1500);
+      await p.evaluate(() => { const d = document.getElementById('deep'); if (d) d.hidden = true; });
+      await tap('#bookpill'); await p.waitForSelector('#bkpage li.cxch.open', {timeout: 6000}); await p.waitForTimeout(1300);
+      if (w !== 'explore') {
+        await tap('#bkpage li.cxch.open [data-act="cplay"]'); await p.waitForTimeout(250);
+        if (w === 'quick' && name === '390' && D) await p.screenshot({path: D + '/mobile390_compact_index.png'});
+      }
+      await tap('#bkpage li.cxch.open [data-w="' + w + '"]'); await p.waitForTimeout(2500);
+      const s = await p.evaluate(() => ({closed: document.getElementById('bkwrap').hidden || !document.body.classList.contains('bookopen'), playing: document.body.classList.contains('playing'), quick: document.body.classList.contains('reel-quick'), cur: __app.cur, book: __app.bookId}));
+      ok(n + ' closes the Index and ' + (w === 'explore' ? 'opens the map' : 'starts playing') + ' ' + JSON.stringify(s), s.closed && s.book === 'persians' && (w === 'explore' ? !s.playing : s.playing && s.quick === (w === 'quick')));
+    }
     await ctx.close();
   }
   await b.close();
