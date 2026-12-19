@@ -93,6 +93,7 @@ ERA_2700 = {
         "persia": "persia",
         "babylon": "babylon_s",
         "assyria": "assyria",
+        "steppe": "steppe",
     },
     "labelAt": {
         "elam": [50.4, 31.3],
@@ -205,7 +206,7 @@ STOP_2700 = {
         "prompt": "Explore ancient Iran from 2700 BC: tap Susa, Chogha Zanbil, Anshan, the Zagros and Alborz mountains, and the steppe migration route.",
         "key": ["susa", "choghazanbil", "anshan", "zagros", "alborz", "damavand", "dasht_e_kavir", "dasht_e_lut", "steppe", "oxus", "bactria", "ecbatana", "nineveh"],
     },
-    "play": {"zoneObjects": {"persia": "persia"}, "beats": NAR2700.clean(NAR2700.PLAY)},
+    "play": {"zoneObjects": {"persia": "persia", "steppe": "steppe"}, "beats": NAR2700.clean(NAR2700.PLAY)},
     "quick": {"beats": NAR2700.clean(NAR2700.QUICK)},
 }
 

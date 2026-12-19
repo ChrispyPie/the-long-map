@@ -53,9 +53,20 @@ FARS_PERSIA_RING = [
     [50.8, 28.5], [54.8, 27.9], [56.2, 29.8], [54.6, 31.6], [51.6, 31.8], [50.4, 30.2], [50.8, 28.5],
 ]
 
+# Approximate Bronze Age steppe grassland belt (Sintashta-Andronovo horizons, c. 2100-1400 BC) north of the Aral Sea:
+# drawn as an "unsure" zone so the grasslands the narration names are visible on the map.
+STEPPE_RING = [
+    [51.5, 46.5], [55.0, 51.5], [62.0, 53.5], [71.0, 53.5], [79.0, 51.0], [80.0, 46.5],
+    [74.0, 43.0], [66.0, 42.6], [59.0, 43.4], [53.5, 44.2], [51.5, 46.5],
+]
+STEPPE_ZONE = {"zone": "steppe", "certainty": "unsure", "label": "CENTRAL ASIAN STEPPE (GRASSLANDS)",
+               "labelAt": [65.5, 48.6], "coords": STEPPE_RING}
+PERSIA_ZONE = {"zone": "persia", "certainty": "unsure", "label": "PARSA (FARS)", "labelAt": [54.0, 29.0],
+               "coords": FARS_PERSIA_RING}
+
 IRAN = [53.2, 33.0]
-ELAM_VIEW = [50.3, 31.2]
-STEPPE_VIEW = [57.5, 36.8]
+ELAM_VIEW = [50.5, 31.1]
+STEPPE_VIEW = [60.5, 40.6]
 
 # ---------------- Intro (8 beats) ----------------
 OPENER = [
@@ -68,19 +79,20 @@ OPENER = [
     B("Look at the land itself: a high, rugged plateau ringed by the snow-capped Zagros in the west and the towering Alborz in the north.", A, ["iranica_elam"],
       vis=[fo([50.8, 34.2], 2.7, ["zagros", "alborz", "damavand", "caspian", "iranian_plateau"])]),
     B("At its heart lie two vast salt deserts — the Dasht-e Kavir and the Dasht-e Lut — pushing cities and caravan roads out toward the wetter mountain rims.", A, ["iranica_elam"],
-      vis=[fo([55.5, 32.8], 2.6, ["dasht_e_kavir", "dasht_e_lut", "iranian_plateau", "zagros", "alborz"])],
+      vis=[fo([56.8, 32.6], 2.3, ["dasht_e_kavir", "dasht_e_lut", "iranian_plateau", "zagros", "alborz"])],
       claims=[["Iran's arid central basins pushed early towns and trade corridors into the foothills of the Zagros and Alborz ranges.", A, ["iranica_elam"]]]),
     B("Between the Caspian Sea and the Persian Gulf, those mountain valleys formed natural highways linking Mesopotamia to Central Asia and India.", A, ["potts", "iranica_elam"],
-      vis=[fo([52.5, 33.0], 1.9, ["caspian", "gulf", "susa", "anshan", "bactria"])],
+      vis=[fo([60.0, 33.0], 0.78, ["caspian", "gulf", "susa", "anshan", "bactria"])],
       claims=[["The Iranian Plateau served as a Bronze Age trade bridge between Mesopotamia, Central Asia, and the Indus.", A, ["potts", "iranica_elam"]]]),
     B("Here, around twenty seven hundred BC, one of the world's oldest civilizations was already thriving: the kingdom of Elam.", A, ["potts", "iranica_elam", "unesco_susa"],
-      vis=[fo(ELAM_VIEW, 3.6, ["susa", "choghazanbil", "anshan", "elam"])],
+      vis=[fo(ELAM_VIEW, 3.2, ["susa", "choghazanbil", "anshan", "elam"])],
       claims=[["Elam emerged as a literate state on Iranian soil by c. 2700 BC.", A, ["potts", "iranica_elam"]]]),
     B("And far to the north, across the grasslands of Central Asia, horse-riding pastoralists would later move south — bringing the Iranian languages onto this very plateau.", D, ["sintashta2007", "iranica_aryans"],
-      vis=[fo(STEPPE_VIEW, 1.4, ["steppe", "oxus", "bactria", "iranian_plateau"])],
+      vis=[fo(STEPPE_VIEW, 1.35, ["oxus", "iranian_plateau"]), border(add=[STEPPE_ZONE]),
+           mig([[64.5, 47.6], [63.6, 42.6], P["oxus"], [59.5, 35.6]], "Later Indo-Iranian movement south (2nd millennium BC)", D)],
       claims=[["Indo-Iranian-speaking pastoralists migrated south from the Central Asian steppe toward Iran during the second millennium BC; exact routes and dates remain debated.", D, ["sintashta2007", "iranica_aryans"]]]),
     B("Two worlds — ancient Elamite towns and incoming Iranian peoples — would meet in these mountains and give birth to Persia.", A, ["potts", "briant2002"],
-      vis=[fo(ELAM_VIEW, 3.0, ["susa", "anshan", "zagros", "ecbatana"])],
+      vis=[fo(ELAM_VIEW, 3.0, ["susa", "anshan", "zagros", "ecbatana"]), border(fade=["steppe"])],
       claims=[["Persian civilization emerged from the blending of Iranian-speaking newcomers with the older Elamite society of Fars and Khuzestan.", A, ["potts", "briant2002"]]]),
 ]
 
@@ -99,7 +111,7 @@ RAW = [
       vis=[fo([54.2, 32.5], 2.5, ["iranian_plateau", "dasht_e_kavir", "dasht_e_lut", "zagros", "gulf"])],
       claims=[["Geography shaped Iran into a network of highland valleys and oasis corridors rather than one river valley.", A, ["potts", "iranica_elam"]]]),
     B("That made Iran hard to conquer from outside — and rich in tin, lapis, copper, and stone coveted by the cities of Mesopotamia.", A, ["potts"],
-      vis=[fo([51.0, 32.2], 2.3, ["susa", "babylon", "anshan", "bactria"])],
+      vis=[fo([49.2, 32.2], 1.75, ["susa", "babylon", "anshan", "bactria"])],
       claims=[["Mesopotamian states relied on trade across the Iranian Plateau for stone, metals, and lapis lazuli.", A, ["potts"]]]),
 
     # Act II: Ancient Elam — Susa, Chogha Zanbil & Anshan (4-13)
@@ -110,11 +122,11 @@ RAW = [
       vis=[fo(P["susa"], 5.6, ["susa"])],
       claims=[["Susa I painted pottery (c. 4000 BC) shows sophisticated urban craftsmanship in south-western Iran.", A, ["unesco_susa", "potts"]]]),
     B("Yet Elam was never just one lowland city. Its rulers called themselves Kings of Anshan and Susa, binding the warm plain to the high valley of Anshan in Fars.", A, ["potts", "iranica_elam"],
-      vis=[fo(ELAM_VIEW, 3.8, ["susa", "anshan", "elam", "zagros"]),
+      vis=[fo(ELAM_VIEW, 3.2, ["susa", "anshan", "elam", "zagros"]),
            mig([P["susa"], [50.4, 31.1], P["anshan"]], "Susa–Anshan royal axis", A)],
       claims=[["Elamite monarchs styled themselves 'King of Anshan and Susa', linking Khuzestan's lowlands with the highlands of Fars.", A, ["potts", "iranica_elam"]]]),
     B("Elamite scribes wrote on clay tablets in cuneiform — and Elamite was a language isolate, unrelated to either Sumerian, Semitic, or later Persian.", A, ["potts", "iranica_elam"],
-      vis=[fo([50.2, 31.2], 3.8, ["susa", "anshan", "elam"])],
+      vis=[fo(ELAM_VIEW, 3.2, ["susa", "anshan", "elam"])],
       claims=[["Elamite was a language isolate written in cuneiform for over two millennia.", A, ["potts", "iranica_elam"]]]),
     B("Around twelve fifty BC, the Middle Elamite king Untash-Napirisha built a sacred city southeast of Susa: Chogha Zanbil.", A, ["unesco_chogha", "potts"],
       vis=[yr(-1250), fo(P["choghazanbil"], 6.0, ["choghazanbil", "susa", "elam"])],
@@ -130,31 +142,31 @@ RAW = [
            mig([P["susa"], [46.3, 32.4], P["babylon"]], "Elamite raid on Babylon (1158 BC)", A)],
       claims=[["Elamite king Shutruk-Nahhunte raided Babylon in 1158 BC and carried the Stele of Hammurabi to Susa.", A, ["potts", "kuhrt"]]]),
     B("For two thousand years, Elam traded gold, carnelian, and lapis all the way from the Indus Valley and Central Asia to the Persian Gulf.", A, ["potts", "unesco_susa"],
-      vis=[fo([56.0, 31.5], 1.8, ["susa", "anshan", "gulf", "bactria"])],
+      vis=[fo([60.5, 31.5], 0.75, ["susa", "anshan", "gulf", "bactria"])],
       claims=[["Archaeology at Susa reveals long-distance trade networks linking Elam with Central Asia and the Indus.", A, ["potts", "unesco_susa"]]]),
     B("Remember Elam well: even after Elamite kings fell, their scribes, seals, and highland capital at Anshan would become the administrative backbone of Persia.", A, ["potts", "briant2002"],
-      vis=[fo(ELAM_VIEW, 3.6, ["anshan", "susa", "elam"])],
+      vis=[fo(ELAM_VIEW, 3.2, ["anshan", "susa", "elam"])],
       claims=[["Achaemenid administration at Persepolis still kept thousands of treasury and ration tablets in the Elamite language.", A, ["potts", "briant2002"]]]),
 
     # Act III: The Indo-Iranian Migration (14-21)
     B("Meanwhile, far to the north, a slower movement was reshaping Eurasia. On the steppes of Central Asia lived horse-herding, chariot-building pastoralists.", D, ["sintashta2007", "iranica_aryans"],
-      vis=[yr(-1800), fo([63.5, 42.0], 1.6, ["steppe", "sogdia", "oxus", "caspian"])],
+      vis=[yr(-1800), fo([63.5, 42.0], 1.6, ["sogdia", "oxus", "caspian"]), border(add=[STEPPE_ZONE])],
       claims=[["Archaeologists link early Indo-Iranian speakers to the Sintashta and Andronovo Bronze Age horizons of the Central Asian steppe (c. 2100–1400 BC).", D, ["sintashta2007", "iranica_aryans"]]]),
     B("Linguists call their shared ancestral tongue Indo-Iranian — the mother of both ancient Sanskrit in India and the Iranian languages of Persia and Media.", A, ["iranica_aryans"],
-      vis=[fo([61.5, 38.5], 1.5, ["steppe", "oxus", "bactria", "iranian_plateau"])],
+      vis=[fo([60.5, 40.0], 1.35, ["oxus", "iranian_plateau"])],
       claims=[["Old Avestan, Old Persian, and Vedic Sanskrit share grammar, vocabulary, and poetic metres proving a common Indo-Iranian origin.", A, ["iranica_aryans"]]]),
     B("They called themselves Arya — meaning noble or hospitable — the very root behind the name Iran, Land of the Iranians.", A, ["iranica_aryans"],
       vis=[fo([58.0, 36.0], 1.7, ["iranian_plateau", "bactria", "oxus", "caspian"])],
       claims=[["The self-designation Arya (Old Persian Ariya) is the etymological root of the name Iran.", A, ["iranica_aryans"]]]),
     B("Across the second millennium BC, waves of these pastoralists moved south toward the Oxus River and the oasis towns of Bactria and Margiana.", D, ["sintashta2007", "iranica_aryans"],
-      vis=[yr(-1500), fo([63.5, 38.5], 2.1, ["steppe", "sogdia", "oxus", "bactria"]),
+      vis=[yr(-1500), fo([65.0, 41.0], 1.25, ["sogdia", "oxus", "bactria"]),
            mig([P["steppe"], [65.2, 41.2], P["oxus"], P["bactria"]], "Indo-Iranian southward movement", D)],
       claims=[["Indo-Iranian groups interacted with the Bactria-Margiana oasis civilization along the Oxus before moving onto the Iranian Plateau; exact routes and chronology are disputed.", D, ["sintashta2007", "iranica_aryans"]]]),
     B("Here, steppe herders met wealthy oasis cities famous for bronze seals, alabaster vessels, and irrigated farming — blending nomadic mobility with settled life.", A, ["sintashta2007"],
       vis=[fo(P["bactria"], 3.5, ["bactria", "oxus", "sogdia"])],
       claims=[["The Bactria-Margiana Archaeological Complex (BMAC) flourished along the Oxus with bronze metallurgy and oasis agriculture.", A, ["sintashta2007"]]]),
     B("Gradually, Iranian-speaking branches pushed west across the northern plateau — skirting the central salt deserts toward the green pastures of the Zagros.", D, ["iranica_aryans", "iranica_media"],
-      vis=[yr(-1200), fo([56.5, 34.5], 1.8, ["bactria", "alborz", "dasht_e_kavir", "ecbatana", "zagros"]),
+      vis=[yr(-1200), fo([60.0, 35.0], 0.85, ["bactria", "alborz", "dasht_e_kavir", "ecbatana", "zagros"]), border(fade=["steppe"]),
            mig([P["bactria"], [60.0, 36.4], [54.5, 36.0], P["ecbatana"]], "Westward Iranian migration", D)],
       claims=[["Western Iranian groups — ancestors of the Medes and Persians — settled across the Zagros and plateau rims during the late second and early first millennia BC.", D, ["iranica_aryans", "iranica_media"]]]),
     B("One major branch, the Medes, settled in the central and northern Zagros around the crossroads that would become Ecbatana.", A, ["iranica_media", "iranica_ecbatana"],
@@ -178,8 +190,8 @@ RAW = [
       vis=[fo(P["susa"], 4.8, ["susa", "choghazanbil"])],
       claims=[["Ashurbanipal's Nineveh reliefs and annals depict the destruction of Susa and Elamite towns in 647 BC.", A, ["potts", "kuhrt"]]]),
     B("Elam was broken as an imperial power — leaving a sudden vacuum in the highlands of Fars.", A, ["potts", "briant2002"],
-      vis=[fo(ELAM_VIEW, 3.4, ["susa", "anshan", "zagros"]),
-           border(fade=["elam"], add=[{"zone": "persia", "certainty": "unsure", "part": "Early Persian rulers of Anshan in Fars", "ring": FARS_PERSIA_RING}])],
+      vis=[fo(ELAM_VIEW, 3.2, ["susa", "anshan", "zagros"]),
+           border(fade=["elam"], add=[PERSIA_ZONE])],
       claims=[["The Assyrian devastation of Susa weakened Elamite central authority and opened Fars to rising Persian rulers.", A, ["potts", "briant2002"]]]),
     B("In the mountain valley of Anshan, local Persian chiefs stepped into the old Elamite shoes — calling themselves Kings of Anshan and keeping Elam's scribes.", A, ["potts", "briant2002", "iranica_cyrus"],
       vis=[fo(P["anshan"], 4.6, ["anshan", "persia", "zagros"])],
