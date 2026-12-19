@@ -45,7 +45,7 @@ const D = process.env.SHOTS || 'screens';
     ok(name+' choice remembered', await p.evaluate(()=>localStorage.getItem('tlm.notice.v1')==='seen'));
     await p.reload({waitUntil:'networkidle'}); await p.waitForTimeout(700);
     ok(name+' returning visitor skips notice', await p.evaluate(()=>document.getElementById('intro').hidden));
-    await p.evaluate(()=>document.getElementById('about').scrollIntoView()); await tap('#about'); await p.waitForTimeout(200);
+    await tap('#bookbtn'); await p.waitForTimeout(900); await tap('.bkab'); await p.waitForTimeout(200);
     ok(name+' About reopens the notice', await p.evaluate(()=>!document.getElementById('intro').hidden && __intro.state==='notice'));
     await tap('#begin'); await p.waitForTimeout(rm ? 300 : 3800);
     ok(name+' notice closes again', await p.evaluate(()=>document.getElementById('intro').hidden));
