@@ -14,6 +14,14 @@ P = dict(N1882.P, **{"sanremo":[7.78,43.82], "telhai":[35.58,33.23], "haifa":[34
 zstep, J, PROVINCE = N1665.zstep, N1665.J, N1665.PROVINCE
 BRITISH_STEP = zstep("judah","BRITISH RULE (FROM 1917)",PROVINCE,J)
 MANDATE_STEP = zstep("judah","BRITISH MANDATE",PROVINCE,J)
+# British Mandate west of the Jordan and the Emirate of Transjordan set apart east of the Jordan (1921–1922)
+MANDATE_WEST = [[34.22,31.32],[34.55,31.65],[34.77,32.08],[34.97,32.82],[35.11,33.09],[35.58,33.28],
+                [35.57,32.70],[35.55,31.80],[35.42,31.10],[34.98,29.55],[34.55,30.40],[34.22,31.32]]
+TRANSJORDAN = [[35.57,32.70],[36.85,32.35],[38.80,33.30],[39.20,32.00],[37.90,30.50],[36.50,29.35],
+               [34.98,29.55],[35.42,31.10],[35.55,31.80],[35.57,32.70]]
+TRANSJORDAN_STEP = {"type":"border","fade":[{"zone":"edom"},{"zone":"judah"}],"add":[
+  {"zone":"judah","certainty":"unsure","label":"BRITISH MANDATE","labelAt":[34.95,32.05],"coords":MANDATE_WEST},
+  {"zone":"transjordan","certainty":"unsure","label":"TRANSJORDAN (1921)","labelAt":[36.50,31.55],"coords":TRANSJORDAN}],"sfx":"border"}
 JER = P["jerusalem"]; COAST = [34.85,32.1]; LAND = [35.1,31.9]; EUR = [24.0,42.0]
 
 OPENER = [
@@ -79,7 +87,7 @@ MANDATE = [
    vis=[fo(P["sanremo"],7,["sanremo"]), MANDATE_STEP],
    claims=[["The San Remo conference (April 1920) and the League of Nations Mandate (July 1922).",A,["sanremo1920","mandate1922"]]]),
  B("In nineteen twenty one, Britain gives the land east of the Jordan to Emir Abdullah. The mandate's promise of a Jewish national home will not apply there.", A, ["mandate1922","segev2000"],
-   vis=[yr(1921), fo([35.8,31.5],5,["jerusalem"])],
+   vis=[yr(1921), fo([35.8,31.5],4.2), TRANSJORDAN_STEP],
    claims=[["Transjordan was set apart under Article 25 of the Mandate and the memorandum of September 1922.",A,["mandate1922"]]]),
  B("A third wave of young pioneers arrives. They drain swamps, build roads, and found a labour federation, the Histadrut.", A, ["shapira2012","near1992"],
    vis=[fo([35.3,32.6],6,["degania","telaviv"])],

@@ -498,6 +498,7 @@ o("zikhron","city","Zikhron Ya'akov",{"at":[34.95,32.57]},3,"Founded on the Carm
 o("telaviv","city","Tel Aviv",{"at":[34.77,32.08]},2,"Begun in 1909 as Ahuzat Bayit, a garden quarter north of Jaffa whose 66 families drew lots for their plots; named Tel Aviv in 1910.",["azaryahu2007"],people="Jews",since=1882)
 o("degania","city","Degania",{"at":[35.57,32.71]},3,"Founded in 1910 by the Sea of Galilee by a small group who shared all property and work: the first kibbutz.",["near1992"],people="Jews",since=1882)
 later('jerusalem', 1882, "By the late 19th century Jews were the largest group in the city, and new neighbourhoods grew outside the walls. Eliezer Ben-Yehuda revived spoken Hebrew here; Yemenite Jews settled by Silwan from 1882.",["fellman1973","nini1996","shapira2012"],people="Jews, Arabs, Christians")
+later('rabbah', 1917, "Amman, capital of the Emirate of Transjordan from 1921 under Emir Abdullah, east of the Jordan River.",["mandate1922","segev2000"])
 later('joppa', 1882, "Jaffa, the port where most pioneers landed. Tel Aviv began on the sands to its north in 1909. The Arab newspaper Filastin was founded here in 1911.",["shapira2012","azaryahu2007","khalidi1997"],people="Arabs and Jews")
 # ---------- 1917 (Chapter 20): the Balfour Declaration and the Mandate ----------
 o("sanremo","city","San Remo",{"at":[7.78,43.82]},3,"An Italian Riviera town where the Allied Supreme Council met in April 1920 and gave Britain the mandate for Palestine, with the Balfour Declaration written in.",["sanremo1920"],people="Italians",since=1917)
@@ -577,6 +578,26 @@ UNTIL = {
     "leontopolis": 73,      # Vespasian had the Onias temple closed in AD 73 (Josephus, War 7.433-436)
     "hever": 135,           # the refugees' caves of the Bar Kokhba revolt, AD 132-135 (Yadin 1971)
     "fustat": 1517,         # after the fire of 1168 Fustat shrank into Old Cairo, a quarter of Cairo (Goitein 1967); no separate town later
+    # checked on the 1917 map (Jerusalem zoom and Near East overview)
+    "gezer": 100,           # Tell Gezer was abandoned as a town in the early Roman period (Dever 1993)
+    "modein": 600,          # ancient Modi'in faded after the Byzantine period; modern Modi'in was founded in 1996 (Goldstein 1976; Bar-Kochva 1989)
+    "dibon": 1400,          # ancient Dhiban was abandoned in the Mamluk period before modern resettlement in the 1950s (Tushingham 1972)
+    "medeba": 800,          # ancient Medeba was deserted after the 8th-century earthquakes; modern Madaba was refounded in 1880 (Dearman 1989)
+    "amathus": 600,         # Tell Ammata east of the Jordan faded in late antiquity (Josephus, Ant. 14; Sharon 2017)
+    "kadesh": 300,          # Tell Nebi Mend on the Orontes faded after the Roman period (Bryce)
+    "carchemish": 600,      # Europos/Carchemish declined after the Byzantine period (Bryce)
+    "durkurigalzu": -500,   # Kassite royal city abandoned in the first millennium BC (Brinkman)
+    "bozrah": -400,         # Edomite capital Busayra was abandoned in the Persian period (Ben-Yosef 2019)
+    "pasargadae": -300,     # Cyrus's capital faded after the Achaemenid period (Briant 2002)
+    "gozan": 100,           # Tell Halaf had no major city after the Hellenistic/Roman period (Younger 1998)
+    "cuthah": 1000,         # Tell Ibrahim declined in the Islamic Middle Ages (Pummer 2016)
+    "riblah": -500,         # ancient camp on the Orontes (Wiseman 1956)
+    "ramothgilead": -500,   # Iron Age border fortress in Gilead
+    "qarqar": -700,         # ancient Aramean/Assyrian battle site at Tell Qarqur (Yamada 2000)
+    "behistun": -400,       # Achaemenid rock inscription of Darius I, 520 BC (Kuhrt 2007)
+    "dor": 1291,            # Tel Dor / Crusader Merle deserted after the late 13th century
+    "sura": 1050,           # Babylonian Talmudic academy ended in the 11th century (Sherira; Gafni 1990)
+    "pumbedita": 1038,      # Babylonian Talmudic academy ended with Hai Gaon in 1038 (Sherira; Gafni 1990)
 }
 for _id, _y in UNTIL.items():
     next(x for x in O if x["id"] == _id)["until"] = _y   # an unknown id stops the build
@@ -589,6 +610,10 @@ NAMES = {
     "paneas": [(638, "Banias (Paneas)")],                              # Arabic Baniyas
     "rabbah": [(-167, "Philadelphia (Rabbah)"), (638, "Amman (Rabbah)")],   # renamed Philadelphia under Ptolemy II; Arabic Amman
     "constantinople": [(1453, "Constantinople (Istanbul)")],           # Ottoman capital from 1453; Kostantiniyye officially, Istanbul in common use
+    "shechem": [(638, "Nablus (Shechem)")],                            # Flavia Neapolis / Arabic Nablus from late antiquity on
+    "hamath": [(638, "Hama (Hamath)")],                                # Arabic Hama
+    "ecbatana": [(638, "Hamadan (Ecbatana)")],                         # Persian Hamadan
+    "smyrna": [(1930, "Izmir (Smyrna)")],                              # official Turkish name from 1930
 }
 for _id, _ns in NAMES.items():
     next(x for x in O if x["id"] == _id)["names"] = [list(n) for n in _ns]   # an unknown id stops the build
