@@ -2160,11 +2160,22 @@ function bkChRow(id, c){
   }
   return `<li class="cxch${here ? ' cur' : ''}${c.soon ? ' soon' : ''}${open ? ' open' : ''}"><button type="button" class="cxrow" data-act="cch" data-key="${esc(key)}" aria-expanded="${open}"${here ? ' aria-current="true"' : ''}><span class="cxn">Ch ${c.n}</span><span class="cxt"><span class="cxl">${esc(label)}</span> · ${esc(tl)}</span></button>${body}</li>`;
 }
+// The full About text (the same as the first-visit "Before you begin" notice, already synced to the active book),
+// inlined in the Index under Intro / About. Other books in its list switch book via data-act="gobook".
+function bkAboutHtml(){
+  const sc = $('notice') && $('notice').querySelector('.nscroll');
+  if (!sc) return `<p>${esc(STORY.intro || '')}</p>`;
+  const c = sc.cloneNode(true);
+  c.querySelectorAll('.kicker, #ntitle').forEach(n => n.remove());
+  c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  c.querySelectorAll('li[data-book]').forEach(li => { li.removeAttribute('style'); if (li.dataset.book !== BOOK){ li.setAttribute('data-act', 'gobook'); li.setAttribute('data-ch', '1'); li.setAttribute('role', 'button'); li.setAttribute('tabindex', '0'); } });
+  return `<div class="cxabfull">${c.innerHTML}</div>`;
+}
 function bkIndexHtml(){
   const books = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length ? BOOKS.books : [{id: BOOK, label: STORY.book || 'Book One', title: STORY.title}];
   const ao = BK.cx.about;
   const about = `<li class="cxtop cxabout"><button type="button" class="cxhead" data-act="cabout" aria-expanded="${ao}"><span class="cxi" aria-hidden="true">ⓘ</span><span class="cxbt">Intro / About</span><span class="cxar" aria-hidden="true">▾</span></button>` +
-    (ao ? `<div class="cxbody cxab"><p>${esc(STORY.intro || '')}</p><div class="cxacts"><button type="button" class="play cxplay cxabplay" data-act="about">▶ Play</button></div></div>` : '') + `</li>`;
+    (ao ? `<div class="cxbody cxab">${bkAboutHtml()}<div class="cxacts"><button type="button" class="play cxplay cxabplay" data-act="about">▶ Play</button></div></div>` : '') + `</li>`;
   const bk = books.map(b => {
     const open = BK.cx.books.has(b.id), here = b.id === BOOK, chs = open ? bkBookChapters(b.id) : null;
     const meta = b.chapters ? b.chapters + ' ch' : '';
@@ -2310,7 +2321,9 @@ $('bkpages').addEventListener('click', e => {
   if (a === 'book') return bkSetView(b.dataset.book);   // only marks the book and lists its chapters; the map stays
   if (a === 'gobook'){ const id = b.dataset.book; try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
     bkClose('nav'); location.assign(location.pathname + '?' + (id && id !== 'jews' ? 'book=' + encodeURIComponent(id) + '&' : '') + 'ch=' + (+b.dataset.ch || 1)); return; }
-  if (a === 'about'){ bkClose('nav'); if (window.__intro) window.__intro.show(); return; }
+  if (a === 'about'){   // Play under Intro / About: close the Index and start the current chapter right away (no notice)
+    try { localStorage.setItem((window.__intro && window.__intro.KEY) || 'tlm.notice.v1', 'seen'); } catch(e){}
+    bkClose('nav'); bookPlay(cur, 'start', 0); return; }
   if (a === 'resume' && PLAY && k === cur){ bkClose(); return; }   // the film that was paused for the book goes on
   bkClose('nav');
   if (a === 'play'){ const d = BK.data[k]; if (d && d.quick && d.quick.beats && d.quick.beats.length) lenPick(d, k, w => bookPlay(k, w === 'quick' ? 'quick' : 'start', 0)); else bookPlay(k, 'start', 0); }

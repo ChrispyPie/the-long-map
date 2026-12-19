@@ -940,6 +940,19 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .bkpg .cxopts { margin-top:6px; }
   .bkpg .cxopts .skipi { margin:0; min-height:36px; }
   .bkpg .cxab .cxacts { margin-top:8px; }
+  .bkpg .cxabfull { font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+  .bkpg .cxabfull p { margin:0 0 8px; }
+  .bkpg .cxabfull .nlead { font-style:italic; font-size:15px; }
+  .bkpg .cxabfull ul { margin:4px 0 10px; padding-left:18px; }
+  .bkpg .cxabfull li { margin:0 0 5px; }
+  .bkpg .cxabfull ul.books { list-style:none; padding:0; }
+  .bkpg .cxabfull ul.books li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 8px; padding:5px 8px; border:1px solid rgba(120,80,30,.25); border-radius:6px; }
+  .bkpg .cxabfull ul.books li.here { font-weight:600; background:rgba(180,130,40,.12); }
+  .bkpg .cxabfull ul.books li[data-act] { cursor:pointer; }
+  .bkpg .cxabfull ul.books .tag { font-size:12px; opacity:.75; }
+  .bkpg .cxabfull .ncols { display:block; }
+  .bkpg .cxabfull h3 { font-size:15px; margin:10px 0 4px; }
+  .bkpg .cxabfull .cb { white-space:nowrap; }
   .bkpg ul.cxchs { margin:0 0 6px 10px; border-left:2px solid rgba(150,115,60,.3); }
   .bkpg li.cxch { border-top:1px solid rgba(150,115,60,.18); }
   .bkpg .cxrow { display:flex; align-items:center; gap:6px; width:100%; min-height:36px; padding:4px 6px; border:0; border-radius:0; background:none; box-shadow:none; text-shadow:none; color:var(--ink); text-align:left; font:calc(14px * var(--ts))/1.25 var(--serif); cursor:pointer; }
