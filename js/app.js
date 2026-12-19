@@ -2081,7 +2081,24 @@ let DEEPAT = null;
 // "Page ›" turns the book to that chapter. ✕, a tap beside the book, Esc or the Back button close it
 // (history state, so Android's back closes the book and not the site).
 const BKICO = '<svg class="bkico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.2" y="3.1" width="15.6" height="18.6" rx="1.4" fill="#e6d3a6" stroke="#8a6a3a" stroke-width=".5"/><path d="M6.4 20.4h13.6M6.4 19.3h13.8" stroke="#bfa575" stroke-width=".4"/><rect x="3.2" y="1.8" width="16" height="18.6" rx="1.8" fill="#5a3820" stroke="#24140a" stroke-width=".7"/><path d="M3.2 3.6a1.8 1.8 0 0 1 1.8-1.8h1.6v18.6H5a1.8 1.8 0 0 1-1.8-1.8z" fill="#3e2413"/><path d="M4.1 5.2h2.2M4.1 16.9h2.2" stroke="#e0bd72" stroke-width=".7"/><path d="M17.6 2.4l1 1M3.9 19.6l.9-.9M18.2 19.4l-.8-.8" stroke="#9a6a42" stroke-width=".9" stroke-linecap="round" opacity=".8"/><rect x="8.2" y="4" width="9" height="14.2" rx=".9" fill="none" stroke="#e0bd72" stroke-width=".55" stroke-dasharray="1.05 .8" opacity=".9"/><path d="M12.7 7.6l1.7 3.5-1.7 3.5-1.7-3.5z" fill="#e0bd72"/><path d="M12.7 9.4l.8 1.7-.8 1.7-.8-1.7z" fill="#5a3820"/><path d="M15.3 20.4v3l.9-.8.9.8v-3z" fill="#a5342a"/></svg>';
-const BK = {open: false, p: 0, data: {}, from: null, resume: false, skipPop: false, exp: new Set(), anim: null};
+const BK = {open: false, p: 0, data: {}, from: null, resume: false, skipPop: false, exp: new Set(), anim: null, view: null, ob: {}};
+// BK.view = another book previewed in the open Index (the map keeps the current book until a chapter is chosen)
+const bkViewing = () => !!(BK.view && BK.view !== BOOK && BK.ob[BK.view]);
+const BOOK_IC = '<svg class="bksw-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.4-1 4.8-1 7 .6v11c-2.2-1.6-4.6-1.6-7-.6z" fill="currentColor" opacity=".85"/><path d="M17 4.5c-2.4-1-4.8-1-7 .6v11c2.2-1.6 4.6-1.6 7-.6z" fill="currentColor" opacity=".55"/></svg>';
+function bkOtherIndex(){
+  const S = BK.ob[BK.view]; let n = 0;
+  return S.stops.map(st => {
+    if (st.file){ n++; return '<li><div class="row"><button type="button" class="acc" data-act="gobook" data-book="' + esc(BK.view) + '" data-ch="' + n + '"><span class="cn">Ch ' + n + '</span><span class="ct">' + esc(st.title) + '<small>' + esc(st.years || st.label || '') + '</small></span><span class="ar" aria-hidden="true">›</span></button></div></li>'; }
+    if (st.soon){ n++; return '<li class="soon"><div class="row"><span class="acc"><span class="cn">Ch ' + n + '</span><span class="ct">' + esc(st.title || st.soon.title || '') + '<small>' + esc(st.label || '') + ' · coming soon</small></span></span></div></li>'; }
+    return '';
+  }).join('');
+}
+function bkSetView(id){
+  BK.view = id && id !== BOOK ? id : null; BK.p = 0;
+  if (!BK.view || BK.ob[id]) return bkRender();
+  const b = (BOOKS && BOOKS.books || []).find(x => x.id === id); if (!b) { BK.view = null; return bkRender(); }
+  getJSON(b.story).then(d => { BK.ob[id] = d; if (BK.open && BK.view === id) bkRender(); }).catch(() => { if (BK.view === id) BK.view = null; });
+}
 const minShort = ms => Math.max(1, Math.round(ms / 60000)) + ' min';
 function dScenes(d){
   const out = [];
@@ -2092,6 +2109,7 @@ function dScenes(d){
 }
 const dTotal = d => dScenes(d).reduce((s, c) => s + c.ms, 0);
 function bkPages(){
+  if (bkViewing()) return [{type: 'index'}];
   const ps = parts(), out = [{type: 'index'}];
   ps.forEach((x, n) => out.push({type: 'ch', k: x.k, n: n + 1, s: x.s}));
   STORY.stops.forEach((s, k) => { if (s.soon && !s.file) out.push({type: 'soon', k, n: ps.length + (out.filter(o => o.type === 'soon').length) + 1, s}); });
@@ -2126,12 +2144,15 @@ function bkPageHtml(i){
     const io = BK.exp.has('intro');
     const swHtml = BOOKS && Array.isArray(BOOKS.books) && BOOKS.books.length > 1
       ? `<div class="bksw" role="navigation" aria-label="Choose a book">` + BOOKS.books.map(b => {
-          const isCur = b.id === BOOK;
-          const badgeTxt = isCur ? 'Reading' : (b.badge || (b.chapters + ' chapters'));
-          return `<button type="button" class="bksw-row${isCur ? ' cur' : ''}" data-act="book" data-book="${esc(b.id)}"${isCur ? ' aria-current="true"' : ''}><span class="bksw-main"><span class="bksw-t">${esc(b.label)}</span><span class="bksw-s">${esc(b.span || '')}</span></span><span class="bksw-b">${esc(badgeTxt)}</span></button>`;
+          const sel = b.id === (bkViewing() ? BK.view : BOOK), here = b.id === BOOK;
+          const meta = Array.isArray(b.live) ? 'Ch ' + b.live.join(', ') : (b.chapters ? b.chapters + ' ch' : '');
+          return `<button type="button" class="bksw-row${sel ? ' cur' : ''}" data-act="book" data-book="${esc(b.id)}" aria-pressed="${sel}"${here ? ' aria-current="true"' : ''} aria-label="${esc(b.label)}${here ? ', reading now' : ''}">${BOOK_IC}<span class="bksw-t">${esc(b.title || b.label)}</span><span class="bksw-s">${esc(meta)}</span></button>`;
         }).join('') + `</div>`
       : '';
-    return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(STORY.book || 'Book One')}: ${esc(STORY.title)}</h2>` + swHtml +
+    const HS = bkViewing() ? BK.ob[BK.view] : STORY;
+    if (bkViewing()) return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(HS.book || '')}: ${esc(HS.title)}</h2>` + swHtml +
+      `<p class="yrs">Tap a chapter to open it on the map.</p><ul class="ix bkother" data-book="${esc(BK.view)}">` + bkOtherIndex() + `</ul></div>`;
+    return `<div class="bkpg idx"><div class="k">Index</div><h2>${esc(HS.book || 'Book One')}: ${esc(HS.title)}</h2>` + swHtml +
       `<p class="yrs">Tap a chapter to see its scenes, or turn to its page.</p>` + `<label class="skipi"><input type="checkbox" data-skipintro${SKIPI ? ' checked' : ''}> Skip chapter intros <small>start at the first scene</small></label><label class="skipi"><input type="checkbox" data-recaps${RECAPS ? ' checked' : ''}> Play 'The story so far' <small>a short recap before later chapters</small></label>` + `<ul class="ix">` +
       `<li class="bkintro"><div class="row"><button type="button" class="acc" data-act="acc" data-x="intro" aria-expanded="${io}" aria-controls="bkaccintro"><span class="cn" aria-hidden="true">✦</span><span class="ct">${esc(STORY.book || 'Book One')} intro<small>What this book is, before Chapter 1</small></span><span class="ar" aria-hidden="true">▾</span></button></div>` +
       `<div class="body" id="bkaccintro"${io ? '' : ' hidden'}><p>${esc(STORY.intro)}</p><p>${esc(STORY.perspective || '')}</p><button type="button" data-act="about">About The Long Map ›</button></div></li>` +
@@ -2186,7 +2207,7 @@ function bkGo(to, animate = true){
 }
 function bkOpen(from, page){
   if (BK.open) return;
-  BK.open = true; BK.from = from || document.activeElement; BK.exp = new Set();
+  BK.open = true; BK.from = from || document.activeElement; BK.exp = new Set(); BK.view = null;
   $('deep').hidden = true;
   if (PLAY && !PLAY.paused){ BK.resume = true; playPause(true); } else BK.resume = false;
   const el = $('bkwrap'), bk = $('bkbook'), cv = $('bkcover');
@@ -2252,6 +2273,9 @@ $('bkpages').addEventListener('click', e => {
   if (a === 'acc'){ const x = b.dataset.x, open = b.getAttribute('aria-expanded') !== 'true', body = $('bkacc' + x);
     b.setAttribute('aria-expanded', String(open)); if (body) body.hidden = !open; open ? BK.exp.add(x) : BK.exp.delete(x); return; }
   if (a === 'page') return bkGo(+b.dataset.p);
+  if (a === 'book') return bkSetView(b.dataset.book);   // only marks the book and lists its chapters; the map stays
+  if (a === 'gobook'){ const id = b.dataset.book; try { localStorage.setItem('tlm.lastbook', id); } catch(e){}
+    bkClose('nav'); location.assign(location.pathname + '?' + (id && id !== 'jews' ? 'book=' + encodeURIComponent(id) + '&' : '') + 'ch=' + (+b.dataset.ch || 1)); return; }
   if (a === 'about'){ bkClose('nav'); if (window.__intro) window.__intro.show(); return; }
   if (a === 'resume' && PLAY && k === cur){ bkClose(); return; }   // the film that was paused for the book goes on
   bkClose('nav');
@@ -2259,7 +2283,6 @@ $('bkpages').addEventListener('click', e => {
   else if (a === 'resume') bookPlay(k, null);
   else if (a === 'scene') bookPlay(k, b.dataset.r, +b.dataset.i);
   else if (a === 'read' || a === 'explore') bookShow(k, a);
-  else if (a === 'book') switchBook(b.dataset.book);
 });
 $('bkpages').addEventListener('change', e => { if (e.target.matches && e.target.matches('input[data-skipintro]')) setSkipIntro(e.target.checked); if (e.target.matches && e.target.matches('input[data-recaps]')) setRecaps(e.target.checked); });
 $('bkprev').onclick = e => { e.stopPropagation(); bkGo(BK.p - 1); };
