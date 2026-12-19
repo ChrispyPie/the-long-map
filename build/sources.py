@@ -483,7 +483,7 @@ S = {
  'exodus_pal': ('scholarship', 'Morris, B. (2004). The Birth of the Palestinian Refugee Problem Revisited. Cambridge: Cambridge University Press.', 'https://en.wikipedia.org/wiki/1948_Palestinian_expulsion_and_flight', 'search'),
  'stillman1991': ('scholarship', 'Stillman, N. A. (1991). The Jews of Arab Lands in Modern Times. Philadelphia: Jewish Publication Society.', 'https://en.wikipedia.org/wiki/Norman_Stillman', 'search'),
  'exodus_jew': ('scholarship', 'Aharoni, A. (2003) / Roumani, M. (2008) / UN & scholarly estimates of the Jewish exodus from Arab and Muslim countries, 1948–1970s.', 'https://en.wikipedia.org/wiki/Jewish_exodus_from_the_Muslim_world', 'search'),
- 'segev1986': ('scholarship', 'Segev, T. (1986). 1949: The First Israelis. New York: Free Press.', 'https://en.wikipedia.org/wiki/1949:_The_First_Israelis', 'search'),
+ 'segev1986': ('scholarship', 'Segev, T. (1986). 1949: The First Israelis. New York: Free Press.', 'https://archive.org/details/1949firstisraeli00sege', 'search'),
 
     # Chapters 23-24 (1950-1967) + shared Ch22 sources
     'lawofreturn': ('primary', 'The Law of Return, 5710–1950, passed by the Knesset on 5 July 1950.', 'https://en.wikipedia.org/wiki/Law_of_Return', 'search'),

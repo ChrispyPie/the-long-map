@@ -2,9 +2,9 @@
 
 People moving through time. The map is the stage. The story is the product.
 
-First chapter: about 1207 BC, from Greece to Persia. Israel is a people in the hills, named on Merneptah's stone, not a kingdom yet.
+**Live:** [thelongmap.com](https://thelongmap.com)
 
-Domain, once pointed here: thelongmap.com
+**Book One — Story of the Jews (Complete):** 28 interactive, narrated, source-based chapters from 1207 BC (the Merneptah Stele) to 2026. Every claim carries a source and certainty label.
 
 ## Sound
 
