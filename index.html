@@ -92,7 +92,8 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   body.terrain .river { stroke:#4f7896; stroke-width:1.3; stroke-opacity:.9; }
   .river.major { stroke-width:1.7; } body.terrain .river.major { stroke-width:1.9; stroke:#44708f; }
   .relief { pointer-events:none; } #tcredit[hidden] { display:none; }
-  body.terrain .zone { mix-blend-mode:multiply; } body.terrain .zone.hl { fill-opacity:.38; }
+  /* avoid mix-blend-mode on clipped SVG zones: Android Chrome GPU clips mix-blend-mode + url(#landclip) into shifting tiles when panning */
+  body.terrain .zone.hl { fill-opacity:.38; }
   .obj.ruin .inner { opacity:.6; } .obj.ruin .lab { font-style:italic; }   /* a place already gone by this chapter, named by it (js/app.js gone) */
   /* first load: a slowly turning compass rose on parchment until the land and the first relief tiles are in */
   .maploading { position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
@@ -104,7 +105,7 @@ try { var t = localStorage.getItem('tlm.textsize'); if (/^(s|m|l|xl)$/.test(t)) 
   .ml-pt { fill:#8a5a24; } .ml-pt2 { fill:#b8955f; } .ml-hub { fill:#f3e7c6; stroke:#7a5614; stroke-width:1; }
   @keyframes mlturn { to { transform:rotate(360deg); } } @keyframes mlfade { from { opacity:.55; } to { opacity:1; } }
   @media (prefers-reduced-motion: reduce){ .ml-rose, .maploading span { animation:none; } }
-  .zone { cursor:pointer; vector-effect:non-scaling-stroke; fill:#a8946c; stroke:#6e5c3a; }   /* a zone without its own colour: warm grey, never SVG's default black */
+  .zone { cursor:pointer; vector-effect:non-scaling-stroke; fill:#a8946c; stroke:#6e5c3a; fill-opacity:.28; stroke-width:1.6; }   /* a zone without its own colour: warm grey, never SVG's default black */
   /* area shapes stop at the coast (js/app.js landClip): hand-drawn outlines often reach a little into the sea */
   #map path.zone, #map path.israel, #map path.halo { clip-path:url(#landclip); }
   .zone.sure { fill-opacity:.28; stroke-width:1.6; }

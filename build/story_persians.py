@@ -85,7 +85,7 @@ ERA_2700 = {
         "features": [
             {"type": "Feature", "properties": {"zone": "babylon", "certainty": "unsure", "part": "Lower Mesopotamia (Sumer / Akkad / Babylonia — western neighbour of Elam)"}, "geometry": {"type": "Polygon", "coordinates": [BABYLON_EARLY_RING]}},
             {"type": "Feature", "properties": {"zone": "assyria", "certainty": "unsure", "part": "Assyria on the upper Tigris (later sacks Susa in 647 BC)"}, "geometry": {"type": "Polygon", "coordinates": [ASSYRIA_RING]}},
-            {"type": "Feature", "properties": {"zone": "elam", "certainty": "core", "kingdom": True, "part": "Kingdom of Elam — lowland Susa and highland Anshan in Fars (c. 2700–647 BC)"}, "geometry": {"type": "Polygon", "coordinates": [ELAM_GREATER_RING]}},
+            {"type": "Feature", "properties": {"zone": "elam", "certainty": "sure", "kingdom": True, "part": "Kingdom of Elam — lowland Susa and highland Anshan in Fars (c. 2700–647 BC)"}, "geometry": {"type": "Polygon", "coordinates": [ELAM_GREATER_RING]}},
         ],
     },
     "zoneObjects": {
@@ -220,7 +220,7 @@ ERA_1000 = {
             {"type": "Feature", "properties": {"zone": "assyria", "certainty": "unsure", "part": "Neo-Assyrian Empire centred on Nineveh (raids Parsua & Madai from 844 BC; falls 612 BC)"}, "geometry": {"type": "Polygon", "coordinates": [ASSYRIA_RING]}},
             {"type": "Feature", "properties": {"zone": "babylon", "certainty": "unsure", "part": "Babylonia on the Euphrates (allies with Media against Nineveh in 612 BC)"}, "geometry": {"type": "Polygon", "coordinates": [BABYLON_EARLY_RING]}},
             {"type": "Feature", "properties": {"zone": "lydia", "certainty": "unsure", "part": "Kingdom of Lydia in western Anatolia (clashes with Media at the Halys in 585 BC)"}, "geometry": {"type": "Polygon", "coordinates": [LYDIA_RING]}},
-            {"type": "Feature", "properties": {"zone": "media", "certainty": "core", "kingdom": True, "part": "Media around Ecbatana — highland Iranian confederation rising into an empire"}, "geometry": {"type": "Polygon", "coordinates": [MEDIA_RING]}},
+            {"type": "Feature", "properties": {"zone": "media", "certainty": "sure", "kingdom": True, "part": "Media around Ecbatana — highland Iranian confederation rising into an empire"}, "geometry": {"type": "Polygon", "coordinates": [MEDIA_RING]}},
             {"type": "Feature", "properties": {"zone": "persia", "certainty": "unsure", "part": "Early Persian heartland in Fars around Anshan"}, "geometry": {"type": "Polygon", "coordinates": [PERSIA_RING]}},
         ],
     },
@@ -376,7 +376,7 @@ ERA_550 = {
             {"type": "Feature", "properties": {"zone": "lydia", "certainty": "unsure", "part": "Kingdom of Lydia under Croesus in western Anatolia (approximate borders)"}, "geometry": {"type": "Polygon", "coordinates": [LYDIA_RING]}},
             {"type": "Feature", "properties": {"zone": "media", "certainty": "unsure", "part": "Media around Ecbatana — Astyages's highland realm (borders uncertain)"}, "geometry": {"type": "Polygon", "coordinates": [MEDIA_RING]}},
             {"type": "Feature", "properties": {"zone": "elam", "certainty": "unsure", "part": "Elam around Susa, ancient lowland neighbour of Persia (borders uncertain)"}, "geometry": {"type": "Polygon", "coordinates": [ELAM_RING]}},
-            {"type": "Feature", "properties": {"zone": "persia", "certainty": "core", "kingdom": True, "part": "Parsa (Persia) around Anshan and Pasargadae — homeland of Cyrus II"}, "geometry": {"type": "Polygon", "coordinates": [PERSIA_RING]}},
+            {"type": "Feature", "properties": {"zone": "persia", "certainty": "sure", "kingdom": True, "part": "Parsa (Persia) around Anshan and Pasargadae — homeland of Cyrus II"}, "geometry": {"type": "Polygon", "coordinates": [PERSIA_RING]}},
         ],
     },
     "zoneObjects": {
