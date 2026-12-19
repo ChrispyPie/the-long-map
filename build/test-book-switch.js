@@ -26,7 +26,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       parts: __app.parts().length,
       ref: __app.reportNow ? true : false,
     }));
-    ok(name + ' / loads Book One (jews, 28 chapters)', b1.bookId === 'jews' && b1.sbook === 'Book One' && b1.stitle === 'Story of the Jews' && b1.parts === 28);
+    ok(name + ' / loads Book One (jews, 28 chapters)', b1.bookId === 'jews' && b1.sbook === 'Book I' && b1.stitle === 'Story of the Jews' && b1.parts === 28);
 
     // 2. ?ch=1 without ?book= still loads Book One & keeps clean ?ch=1 share URL
     await p.goto(base + '?ch=1', { waitUntil: 'networkidle' });
@@ -68,7 +68,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     const pv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, sbook: document.getElementById('sbook').textContent,
       sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book, h2: document.querySelector('#bkpage h2').textContent,
       first: document.querySelector('#bkpage [data-act="gobook"] .ct').textContent, n: document.querySelectorAll('#bkpage ul.ix > li').length, nextDis: document.getElementById('bknext').disabled }));
-    ok(name + ' Book Two tap keeps drawer open, selected, lists its chapters, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book One' && pv.sel === 'persians' && pv.h2 === 'Book Two: Story of the Persians' && /Cyrus the Great/.test(pv.first) && pv.n === 2 && pv.nextDis);
+    ok(name + ' Book Two tap keeps drawer open, selected, lists its chapters, URL/map unchanged', pv.open && pv.url === url0 && pv.bookId === 'jews' && pv.sbook === 'Book I' && pv.sel === 'persians' && pv.h2 === 'Book Two: Story of the Persians' && /Cyrus the Great/.test(pv.first) && pv.n === 2 && pv.nextDis);
     await p.click('#bknext', { force: true }).catch(() => {});
     ok(name + ' page turn while previewing never mixes books', await p.evaluate(() => !!document.querySelector('#bkpage ul.bkother') && !document.querySelector('#bkpage [data-act="acc"]')));
     // tapping Book One again goes back to its own index
@@ -80,7 +80,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       p.waitForNavigation({ waitUntil: 'networkidle' }),
       p.click('#bkpage [data-act="gobook"][data-ch="1"]')
     ]);
-    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book Two' && document.querySelectorAll('path.zone').length >= 5, { timeout: 10000 });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && document.querySelectorAll('path.zone').length >= 5, { timeout: 10000 });
     await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
     const b2 = await p.evaluate(() => ({
       url: location.search,
@@ -90,11 +90,11 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
       zones: [...document.querySelectorAll('path.zone')].map(e => e.dataset.zone || e.getAttribute('class')),
       parts: __app.parts().length,
     }));
-    ok(name + ' switched to Book Two (persians, 550 BC)', b2.bookId === 'persians' && b2.sbook === 'Book Two' && b2.stitle === 'Story of the Persians' && b2.parts === 1 && b2.zones.length >= 5);
+    ok(name + ' switched to Book Two (persians, 550 BC)', b2.bookId === 'persians' && b2.sbook === 'Book II' && b2.stitle === 'Story of the Persians' && b2.parts === 1 && b2.zones.length >= 5);
 
     // 5. Direct ?book=persians&ch=1 deep link + play intro, play, quick + verify all 9 vignettes & sources popup
     await p.goto(base + '?book=persians&ch=1', { waitUntil: 'networkidle' });
-    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book Two' && __app.cur >= 0, { timeout: 10000 });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book II' && __app.cur >= 0, { timeout: 10000 });
     await p.evaluate(() => { const i = document.getElementById('intro'); if (i) i.hidden = true; });
 
     // Start intro reel
@@ -161,7 +161,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     const rv = await p.evaluate(() => ({ open: !document.getElementById('bkwrap').hidden, url: location.href, bookId: __app.bookId, h2: document.querySelector('#bkpage h2').textContent, n: document.querySelectorAll('#bkpage [data-act="gobook"]').length, sel: document.querySelector('#bkpage .bksw-row.cur').dataset.book }));
     ok(name + ' from Book Two: Book One tap stays open and lists 28 chapters', rv.open && rv.url === url2 && rv.bookId === 'persians' && rv.sel === 'jews' && /^Book One: Story of the Jews$/.test(rv.h2) && rv.n === 28);
     await p.click('#bkx'); await p.waitForTimeout(700);
-    ok(name + ' closing the drawer without a chapter keeps Book Two', await p.evaluate(() => __app.bookId === 'persians' && document.getElementById('sbook').textContent === 'Book Two'));
+    ok(name + ' closing the drawer without a chapter keeps Book Two', await p.evaluate(() => __app.bookId === 'persians' && document.getElementById('sbook').textContent === 'Book II'));
     await p.click('#bookpill');
     await p.click('#bkpage .bksw-row[data-book="jews"]');
     await p.waitForSelector('#bkpage [data-act="gobook"][data-ch="28"]');
@@ -171,7 +171,7 @@ const base = (process.argv[2] || 'http://127.0.0.1:8941/').replace(/\/?$/, '/');
     ]);
     await p.waitForFunction(() => { try { return __app.bookId === 'jews' && __app.parts().length === 28 && __app.cur === __app.parts()[27].k; } catch(e){ return false; } }, { timeout: 15000 });
     ok(name + ' Book One chapter 28 opens from the preview', true);
-    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book One', { timeout: 10000 });
+    await p.waitForFunction(() => document.getElementById('sbook').textContent === 'Book I', { timeout: 10000 });
     const back = await p.evaluate(() => ({
       bookId: __app.bookId,
       jewsDone: localStorage.getItem('tlm.done.jews.-1207'),

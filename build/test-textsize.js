@@ -53,18 +53,22 @@ const SIZES = {s: .9, m: 1, l: 1.2, xl: 1.4};
         await tap('#begin'); await p.waitForTimeout(3800);
         f = await fit(p);
         ok(n + ' map page: no sideways scroll ' + JSON.stringify(f), f.sw <= f.W && f.iw === vw && !f.wide.length);
-        const hs = await p.evaluate(() => { const g = document.querySelector('header > .ts'), q = g.getBoundingClientRect(); return {shown: q.width > 0 && q.top >= 0 && q.right <= innerWidth + .5, pressed: g.querySelector('[aria-pressed="true"]').dataset.ts,
+        // the header selector lives in Settings (gear, top-right): closed it takes no room, the gear opens it
+        ok(n + ' settings closed by default, gear in the header', await p.evaluate(() => document.getElementById('setpop').hidden && document.getElementById('setbtn').getBoundingClientRect().width > 0));
+        await tap('#setbtn'); await p.waitForTimeout(150);
+        const hs = await p.evaluate(() => { const g = document.querySelector('#setpop .ts'), q = g.getBoundingClientRect(); return {shown: q.width > 0 && q.top >= 0 && q.right <= innerWidth + .5, pressed: g.querySelector('[aria-pressed="true"]').dataset.ts,
           ev: parseFloat(getComputedStyle(document.querySelector('#ev p, #ev .txt, #ev')).fontSize)}; });
         ok(n + ' header selector shown, same size pressed ' + JSON.stringify(hs), hs.shown && hs.pressed === ts);
         // 3) change size from the header, persists across reload (only on one size per view to keep it quick)
         if (ts === 'm'){
-          await p.evaluate(() => document.querySelector('header > .ts').scrollIntoView({block: 'center'}));
-          await tap('header > .ts button[data-ts="l"]'); await p.waitForTimeout(200);
+          await p.evaluate(() => document.querySelector('#setpop .ts').scrollIntoView({block: 'center'}));
+          await tap('#setpop .ts button[data-ts="l"]'); await p.waitForTimeout(200);
           const c = await p.evaluate(() => ({ts: document.documentElement.getAttribute('data-ts'), ls: localStorage.getItem('tlm.textsize'), both: [...document.querySelectorAll('.ts button[aria-pressed="true"]')].map(x => x.dataset.ts).join()}));
           ok(n + ' tapping A+ sets large, saved, both selectors in sync ' + JSON.stringify(c), c.ts === 'l' && c.ls === 'l' && c.both === 'l,l');
           await p.reload({waitUntil: 'networkidle'}); await p.waitForTimeout(500);
           ok(n + ' size remembered after reload', await p.evaluate(() => document.documentElement.getAttribute('data-ts') === 'l' && getComputedStyle(document.documentElement).getPropertyValue('--ts').trim() === '1.2'));
-          await tap('header > .ts button[data-ts="m"]'); await p.waitForTimeout(150);
+          await tap('#setbtn'); await p.waitForTimeout(150);
+          await tap('#setpop .ts button[data-ts="m"]'); await p.waitForTimeout(150);
           ok(n + ' back to normal removes the attribute', await p.evaluate(() => !document.documentElement.hasAttribute('data-ts') && localStorage.getItem('tlm.textsize') === 'm'));
         }
         // 4) film at the largest size: subtitles bigger, inside the picture, not under the controls; tap does not pause
