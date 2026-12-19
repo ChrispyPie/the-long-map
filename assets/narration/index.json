@@ -7990,5 +7990,389 @@
   "assets/narration/jews-930-recap-07.mp3": {
     "ms": 11128,
     "sha": "a3dbf5a357eb"
+  },
+  "assets/narration/jews-2000-in-01.mp3": {
+    "ms": 7967,
+    "sha": "7f6242f33871"
+  },
+  "assets/narration/jews-2000-in-02.mp3": {
+    "ms": 14472,
+    "sha": "75bfc40f1b8d"
+  },
+  "assets/narration/jews-2000-in-03.mp3": {
+    "ms": 9639,
+    "sha": "694ffecdf244"
+  },
+  "assets/narration/jews-2000-in-04.mp3": {
+    "ms": 14655,
+    "sha": "3c506a36f7e1"
+  },
+  "assets/narration/jews-2000-in-05.mp3": {
+    "ms": 13244,
+    "sha": "e748f0e1df6a"
+  },
+  "assets/narration/jews-2000-in-06.mp3": {
+    "ms": 11807,
+    "sha": "706477657881"
+  },
+  "assets/narration/jews-2000-in-07.mp3": {
+    "ms": 8882,
+    "sha": "a681ec21541d"
+  },
+  "assets/narration/jews-2000-in-08.mp3": {
+    "ms": 4023,
+    "sha": "cb4811af21d7"
+  },
+  "assets/narration/jews-2000-play-01.mp3": {
+    "ms": 15020,
+    "sha": "71e461b2afd8"
+  },
+  "assets/narration/jews-2000-play-02.mp3": {
+    "ms": 16640,
+    "sha": "649ac50e92c2"
+  },
+  "assets/narration/jews-2000-play-03.mp3": {
+    "ms": 16640,
+    "sha": "3dabcdde5161"
+  },
+  "assets/narration/jews-2000-play-04.mp3": {
+    "ms": 12147,
+    "sha": "7b058fb60516"
+  },
+  "assets/narration/jews-2000-play-05.mp3": {
+    "ms": 17476,
+    "sha": "92f6f7218341"
+  },
+  "assets/narration/jews-2000-play-06.mp3": {
+    "ms": 17398,
+    "sha": "6cb5fcdeffed"
+  },
+  "assets/narration/jews-2000-play-07.mp3": {
+    "ms": 18181,
+    "sha": "ff2a788e6123"
+  },
+  "assets/narration/jews-2000-play-08.mp3": {
+    "ms": 13166,
+    "sha": "35351ed1ec56"
+  },
+  "assets/narration/jews-2000-play-09.mp3": {
+    "ms": 17006,
+    "sha": "bd6c921aad50"
+  },
+  "assets/narration/jews-2000-play-10.mp3": {
+    "ms": 14890,
+    "sha": "56292d6d33cf"
+  },
+  "assets/narration/jews-2000-play-11.mp3": {
+    "ms": 18181,
+    "sha": "2a4db3fe3f3c"
+  },
+  "assets/narration/jews-2000-play-12.mp3": {
+    "ms": 14472,
+    "sha": "b89a8a91eac9"
+  },
+  "assets/narration/jews-2000-play-13.mp3": {
+    "ms": 16771,
+    "sha": "dd79ce32d4c7"
+  },
+  "assets/narration/jews-2000-play-14.mp3": {
+    "ms": 16170,
+    "sha": "7171f709855e"
+  },
+  "assets/narration/jews-2000-play-15.mp3": {
+    "ms": 14916,
+    "sha": "7f8e9ecd49a6"
+  },
+  "assets/narration/jews-2000-play-16.mp3": {
+    "ms": 15334,
+    "sha": "27733739e544"
+  },
+  "assets/narration/jews-2000-play-17.mp3": {
+    "ms": 12513,
+    "sha": "997f173c4452"
+  },
+  "assets/narration/jews-2000-play-18.mp3": {
+    "ms": 11624,
+    "sha": "1f0c993191c0"
+  },
+  "assets/narration/jews-2000-quick-01.mp3": {
+    "ms": 2482,
+    "sha": "446bc915c62b"
+  },
+  "assets/narration/jews-2000-quick-02.mp3": {
+    "ms": 13767,
+    "sha": "71e461b2afd8"
+  },
+  "assets/narration/jews-2000-quick-03.mp3": {
+    "ms": 16823,
+    "sha": "3dabcdde5161"
+  },
+  "assets/narration/jews-2000-quick-04.mp3": {
+    "ms": 18834,
+    "sha": "92f6f7218341"
+  },
+  "assets/narration/jews-2000-quick-05.mp3": {
+    "ms": 17006,
+    "sha": "6cb5fcdeffed"
+  },
+  "assets/narration/jews-2000-quick-06.mp3": {
+    "ms": 13113,
+    "sha": "35351ed1ec56"
+  },
+  "assets/narration/jews-2000-quick-07.mp3": {
+    "ms": 15073,
+    "sha": "56292d6d33cf"
+  },
+  "assets/narration/jews-2000-quick-08.mp3": {
+    "ms": 17842,
+    "sha": "2a4db3fe3f3c"
+  },
+  "assets/narration/jews-2000-quick-09.mp3": {
+    "ms": 15726,
+    "sha": "b89a8a91eac9"
+  },
+  "assets/narration/jews-2000-quick-10.mp3": {
+    "ms": 15020,
+    "sha": "7f8e9ecd49a6"
+  },
+  "assets/narration/jews-2000-quick-11.mp3": {
+    "ms": 11964,
+    "sha": "1f0c993191c0"
+  },
+  "assets/narration/jews-2000-recap-01.mp3": {
+    "ms": 1541,
+    "sha": "02a92f08f25e"
+  },
+  "assets/narration/jews-2000-recap-02.mp3": {
+    "ms": 17058,
+    "sha": "47faa6b288d3"
+  },
+  "assets/narration/jews-2000-recap-03.mp3": {
+    "ms": 15438,
+    "sha": "c1cd7c23c93a"
+  },
+  "assets/narration/jews-2000-recap-04.mp3": {
+    "ms": 10919,
+    "sha": "6a997117df98"
+  },
+  "assets/narration/jews-2000-recap-05.mp3": {
+    "ms": 8751,
+    "sha": "454be71e210f"
+  },
+  "assets/narration/jews-2000-recap-06.mp3": {
+    "ms": 9038,
+    "sha": "c966f1846609"
+  },
+  "assets/narration/jews-2000-recap-07.mp3": {
+    "ms": 13349,
+    "sha": "ec7ba2a83486"
+  },
+  "assets/narration/jews-2000-recap-08.mp3": {
+    "ms": 14132,
+    "sha": "f645195b6711"
+  },
+  "assets/narration/jews-2000-recap-09.mp3": {
+    "ms": 18730,
+    "sha": "76deb8e01f81"
+  },
+  "assets/narration/jews-2000-recap-10.mp3": {
+    "ms": 17842,
+    "sha": "b4c6227d46ca"
+  },
+  "assets/narration/jews-2023-in-01.mp3": {
+    "ms": 5695,
+    "sha": "886cdc134f78"
+  },
+  "assets/narration/jews-2023-in-02.mp3": {
+    "ms": 13113,
+    "sha": "1f6268299209"
+  },
+  "assets/narration/jews-2023-in-03.mp3": {
+    "ms": 8882,
+    "sha": "2da6f93a7488"
+  },
+  "assets/narration/jews-2023-in-04.mp3": {
+    "ms": 11729,
+    "sha": "463aa59c3011"
+  },
+  "assets/narration/jews-2023-in-05.mp3": {
+    "ms": 15020,
+    "sha": "6e2721df1d6e"
+  },
+  "assets/narration/jews-2023-in-06.mp3": {
+    "ms": 13009,
+    "sha": "8f846d53ae2d"
+  },
+  "assets/narration/jews-2023-in-07.mp3": {
+    "ms": 7367,
+    "sha": "c95bb42c9a33"
+  },
+  "assets/narration/jews-2023-in-08.mp3": {
+    "ms": 4206,
+    "sha": "cb4811af21d7"
+  },
+  "assets/narration/jews-2023-play-01.mp3": {
+    "ms": 14002,
+    "sha": "6bdc636b95a4"
+  },
+  "assets/narration/jews-2023-play-02.mp3": {
+    "ms": 14968,
+    "sha": "180d1b853dcf"
+  },
+  "assets/narration/jews-2023-play-03.mp3": {
+    "ms": 12643,
+    "sha": "d54d0334ee6c"
+  },
+  "assets/narration/jews-2023-play-04.mp3": {
+    "ms": 15334,
+    "sha": "ccf407bbae20"
+  },
+  "assets/narration/jews-2023-play-05.mp3": {
+    "ms": 11912,
+    "sha": "109178573262"
+  },
+  "assets/narration/jews-2023-play-06.mp3": {
+    "ms": 11912,
+    "sha": "adb58f3af5f5"
+  },
+  "assets/narration/jews-2023-play-07.mp3": {
+    "ms": 13584,
+    "sha": "8dda5263664f"
+  },
+  "assets/narration/jews-2023-play-08.mp3": {
+    "ms": 15726,
+    "sha": "fec80f08c060"
+  },
+  "assets/narration/jews-2023-play-09.mp3": {
+    "ms": 11128,
+    "sha": "19d0772b1d30"
+  },
+  "assets/narration/jews-2023-play-10.mp3": {
+    "ms": 15987,
+    "sha": "a4d889d9100c"
+  },
+  "assets/narration/jews-2023-play-11.mp3": {
+    "ms": 15987,
+    "sha": "cc26c102033a"
+  },
+  "assets/narration/jews-2023-play-12.mp3": {
+    "ms": 17998,
+    "sha": "69639610003b"
+  },
+  "assets/narration/jews-2023-play-13.mp3": {
+    "ms": 16274,
+    "sha": "8fc889401d62"
+  },
+  "assets/narration/jews-2023-play-14.mp3": {
+    "ms": 15073,
+    "sha": "aeda9253d2dd"
+  },
+  "assets/narration/jews-2023-play-15.mp3": {
+    "ms": 16457,
+    "sha": "e491a4bd3974"
+  },
+  "assets/narration/jews-2023-play-16.mp3": {
+    "ms": 12095,
+    "sha": "b91bec4745c4"
+  },
+  "assets/narration/jews-2023-play-17.mp3": {
+    "ms": 14968,
+    "sha": "d499239effa1"
+  },
+  "assets/narration/jews-2023-play-18.mp3": {
+    "ms": 13949,
+    "sha": "cd9580af7c35"
+  },
+  "assets/narration/jews-2023-play-19.mp3": {
+    "ms": 13845,
+    "sha": "392a2237dd51"
+  },
+  "assets/narration/jews-2023-quick-01.mp3": {
+    "ms": 2429,
+    "sha": "26847224d2a1"
+  },
+  "assets/narration/jews-2023-quick-02.mp3": {
+    "ms": 12983,
+    "sha": "6bdc636b95a4"
+  },
+  "assets/narration/jews-2023-quick-03.mp3": {
+    "ms": 11546,
+    "sha": "d54d0334ee6c"
+  },
+  "assets/narration/jews-2023-quick-04.mp3": {
+    "ms": 12278,
+    "sha": "109178573262"
+  },
+  "assets/narration/jews-2023-quick-05.mp3": {
+    "ms": 13009,
+    "sha": "8dda5263664f"
+  },
+  "assets/narration/jews-2023-quick-06.mp3": {
+    "ms": 14916,
+    "sha": "a4d889d9100c"
+  },
+  "assets/narration/jews-2023-quick-07.mp3": {
+    "ms": 19487,
+    "sha": "69639610003b"
+  },
+  "assets/narration/jews-2023-quick-08.mp3": {
+    "ms": 16823,
+    "sha": "aeda9253d2dd"
+  },
+  "assets/narration/jews-2023-quick-09.mp3": {
+    "ms": 15856,
+    "sha": "e491a4bd3974"
+  },
+  "assets/narration/jews-2023-quick-10.mp3": {
+    "ms": 12513,
+    "sha": "b91bec4745c4"
+  },
+  "assets/narration/jews-2023-quick-11.mp3": {
+    "ms": 12408,
+    "sha": "392a2237dd51"
+  },
+  "assets/narration/jews-2023-recap-01.mp3": {
+    "ms": 1541,
+    "sha": "02a92f08f25e"
+  },
+  "assets/narration/jews-2023-recap-02.mp3": {
+    "ms": 17763,
+    "sha": "47faa6b288d3"
+  },
+  "assets/narration/jews-2023-recap-03.mp3": {
+    "ms": 15020,
+    "sha": "c1cd7c23c93a"
+  },
+  "assets/narration/jews-2023-recap-04.mp3": {
+    "ms": 12042,
+    "sha": "6a997117df98"
+  },
+  "assets/narration/jews-2023-recap-05.mp3": {
+    "ms": 9639,
+    "sha": "454be71e210f"
+  },
+  "assets/narration/jews-2023-recap-06.mp3": {
+    "ms": 8516,
+    "sha": "c966f1846609"
+  },
+  "assets/narration/jews-2023-recap-07.mp3": {
+    "ms": 14968,
+    "sha": "ec7ba2a83486"
+  },
+  "assets/narration/jews-2023-recap-08.mp3": {
+    "ms": 14916,
+    "sha": "f645195b6711"
+  },
+  "assets/narration/jews-2023-recap-09.mp3": {
+    "ms": 19853,
+    "sha": "76deb8e01f81"
+  },
+  "assets/narration/jews-2023-recap-10.mp3": {
+    "ms": 17162,
+    "sha": "b4c6227d46ca"
+  },
+  "assets/narration/jews-2023-recap-11.mp3": {
+    "ms": 18913,
+    "sha": "8aa3b1c7ebd2"
   }
 }

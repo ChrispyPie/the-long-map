@@ -24,6 +24,8 @@ import narration_jews_1950 as NAR1950
 import narration_jews_1967 as NAR1967
 import narration_jews_1973 as NAR1973
 import narration_jews_1982 as NAR1982
+import narration_jews_2000 as NAR2000
+import narration_jews_2023 as NAR2023
 A,D,T = "attested","disputed","tradition"
 STORY = {
  "id":"jews","title":"Story of the Jews","site":"The Long Map",
@@ -87,10 +89,10 @@ STORY = {
    "years":"1973–1979","summary":"On Yom Kippur 1973 Egypt and Syria launch a two-front surprise attack. After desperate battles on the Golan and across the Suez Canal, the trauma reshapes Israeli politics and opens the road to Anwar Sadat's visit to Jerusalem, Camp David, and the 1979 Egypt–Israel Peace Treaty."},
   {"year":1982,"label":"1982","title":"Lebanon, Aliyah Waves, and Oslo","era":"data/eras/1982ad.json","file":"data/stories/jews/1982ad.json",
    "years":"1982–2000","summary":"Israel fights in Lebanon, rescues Ethiopian Jews in Operations Moses and Solomon, absorbs one million post-Soviet immigrants, faces the First Intifada and Gulf War Scuds, signs the Oslo Accords and peace with Jordan, and mourns Yitzhak Rabin before Camp David 2000 breaks down."},
-  {"year":2000,"label":"2000","title":"Second Intifada and Abraham Accords",
-   "summary":"Coming soon. The Second Intifada, Gaza, high-tech growth, and the 2020 Abraham Accords.",
-   "soon":{"title":"Second Intifada and Abraham Accords","text":"Next chapter coming soon. After Camp David collapses in 2000, the Second Intifada erupts, Israel withdraws from Gaza in 2005, and in 2020 signs the historic Abraham Accords with Arab states.",
-     "hl":["jerusalem","telaviv","gaza"],"focus":{"c":[35.0,31.8],"k":5}}}]
+  {"year":2000,"label":"2000","title":"Second Intifada, Gaza, and the Abraham Accords","era":"data/eras/2000ad.json","file":"data/stories/jews/2000ad.json",
+   "years":"2000–2020","summary":"The Second Intifada shatters the Oslo hopes. Israel leaves Gaza unilaterally in 2005, fights Hezbollah in 2006 and Hamas behind Iron Dome, builds a booming high-tech economy, sees the US Embassy move to Jerusalem, and signs the 2020 Abraham Accords with four Arab nations."},
+  {"year":2023,"label":"2023","title":"October 7 and Where the Story Stands","era":"data/eras/2023ad.json","file":"data/stories/jews/2023ad.json",
+   "years":"2023–2026","summary":"On 7 October 2023 Hamas launches the deadliest attack in Israel's history, triggering a devastating war in Gaza and a multi-front regional conflict with Hezbollah, the Houthis, and Iran. Book One closes looking back across 3,200 years from the Merneptah Stele to modern Jerusalem."}]
 }
 STOP = {
  "story":"jews","year":-1207,"label":"1207 BC","title":"Israel is named",
@@ -1771,3 +1773,120 @@ STOP1982 = {
 }
 STOP1982["quick"] = {"title":"Chapter 26 in brief","ambient":"desert","beats":NAR1982.clean(NAR1982.QUICK)}
 STOP1982["recap"] = {"title":"The story so far","ambient":"desert","beats":_RECAP.RECAPS[1982]}
+
+STOP2000 = {
+ "story":"jews","year":2000,"label":"2000","title":"Second Intifada, Gaza, and the Abraham Accords",
+ "keyObjects":["jerusalem","telaviv","gaza","sderot","beirut","haifa","abudhabi","manama","rabat","khartoum"],
+ "transitionIn":{"text":"2000. After Camp David fails, two turbulent decades bring the Second Intifada, Gaza disengagement, Iron Dome, a high-tech boom, and the 2020 Abraham Accords.",
+   "title":"2000: Second Intifada, Gaza, and the Abraham Accords","ambient":"desert","beats":NAR2000.clean(NAR2000.INTRO_BEATS)},
+ "transitionOut":{"to":2023,"text":"Next: October 7 and Where the Story Stands."},
+ "events":[
+  {"id":"intifada2","kicker":"2000–2005","title":"The Second Intifada & Security Barrier","date":"2000–2005","cert":D,
+   "text":"Following the Camp David breakdown and Ariel Sharon's Temple Mount visit in September 2000, over 100 Palestinian suicide bombings hit Israeli cities. Israel launched Operation Defensive Shield (2002) and built a West Bank security barrier; ~1,000 Israelis and ~3,000–3,300 Palestinians died.",
+   "why":"Shattered the Oslo peace consensus and reshaped Israeli security doctrine.",
+   "claims":[["Second Intifada origins, casualty breakdown, and the security barrier's legality remain disputed.",D,["intifada2","barrier2002"]]],
+   "src":["intifada2","barrier2002"],"objects":["jerusalem","telaviv","gaza","hebron"],"focus":{"c":[35.1,31.8],"k":6},"hl":["jerusalem","telaviv"]},
+  {"id":"disengagement05","kicker":"August 2005","title":"Unilateral Disengagement from Gaza","date":"2005","cert":A,
+   "text":"Prime Minister Ariel Sharon evacuated all 21 Israeli settlements (~8,500 residents) and every IDF base from the Gaza Strip, plus four settlements in the northern West Bank, ending 38 years of permanent Israeli presence inside Gaza.",
+   "why":"A watershed unilateral withdrawal intended to separate Israel from Gaza's population.",
+   "claims":[["Evacuation of all 21 Gaza settlements and IDF withdrawal in August 2005.",A,["disengagement2005"]]],
+   "src":["disengagement2005"],"objects":["gaza","sderot"],"focus":{"c":[34.5,31.45],"k":7},"hl":["gaza","sderot"]},
+  {"id":"lebanon06","kicker":"July–August 2006","title":"The Second Lebanon War","date":"2006","cert":D,
+   "text":"After Hezbollah raided across the border, killing eight Israeli soldiers and abducting two, 34 days of war followed. Nearly 4,000 rockets struck northern Israel while Israeli air strikes devastated Lebanese infrastructure; ~1,100–1,300 Lebanese and ~165 Israelis died before UNSCR 1701.",
+   "why":"Established 17 years of tense deterrence on the northern border while Hezbollah rebuilt its arsenal.",
+   "claims":[["Second Lebanon War (12 July – 14 August 2006) and UNSCR 1701 ceasefire.",D,["lebanon2006"]]],
+   "src":["lebanon2006"],"objects":["beirut","haifa"],"focus":{"c":[35.55,33.20],"k":6},"hl":["beirut","haifa"]},
+  {"id":"hamas07","kicker":"2006–2007","title":"Hamas Takeover of Gaza & Blockade","date":"2006–2007","cert":D,
+   "text":"After winning Palestinian parliamentary elections in 2006, Hamas violently seized control of Gaza from Fatah in June 2007. Israel and Egypt imposed a land, sea, and air blockade that Israel called essential security and critics called collective punishment.",
+   "why":"Split Palestinian governance between Gaza and the West Bank and set the stage for recurring wars.",
+   "claims":[["Hamas June 2007 takeover of Gaza and the competing security vs. humanitarian accounts of the blockade.",D,["hamas2007"]]],
+   "src":["hamas2007"],"objects":["gaza","sderot"],"focus":{"c":[34.5,31.45],"k":7},"hl":["gaza"]},
+  {"id":"irondome11","kicker":"2008–2014","title":"Iron Dome & Recurring Gaza Conflicts","date":"2008–2014","cert":D,
+   "text":"Deployed in 2011, Israel's Iron Dome intercepted thousands of short-range rockets. Still, major Gaza conflicts erupted in 2008–09, 2012, and the 50-day 2014 war, leaving heavy Palestinian civilian tolls and traumatized Israeli border towns.",
+   "why":"Iron Dome transformed Israeli civil defence without resolving the underlying conflict with Hamas.",
+   "claims":[["Iron Dome deployment (2011) and disputed casualty breakdowns in the 2008–2014 Gaza wars.",D,["irondome","gaza2014"]]],
+   "src":["irondome","gaza2014"],"objects":["sderot","gaza","telaviv"],"focus":{"c":[34.6,31.5],"k":7},"hl":["sderot","gaza"]},
+  {"id":"startupnation","kicker":"2000–2020","title":"'Start-up Nation' & Demographic Growth","date":"2000–2020","cert":A,
+   "text":"Powered by Soviet-era immigrants, university research, and military tech units, Israel became a world leader in software, medical devices, desalination, and offshore natural gas, while its population passed nine million (including ~2 million Arab citizens).",
+   "why":"Gave Israel unprecedented economic resilience and global technological influence.",
+   "claims":[["Growth of Israel's high-tech economy, desalination, offshore gas, and population past 9 million.",A,["startupnation"]]],
+   "src":["startupnation"],"objects":["telaviv","haifa","beersheba"],"focus":{"c":[34.8,32.08],"k":6},"hl":["telaviv","haifa"]},
+  {"id":"embassy18","kicker":"May 2018","title":"US Embassy Moves to Jerusalem","date":"2018","cert":D,
+   "text":"On 14 May 2018 the United States formally opened its embassy in Jerusalem after recognizing the city as Israel's capital — welcomed across Israel and condemned by Palestinian leaders amid deadly Gaza border protests.",
+   "why":"Broke decades of diplomatic convention over Jerusalem's status.",
+   "claims":[["US Embassy opening in Jerusalem (14 May 2018) and contrasting Israeli and Palestinian reactions.",D,["embassy2018"]]],
+   "src":["embassy2018"],"objects":["jerusalem","gaza"],"focus":{"c":[35.23,31.78],"k":7},"hl":["jerusalem"]},
+  {"id":"abraham20","kicker":"Sept–Dec 2020","title":"The Abraham Accords","date":"2020","cert":A,
+   "text":"Brokered by the United States, the UAE and Bahrain signed full normalization agreements with Israel at the White House on 15 September 2020, followed within months by Sudan and Morocco — opening direct flights, trade, and embassies.",
+   "why":"The broadest wave of Arab–Israeli diplomatic normalization since the 1979 Egypt treaty.",
+   "claims":[["Abraham Accords normalization agreements with the UAE, Bahrain, Sudan, and Morocco (2020).",A,["abraham2020"]]],
+   "src":["abraham2020"],"objects":["jerusalem","abudhabi","manama","rabat","khartoum"],"focus":{"c":[42.0,27.0],"k":3},"hl":["abudhabi","manama","rabat"]},
+ ],
+ "explore":{
+  "key":["jerusalem","telaviv","gaza","sderot","beirut","haifa","abudhabi","manama","rabat","khartoum"],
+  "text":"Open each key place on the map to read its fact box. Unexplored ones glow; explored ones get a check. Your progress is saved on this device."},
+ "play":{
+  "to":2023, "title":"From the Second Intifada to the Abraham Accords",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. Stop whenever you like: it remembers your chapter.",
+  "zoneObjects":{"egypt":"cairo","jordan":"rabbah","lebanon":"beirut","syria":"damascus"},
+  "ambient":"desert",
+  "beats":NAR2000.clean(NAR2000.PLAY)}
+}
+STOP2000["quick"] = {"title":"Chapter 27 in brief", "ambient":"desert", "beats":NAR2000.clean(NAR2000.QUICK)}
+STOP2000["recap"] = {"title":"The story so far", "ambient":"desert", "beats":_RECAP.RECAPS[2000]}
+
+STOP2023 = {
+ "story":"jews","year":2023,"label":"2023","title":"October 7 and Where the Story Stands",
+ "keyObjects":["reim","sderot","gaza","telaviv","jerusalem","beirut","sanaa","tehran"],
+ "transitionIn":{"text":"2023. The 7 October attack, the Gaza war, regional conflict with Hezbollah and Iran, and the closing reflection on 3,200 years of Jewish history — the final chapter of Book One.",
+   "title":"2023: October 7 and Where the Story Stands","ambient":"desert","beats":NAR2023.clean(NAR2023.INTRO_BEATS)},
+ "transitionOut":{"to":None,"text":"End of Book One: The Story of the Jews."},
+ "events":[
+  {"id":"oct7","kicker":"7 October 2023","title":"The Hamas-Led Attack","date":"2023","cert":A,
+   "text":"At 6:30 a.m. on Simchat Torah, thousands of Hamas-led gunmen breached the Gaza border under rocket fire, overrunning kibbutzim such as Be'eri and Kfar Aza, Sderot, and the Nova music festival. Nearly 1,200 Israelis and foreign nationals were killed and 251 taken hostage into Gaza.",
+   "why":"The deadliest single day for Jews since the Holocaust, shattering Israel's sense of security.",
+   "claims":[["7 October 2023 Hamas-led attack: ~1,200 killed and 251 taken hostage.",A,["oct7","hostages2023"]]],
+   "src":["oct7","hostages2023"],"objects":["reim","sderot","gaza"],"focus":{"c":[34.5,31.45],"k":7},"hl":["reim","sderot","gaza"]},
+  {"id":"hostages","kicker":"2023–2025","title":"Hostages Square & the Releases","date":"2023–2025","cert":A,
+   "text":"Families held an unbroken vigil at Tel Aviv's Hostages Square. Over 100 hostages were freed in November 2023, 33 more in early 2025, and the final 20 living hostages returned under the October 2025 ceasefire, while dozens died in captivity.",
+   "why":"Became the emotional heart of Israeli public life throughout the war.",
+   "claims":[["Hostage releases in Nov 2023, Jan–Feb 2025, and Oct 2025.",A,["hostages2023","gazapeace2025"]]],
+   "src":["hostages2023","gazapeace2025"],"objects":["telaviv","gaza"],"focus":{"c":[34.78,32.08],"k":7},"hl":["telaviv"]},
+  {"id":"gazawar","kicker":"2023–2026","title":"The Gaza War & Humanitarian Toll","date":"2023–2026","cert":D,
+   "text":"Israel's air and ground campaign to dismantle Hamas and its tunnel network devastated much of Gaza and displaced nearly its entire population. Gaza Health Ministry and UN figures report over 70,000 Palestinian deaths; Israel states Hamas embeds among civilians and disputes the combatant-to-civilian ratio.",
+   "why":"The longest and most destructive war in Gaza's history, sparking intense global debate.",
+   "claims":[["Gaza war casualty totals and combatant/civilian ratios remain contested.",D,["gazawar2023"]]],
+   "src":["gazawar2023"],"objects":["gaza","sderot"],"focus":{"c":[34.45,31.45],"k":7},"hl":["gaza"]},
+  {"id":"lebanon24","kicker":"2023–2024","title":"Northern Front & Hezbollah","date":"2023–2024","cert":A,
+   "text":"Hezbollah began firing rockets on 8 October 2023, displacing tens of thousands on both sides of the border. In autumn 2024 Israeli strikes killed leader Hassan Nasrallah and degraded Hezbollah's arsenal, leading to a November 2024 ceasefire.",
+   "why":"Dramatically altered the balance of power on Israel's northern border.",
+   "claims":[["Northern front escalation, killing of Hassan Nasrallah (Sept 2024), and Nov 2024 ceasefire.",A,["lebanon2024"]]],
+   "src":["lebanon2024"],"objects":["beirut","haifa"],"focus":{"c":[35.55,33.25],"k":6},"hl":["beirut","haifa"]},
+  {"id":"iran25","kicker":"2024–2025","title":"Houthis, Iran & the Twelve-Day War","date":"2024–2025","cert":A,
+   "text":"Yemen's Iran-backed Houthis attacked Red Sea shipping and fired missiles at Israel. Direct Iran–Israel strikes in 2024 escalated into the June 2025 Twelve-Day War, in which Israel and the United States struck Iranian nuclear and military sites while Iran fired ballistic missiles at Israeli cities.",
+   "why":"Brought the long shadow war between Israel and Iran into direct open conflict.",
+   "claims":[["Houthi attacks, 2024 Iran–Israel exchanges, and the June 2025 Twelve-Day War.",A,["iran2025"]]],
+   "src":["iran2025"],"objects":["sanaa","tehran","telaviv","jerusalem"],"focus":{"c":[43.0,28.0],"k":3},"hl":["tehran","sanaa"]},
+  {"id":"ceasefire25","kicker":"Oct 2025 – Feb 2026","title":"Fragile Ceasefire & 2026 Escalation","date":"2025–2026","cert":A,
+   "text":"A US-brokered Gaza ceasefire in October 2025 (endorsed by UNSCR 2803) freed the remaining living hostages. Yet violence persisted in Gaza, and in late February 2026 a wider US–Israel–Iran war broke out with fresh spillover into Lebanon.",
+   "why":"Shows how unsettled the region remains as this map reaches the present day.",
+   "claims":[["Oct 2025 Gaza ceasefire / UNSCR 2803 and renewed US–Israel–Iran war from Feb 2026.",A,["gazapeace2025","iran2026"]]],
+   "src":["gazapeace2025","iran2026"],"objects":["tehran","beirut","gaza","jerusalem"],"focus":{"c":[43.0,29.0],"k":3},"hl":["tehran","beirut","gaza"]},
+  {"id":"finale","kicker":"1207 BC – 2026","title":"3,200 Years: Where the Story Stands","date":"1207 BC–2026","cert":A,
+   "text":"Over 3,200 years after Pharaoh Merneptah carved the name Israel on stone, Assyria, Babylon, Rome, and the Ottomans have vanished — yet millions of Jews live once again in the land of Israel, speaking Hebrew, while millions more sustain diaspora life worldwide.",
+   "why":"Closes Book One ('Story of the Jews') where history meets the living present.",
+   "claims":[["Continuity of the Jewish people from the Merneptah Stele (c. 1207 BC) to modern Israel and the diaspora.",A,["merneptah"]]],
+   "src":["merneptah"],"objects":["jerusalem","telaviv","cairo","babylon"],"focus":{"c":[35.23,31.78],"k":5},"hl":["jerusalem"]},
+ ],
+ "explore":{
+  "key":["reim","sderot","gaza","telaviv","jerusalem","beirut","sanaa","tehran"],
+  "text":"Open each key place on the map to read its fact box. This completes Book One: The Story of the Jews."},
+ "play":{
+  "to":None, "title":"October 7 and Where the Story Stands",
+  "intro":"Plays full screen like a short narrated film, with subtitles (CC). Pause, step back or forward, or change speed at any time. This is the final chapter of Book One.",
+  "zoneObjects":{"egypt":"cairo","jordan":"rabbah","lebanon":"beirut","syria":"damascus"},
+  "ambient":"desert",
+  "beats":NAR2023.clean(NAR2023.PLAY)}
+}
+STOP2023["quick"] = {"title":"Chapter 28 in brief", "ambient":"desert", "beats":NAR2023.clean(NAR2023.QUICK)}
+STOP2023["recap"] = {"title":"The story so far", "ambient":"desert", "beats":_RECAP.RECAPS[2023]}

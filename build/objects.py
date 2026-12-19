@@ -674,3 +674,25 @@ NAMES = {
 }
 for _id, _ns in NAMES.items():
     next(x for x in O if x["id"] == _id)["names"] = [list(n) for n in _ns]   # an unknown id stops the build
+
+# ---------- 2000-2026 (Chapters 27-28): Second Intifada, Abraham Accords, October 7 & Book One Finale ----------
+later("beirut", 2000, "Capital of Lebanon on the Mediterranean coast, centre of Lebanese politics and a major focus of the 1982, 2006, and 2024 conflicts involving Israel and Hezbollah.", ["lebanon2006","lebanon2024"], people="Lebanese")
+later("cairo", 2000, "Capital of Egypt on the Nile, heir to ancient Fustat and home to a major Jewish community until the mid-20th century; site of Arab–Israeli diplomacy from 1979 onward.", ["abraham2020"], people="Egyptians")
+o("sderot","city","Sderot",{"at":[34.60,31.52]},3,"An Israeli town in the western Negev, less than two kilometres from the Gaza Strip. Sderot endured years of rocket fire after 2005 and was attacked on 7 October 2023.",["hamas2007","irondome","oct7"],people="Israelis",since=2000,cert=A,
+  facts=[("Sderot was among the communities most heavily hit by Gaza rocket fire from 2005 onward, prompting the development of Iron Dome.",A,["hamas2007","irondome"]),("Hamas gunmen infiltrated Sderot on 7 October 2023, killing civilians and police.",A,["oct7"])])
+o("abudhabi","city","Abu Dhabi",{"at":[54.37,24.45]},2,"Capital of the United Arab Emirates. In September 2020 the UAE became the first Gulf state to normalize relations with Israel under the Abraham Accords.",["abraham2020"],people="Emiratis",since=2000,cert=A,
+  facts=[("The UAE signed the Abraham Accords with Israel on 15 September 2020, opening embassies, trade, and direct flights.",A,["abraham2020"])])
+o("manama","city","Manama",{"at":[50.58,26.22]},2,"Capital of Bahrain, which signed the Abraham Accords alongside the UAE on 15 September 2020.",["abraham2020"],people="Bahrainis",since=2000,cert=A,
+  facts=[("Bahrain normalized diplomatic relations with Israel in September 2020 under the Abraham Accords.",A,["abraham2020"])])
+o("rabat","city","Rabat",{"at":[-6.84,34.02]},2,"Capital of Morocco, home to one of the largest historic Jewish communities in the Arab world. Morocco normalized relations with Israel in December 2020.",["abraham2020"],people="Moroccans",since=2000,cert=A,
+  facts=[("Morocco agreed to normalize relations with Israel in December 2020, restoring direct flights and diplomatic ties.",A,["abraham2020"])])
+later("khartoum", 2000, "Capital of Sudan, where the Arab League issued its 1967 'Three Noes' resolution. In October 2020 Sudan agreed to normalize relations with Israel.", ["abraham2020"], people="Sudanese")
+o("reim","site","Re'im (Nova site)",{"at":[34.46,31.38]},3,"A kibbutz and nearby open ground in Israel's Gaza envelope where the Supernova music festival was held on 7 October 2023. Over 360 people were killed at the festival and dozens taken hostage.",["oct7","hostages2023"],people="Israelis",since=2023,cert=A,
+  facts=[("The Nova music festival near Kibbutz Re'im was the single deadliest site of the 7 October 2023 attack.",A,["oct7"])])
+o("sanaa","city","Sana'a",{"at":[44.21,15.37]},2,"Capital of Yemen, held by the Iran-backed Houthi movement. From late 2023 Houthi forces fired long-range missiles and drones at Israel and attacked Red Sea shipping.",["iran2025"],people="Yemenis",since=2023,cert=A,
+  facts=[("Houthi forces in Yemen launched missile and drone attacks toward Israel and Red Sea shipping from October 2023 onward.",A,["iran2025"])])
+o("tehran","city","Tehran",{"at":[51.39,35.69]},2,"Capital of Iran. Long-running shadow conflict between Iran and Israel escalated into direct missile and air strikes in 2024, the June 2025 Twelve-Day War, and renewed wider war in February 2026.",["iran2025","iran2026"],people="Iranians",since=2023,cert=A,
+  facts=[("Iran and Israel traded direct strikes in April and October 2024, fought the June 2025 Twelve-Day War, and entered a wider US–Israel–Iran war in February 2026.",A,["iran2025","iran2026"])])
+
+o("beeri","site","Kibbutz Be'eri",{"at":[34.49,31.42]},3,"A kibbutz in Israel's Gaza envelope, four kilometres east of the Gaza Strip. On 7 October 2023 Hamas-led gunmen overran Be'eri, killing over 100 residents and taking dozens hostage.",["oct7","hostages2023"],people="Israelis",since=2023,cert=A,
+  facts=[("Kibbutz Be'eri was among the communities worst hit in the 7 October 2023 attack.",A,["oct7"])])

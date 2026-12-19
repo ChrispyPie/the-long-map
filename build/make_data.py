@@ -352,6 +352,9 @@ stop = story_jews.STOP; stop1150 = story_jews.STOP1150; stop1000 = story_jews.ST
 era1973 = json.load(open("data/eras/1973ad.json"))
 era1982 = json.load(open("data/eras/1982ad.json"))
 stop1973 = story_jews.STOP1973; stop1982 = story_jews.STOP1982
+era2000 = json.load(open("data/eras/2000ad.json"))
+era2023 = json.load(open("data/eras/2023ad.json"))
+stop2000 = story_jews.STOP2000; stop2023 = story_jews.STOP2023
 check_stop(stop, era, "jews-1207")
 check_stop(stop1150, era1150, "jews-1150")
 check_stop(stop1000, era1000, "jews-1000")
@@ -378,6 +381,8 @@ check_stop(stop1950, era1950, "jews-1950")
 check_stop(stop1967, era1967, "jews-1967")
 check_stop(stop1973, era1973, "jews-1973")
 check_stop(stop1982, era1982, "jews-1982")
+check_stop(stop2000, era2000, "jews-2000")
+check_stop(stop2023, era2023, "jews-2023")
 def w(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(d, open(p,"w"), ensure_ascii=False, separators=(",",":"))
@@ -433,7 +438,9 @@ w("data/stories/jews/1950ad.json", stop1950)
 w("data/stories/jews/1967ad.json", stop1967)
 w("data/stories/jews/1973ad.json", stop1973)
 w("data/stories/jews/1982ad.json", stop1982)
-for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099, stop1517, stop1665, stop1882, stop1917, stop1939, stop1948, stop1950, stop1967, stop1973, stop1982):
+w("data/stories/jews/2000ad.json", stop2000)
+w("data/stories/jews/2023ad.json", stop2023)
+for st in (stop, stop1150, stop1000, stop930, stop722, stop701, stop586, stop538, stop167, stop63, stop37, stop70, stop135, stop200, stop638, stop1099, stop1517, stop1665, stop1882, stop1917, stop1939, stop1948, stop1950, stop1967, stop1973, stop1982, stop2000, stop2023):
     play, tin = st["play"], st["transitionIn"]
     print(st["label"], "events", len(st["events"]), "play beats", len(play["beats"]), "words", play["words"], "voice min", round(sum(b.get("audioMs", b["duration"])+b["pauseAfter"] for b in play["beats"])/60000, 1),
           "opening beats", len(tin["beats"]) if isinstance(tin, dict) else 0, "explore keys", len(st["explore"]["key"]))
